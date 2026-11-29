@@ -15,14 +15,34 @@ import {
 } from '../data/meditationMock';
 import { allSubtasksComplete, isUnitComplete } from '../data/meditationStore';
 
+const BASIC_OPEN_KEY = 'taomony_meditation_basic_open';
+
 export default function MeditationHome() {
   const navigate = useNavigate();
-  const [basicOpen, setBasicOpen] = useState(false);
+  const [basicOpen, setBasicOpen] = useState(() => {
+    try {
+      return sessionStorage.getItem(BASIC_OPEN_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
   const combinationsUnlocked = allSubtasksComplete(MEDITATION_SUBTASKS);
   const totalSubtasks = MEDITATION_SUBTASKS.length;
   const completedSubtasks = MEDITATION_SUBTASKS.filter((s) =>
     isUnitComplete('subtask', s.id)
   ).length;
+
+  const toggleBasic = () => {
+    setBasicOpen((prev) => {
+      const next = !prev;
+      try {
+        sessionStorage.setItem(BASIC_OPEN_KEY, next ? '1' : '0');
+      } catch {
+        // Ignore storage errors (private mode, etc.).
+      }
+      return next;
+    });
+  };
 
   return (
     <div className="flex flex-col min-h-full bg-[#f5efe6] px-5 pt-12 pb-6">
@@ -39,7 +59,7 @@ export default function MeditationHome() {
       <div className="bg-white rounded-xl border border-stone-100 shadow-sm">
         <button
           type="button"
-          onClick={() => setBasicOpen((o) => !o)}
+          onClick={toggleBasic}
           aria-expanded={basicOpen}
           className="w-full p-4 text-left cursor-pointer flex items-center justify-between"
         >
@@ -64,37 +84,43 @@ export default function MeditationHome() {
           </span>
         </button>
 
-        {basicOpen && (
-          <div className="px-4 pb-4 flex flex-col gap-2">
-            {MEDITATION_DIMENSIONS.map((dim) => {
-              const subtasks = MEDITATION_SUBTASKS.filter(
-                (s) => s.dimensionId === dim.id
-              );
-              const done = subtasks.filter((s) =>
-                isUnitComplete('subtask', s.id)
-              ).length;
-              return (
-                <button
-                  key={dim.id}
-                  onClick={() => navigate(`/meditate/dimension/${dim.slug}`)}
-                  className="bg-[#faf7f2] rounded-lg p-3 text-left border border-stone-100 hover:border-stone-200 transition-colors cursor-pointer"
-                >
-                  <div className="flex items-center justify-between mb-1">
-                    <h3 className="font-['Playfair_Display'] text-base text-stone-900">
-                      {dim.title}
-                    </h3>
-                    <span className="text-stone-300 text-xs">
-                      {done}/{subtasks.length}
-                    </span>
-                  </div>
-                  <p className="text-stone-500 text-xs leading-relaxed">
-                    {dim.description}
-                  </p>
-                </button>
-              );
-            })}
+        <div
+          className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${
+            basicOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+          }`}
+        >
+          <div className="overflow-hidden">
+            <div className="px-4 pb-4 flex flex-col gap-2">
+              {MEDITATION_DIMENSIONS.map((dim) => {
+                const subtasks = MEDITATION_SUBTASKS.filter(
+                  (s) => s.dimensionId === dim.id
+                );
+                const done = subtasks.filter((s) =>
+                  isUnitComplete('subtask', s.id)
+                ).length;
+                return (
+                  <button
+                    key={dim.id}
+                    onClick={() => navigate(`/meditate/dimension/${dim.slug}`)}
+                    className="bg-[#faf7f2] rounded-lg p-3 text-left border border-stone-100 hover:border-stone-200 transition-colors cursor-pointer"
+                  >
+                    <div className="flex items-center justify-between mb-1">
+                      <h3 className="font-['Playfair_Display'] text-base text-stone-900">
+                        {dim.title}
+                      </h3>
+                      <span className="text-stone-300 text-xs">
+                        {done}/{subtasks.length}
+                      </span>
+                    </div>
+                    <p className="text-stone-500 text-xs leading-relaxed">
+                      {dim.description}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        )}
+        </div>
       </div>
 
       {/* Combinations — tappable entry, lock state shown on the right */}
