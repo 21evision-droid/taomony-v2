@@ -1,6 +1,5 @@
 // MeditationCombination — cross-dimension practice unit (design §10).
 // Unlocked only when all sub-tasks are complete (single global gate).
-// On cycle completion the user proceeds to the Tao Echo reflection flow (§8).
 
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';

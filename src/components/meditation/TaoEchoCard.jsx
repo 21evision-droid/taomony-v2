@@ -1,6 +1,6 @@
-// TaoEchoCard — platform-provided Tao Echo, shown below a dimension's or
-// combination's micro-task list (design §2.2). Not user-filled and not shown
-// on the first-level navigation.
+// TaoEchoCard — platform-provided Tao Echo, shown below a dimension's
+// micro-task list (design §2.2). Not user-filled and not shown on the
+// first-level navigation.
 
 export default function TaoEchoCard({ taoEcho }) {
   return (

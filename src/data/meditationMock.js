@@ -181,12 +181,6 @@ export const MEDITATION_COMBINATIONS = [
     windowDays: 7,
     orderIndex: 1,
     isActive: true,
-    taoEcho: {
-      passage: 'Empty your mind of all thoughts. Let your heart be at peace.',
-      chapter: 16,
-      implication:
-        'The three stages of this practice — breath, thought, awareness — return the scattered mind to its quiet root.',
-    },
   },
   {
     id: 'stillness-flow',
@@ -199,13 +193,6 @@ export const MEDITATION_COMBINATIONS = [
     windowDays: 7,
     orderIndex: 2,
     isActive: true,
-    taoEcho: {
-      passage:
-        'Do you have the patience to wait until your mud settles and the water is clear?',
-      chapter: 15,
-      implication:
-        'Stillness is not forced; it is what remains when the practice stops stirring the water.',
-    },
   },
 ];
 
