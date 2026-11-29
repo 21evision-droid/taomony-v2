@@ -54,6 +54,7 @@ test('meditation happy path: unlock → practice → harvest → reflection → 
 
   // ── 3. Sub-task practice (real practice loop, 1 rep) ────────
   await test.step('practice one repetition of a sub-task', async () => {
+    await page.getByRole('button', { name: 'Basic' }).click();
     await page.getByRole('button', { name: /Breathing/ }).click();
     await expect(page.getByText('1. Observe Breath')).toBeVisible();
     await page.getByRole('button', { name: 'Start Practice' }).click();

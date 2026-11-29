@@ -1,12 +1,14 @@
 // MeditationHome — Micro-task sub-module entry (design §10).
-// 4 navigation cards: the 3 dimensions + Combinations. Each opens that
-// item's micro-task list. Combinations shows its lock state but remains
-// tappable — locked items are previewable inside (design §5.1).
+// Navigation: a collapsible "Basic" card holding the 3 dimensions, plus
+// Combinations. Each dimension opens that dimension's micro-task list.
+// Combinations shows its lock state but remains tappable — locked items are
+// previewable inside (design §5.1).
 // Tao Echo lives on the list screens, not here (§2.2).
 // When all sub-tasks are complete, a Harvest entry appears.
 
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Lock } from 'lucide-react';
+import { ChevronDown, Lock } from 'lucide-react';
 import {
   MEDITATION_DIMENSIONS,
   MEDITATION_SUBTASKS,
@@ -15,6 +17,7 @@ import { allSubtasksComplete, isUnitComplete } from '../data/meditationStore';
 
 export default function MeditationHome() {
   const navigate = useNavigate();
+  const [basicOpen, setBasicOpen] = useState(false);
   const combinationsUnlocked = allSubtasksComplete(MEDITATION_SUBTASKS);
   const totalSubtasks = MEDITATION_SUBTASKS.length;
   const completedSubtasks = MEDITATION_SUBTASKS.filter((s) =>
@@ -32,35 +35,66 @@ export default function MeditationHome() {
         </p>
       </div>
 
-      {/* Dimensions */}
-      <div className="flex flex-col gap-3">
-        {MEDITATION_DIMENSIONS.map((dim) => {
-          const subtasks = MEDITATION_SUBTASKS.filter(
-            (s) => s.dimensionId === dim.id
-          );
-          const done = subtasks.filter((s) =>
-            isUnitComplete('subtask', s.id)
-          ).length;
-          return (
-            <button
-              key={dim.id}
-              onClick={() => navigate(`/meditate/dimension/${dim.slug}`)}
-              className="bg-white rounded-xl p-4 text-left border border-stone-100 shadow-sm hover:shadow-md hover:border-stone-200 transition-all cursor-pointer"
-            >
-              <div className="flex items-center justify-between mb-1">
-                <h3 className="font-['Playfair_Display'] text-base text-stone-900">
-                  {dim.title}
-                </h3>
-                <span className="text-stone-300 text-xs">
-                  {done}/{subtasks.length}
-                </span>
-              </div>
-              <p className="text-stone-500 text-xs leading-relaxed">
-                {dim.description}
-              </p>
-            </button>
-          );
-        })}
+      {/* Basic — collapsible card holding the 3 dimensions (collapsed by default) */}
+      <div className="bg-white rounded-xl border border-stone-100 shadow-sm">
+        <button
+          type="button"
+          onClick={() => setBasicOpen((o) => !o)}
+          aria-expanded={basicOpen}
+          className="w-full p-4 text-left cursor-pointer flex items-center justify-between"
+        >
+          <div>
+            <div className="flex items-center gap-2 mb-1">
+              <h3 className="font-['Playfair_Display'] text-base text-stone-900">
+                Basic
+              </h3>
+              <ChevronDown
+                size={16}
+                className={`text-stone-400 transition-transform ${
+                  basicOpen ? 'rotate-180' : ''
+                }`}
+              />
+            </div>
+            <p className="text-stone-500 text-xs leading-relaxed">
+              The three foundational dimensions
+            </p>
+          </div>
+          <span className="text-stone-300 text-xs">
+            {completedSubtasks}/{totalSubtasks}
+          </span>
+        </button>
+
+        {basicOpen && (
+          <div className="px-4 pb-4 flex flex-col gap-2">
+            {MEDITATION_DIMENSIONS.map((dim) => {
+              const subtasks = MEDITATION_SUBTASKS.filter(
+                (s) => s.dimensionId === dim.id
+              );
+              const done = subtasks.filter((s) =>
+                isUnitComplete('subtask', s.id)
+              ).length;
+              return (
+                <button
+                  key={dim.id}
+                  onClick={() => navigate(`/meditate/dimension/${dim.slug}`)}
+                  className="bg-[#faf7f2] rounded-lg p-3 text-left border border-stone-100 hover:border-stone-200 transition-colors cursor-pointer"
+                >
+                  <div className="flex items-center justify-between mb-1">
+                    <h3 className="font-['Playfair_Display'] text-base text-stone-900">
+                      {dim.title}
+                    </h3>
+                    <span className="text-stone-300 text-xs">
+                      {done}/{subtasks.length}
+                    </span>
+                  </div>
+                  <p className="text-stone-500 text-xs leading-relaxed">
+                    {dim.description}
+                  </p>
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* Combinations — tappable entry, lock state shown on the right */}
