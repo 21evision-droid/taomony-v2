@@ -1,6 +1,6 @@
 // ChallengeSolution — the Challenge sub-module (private N-of-1 experiment).
 // A single 28-day cycle on one of our two plans (Plan A = Breakfast + Dinner,
-// Plan B = Advance). The run ends with a 4-dimension result checklist, then a
+// Plan B = Advanced). The run ends with a 4-dimension result checklist, then a
 // reflection (Share → Resonance) and close.
 //
 // Phases: active → result → review → done.
@@ -37,7 +37,7 @@ import ReflectionSpace from '../components/learning/ReflectionSpace';
 // Cycle rules — shown collapsed inside "How it works".
 const HOW_IT_WORKS = [
   'Plan A — Breakfast + Dinner Solution Plus Meditation (Goal: lose 3 kg in 4 weeks).',
-  'Plan B — Advance Solution Plus Meditation (Goal: lose 5 kg in 4 weeks).',
+  'Plan B — Advanced Solution Plus Meditation (Goal: lose 5 kg in 4 weeks).',
   'Follow your chosen plan for 4 weeks.',
   'Check in at least 6 of 7 days each week.',
   'A Challenge can only start on a Monday.',

@@ -15,7 +15,7 @@
 //   - 'dinner':            one root vegetable per day
 //   - 'breakfast-dinner':  leafy veg + milk/soy + lunch + root veg + drink
 //     (unlocked after ≥1 completed dinner cycle)
-//   - 'advance':           breakfast-dinner + Tao Soup + three daily habits
+//   - 'advanced':           breakfast-dinner + Tao Soup + three daily habits
 //     (unlocked after ≥1 completed breakfast-dinner cycle)
 //
 // checkins[dayIndex] shape:
@@ -23,7 +23,7 @@
 //                      { status: 'practiced' | 'skipped' } (Tue–Sun)
 //   breakfast-dinner:  { leafyVeg, milk, rootVeg, staple } (Mon) or
 //                      { status: 'practiced' | 'skipped' } (Tue–Sun)
-//   advance:           { leafyVeg, milk, rootVeg, staple, soup } (Mon) or
+//   advanced:           { leafyVeg, milk, rootVeg, staple, soup } (Mon) or
 //                      { status: 'practiced' | 'skipped' } (Tue–Sun)
 
 import {
@@ -37,17 +37,17 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 
 export const DINNER_TIER = 'dinner';
 export const BREAKFAST_DINNER_TIER = 'breakfast-dinner';
-export const ADVANCE_TIER = 'advance';
-const TIERS = [DINNER_TIER, BREAKFAST_DINNER_TIER, ADVANCE_TIER];
+export const ADVANCED_TIER = 'advanced';
+const TIERS = [DINNER_TIER, BREAKFAST_DINNER_TIER, ADVANCED_TIER];
 
 // Development flag: while false, Breakfast+Dinner is NOT gated behind a
 // completed Dinner cycle (so the module can be tested before it ships).
 // Flip to true to re-enable the unlock rule.
 export const BREAKFAST_DINNER_GATED = false;
 
-// Development flag: while false, Advance is NOT gated behind a completed
+// Development flag: while false, Advanced is NOT gated behind a completed
 // Breakfast+Dinner cycle. Flip to true to re-enable the unlock rule.
-export const ADVANCE_GATED = false;
+export const ADVANCED_GATED = false;
 
 // ── Internal helpers ────────────────────────────────────────
 
@@ -206,7 +206,7 @@ export function startCycle(tier = DINNER_TIER) {
   const bfDone = data.cycles.some(
     (c) => c.status === 'completed' && c.tier === BREAKFAST_DINNER_TIER
   );
-  if (tier === ADVANCE_TIER && ADVANCE_GATED && !bfDone) {
+  if (tier === ADVANCED_TIER && ADVANCED_GATED && !bfDone) {
     return { ok: false, reason: 'locked' };
   }
   const cycle = {
@@ -318,7 +318,7 @@ export function setMilk(dayIndex, milkId) {
 }
 
 /**
- * Tao Soup (Advance, dinner) — dropdown single-select, always replaces.
+ * Tao Soup (Advanced, dinner) — dropdown single-select, always replaces.
  * The same combination may not be used in two consecutive natural weeks:
  * if the most recent completed week used it on any day, it is blocked this
  * week ('soup_week_repeat').
@@ -424,10 +424,10 @@ export function submitWeek() {
 /** Days in the current week that satisfy that tier's full-day requirement. */
 function fullDayCount(cycle) {
   const isBf = cycle.tier === BREAKFAST_DINNER_TIER;
-  const isAdv = cycle.tier === ADVANCE_TIER;
+  const isAdv = cycle.tier === ADVANCED_TIER;
   return Object.values(cycle.currentWeek.checkins).filter((day) => {
     if (isAdv) {
-      return isAdvancePracticed(day);
+      return isAdvancedPracticed(day);
     }
     if (isBf) {
       return isBreakfastDinnerPracticed(day);
@@ -463,11 +463,11 @@ export function breakfastDinnerPracticedCount(week) {
   return Object.values(week.checkins).filter(isBreakfastDinnerPracticed).length;
 }
 
-/** An advance day counts when its Monday plan is complete (base breakfast +
+/** An advanced day counts when its Monday plan is complete (base breakfast +
  * dinner and Tao Soup), or it is marked Practiced (Tue–Sun). Moderation,
  * Awareness, and Rhythm are fixed required practices, so they do not gate the
  * day. */
-function isAdvancePracticed(day) {
+function isAdvancedPracticed(day) {
   return (
     (day.leafyVeg || DEFAULT_LEAFY_VEGETABLE) &&
     day.milk &&
@@ -477,9 +477,9 @@ function isAdvancePracticed(day) {
   ) || day.status === 'practiced';
 }
 
-/** Practiced day count for the advance tier (weekly progress). */
-export function advancePracticedCount(week) {
-  return Object.values(week.checkins).filter(isAdvancePracticed).length;
+/** Practiced day count for the advanced tier (weekly progress). */
+export function advancedPracticedCount(week) {
+  return Object.values(week.checkins).filter(isAdvancedPracticed).length;
 }
 
 // ── Date helpers (UI) ───────────────────────────────────────

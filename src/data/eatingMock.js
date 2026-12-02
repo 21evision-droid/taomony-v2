@@ -49,7 +49,7 @@ export const MILK_OPTIONS = [
 
 export const EGG = { id: 'egg', title: 'Egg', emoji: '🥚' };
 
-// Advance: Tao Soup combinations. Choose one per day (always replaces); the
+// Advanced: Tao Soup combinations. Choose one per day (always replaces); the
 // same combination may not be used in two consecutive natural weeks (Mon–Sun).
 // `method` holds the full recipe, shown when the "?" helper is tapped.
 export const SOUP_COMBINATIONS = [
@@ -189,8 +189,8 @@ Method
   },
 ];
 
-// Advance: daily required practices (fixed checked boxes, no rotation).
-export const ADVANCE_HABITS = [
+// Advanced: daily required practices (fixed checked boxes, no rotation).
+export const ADVANCED_HABITS = [
   { id: 'moderation', title: 'Moderation', emoji: '🍽️', subtitle: 'Eat 70% of your usual dinner portion.' },
   { id: 'awareness', title: 'Awareness', emoji: '🦷', subtitle: 'Chew each bite for at least 10 seconds.' },
   {

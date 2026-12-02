@@ -1,12 +1,12 @@
 // ── Challenge Module Mock Data (Phase 1) ────────────────────
 // The Challenge is a private N-of-1 experiment: a single 28-day cycle on one
 // of our two plans (Plan A = Breakfast + Dinner Solution Plus Meditation,
-// Plan B = Advance Solution Plus Meditation). The user picks a plan, checks in
+// Plan B = Advanced Solution Plus Meditation). The user picks a plan, checks in
 // for 4 weeks, then finishes with a 4-dimension result checklist and a
 // reflection.
 //
 // Each plan is a checklist of toggleable items grouped by section, mirroring
-// the FULL content of the real Breakfast + Dinner / Advance sub-modules. A day
+// the FULL content of the real Breakfast + Dinner / Advanced sub-modules. A day
 // counts as "checked in" when at least one item is toggled (the 6-day rule
 // uses this). The cycle-end record ("结果展示清单") is a separate 4-dimension
 // self-rating, defined in RESULT_DIMENSIONS.
@@ -18,7 +18,7 @@ import {
   MILK_OPTIONS,
   EGG,
   SOUP_COMBINATIONS,
-  ADVANCE_HABITS,
+  ADVANCED_HABITS,
 } from './eatingMock';
 
 // ── Breakfast + Dinner base sections (shared by both plans) ──
@@ -98,7 +98,7 @@ const BD_SOLUTION_SECTIONS = [
   DRINK_SECTION,
 ];
 
-// ── Advance-only sections ──
+// ── Advanced-only sections ──
 
 const SOUP_NOTE =
   'Butternut Pumpkin (AU) = Butternut Squash (US) — same ingredient.';
@@ -129,7 +129,7 @@ const TAO_SOUP_SECTION = {
 
 const DAILY_PRACTICE_SECTION = {
   title: 'Daily Practice',
-  groups: ADVANCE_HABITS.map((h) => ({
+  groups: ADVANCED_HABITS.map((h) => ({
     label: '',
     items: [
       {
@@ -171,7 +171,7 @@ export const PLAN_A = {
 export const PLAN_B = {
   id: 'B',
   name: 'Plan B',
-  planName: 'Advance Solution Plus Meditation',
+  planName: 'Advanced Solution Plus Meditation',
   goal: 'Goal: Lose 5 kg in 4 weeks',
   sections: [
     ...BD_SOLUTION_SECTIONS,
