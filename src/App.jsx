@@ -17,7 +17,10 @@ import MeditationCombination from './pages/MeditationCombination';
 import HarvestView from './pages/HarvestView';
 import MeditationReflection from './pages/MeditationReflection';
 import Profile from './pages/Profile';
-import Sleep from './pages/Sleep';
+import SleepHome from './pages/SleepHome';
+import SleepBasic from './pages/SleepBasic';
+import SleepAdvanced from './pages/SleepAdvanced';
+import SleepReflection from './pages/SleepReflection';
 import TaoWeight from './pages/TaoWeight';
 
 function App() {
@@ -42,7 +45,11 @@ function App() {
             <Route path="meditate/combination/:id" element={<MeditationCombination />} />
             <Route path="meditate/harvest/:tier" element={<HarvestView />} />
             <Route path="meditate/harvest/:tier/reflection" element={<MeditationReflection />} />
-            <Route path="sleep" element={<Sleep />} />
+            <Route path="sleep" element={<SleepHome />} />
+            <Route path="sleep/basic" element={<SleepBasic />} />
+            <Route path="sleep/advanced" element={<SleepAdvanced />} />
+            <Route path="sleep/advance" element={<Navigate to="/sleep/advanced" replace />} />
+            <Route path="sleep/harvest/:tier/reflection" element={<SleepReflection />} />
             <Route path="tao-weight" element={<TaoWeight />} />
             <Route path="harmony-resonance" element={<HarmonyResonance />} />
             <Route path="profile" element={<Profile />} />
