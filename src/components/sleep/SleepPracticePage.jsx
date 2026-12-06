@@ -10,7 +10,11 @@
 //   subtitle        — one-line intro under the title
 //   videos          — [{ id, title, videoUrl }] category slots
 //   routine         — { part1, part2 } reminder list items (Monday view)
-//   contentSections — null | [{ id, title, annotation }] skeleton titles
+//   contentSections — null | [{ id, title, tabs? }] section cards; tabs are
+//                     [{ id, title, subtitle, content? }] sub-accordions; the
+//                     'steps' tab hosts the weekly cycle
+//   mondaySteps     — null | { intro, steps[] }; the 'steps' tab's Monday
+//                     panel shows this full practice instead of the routine
 //   backTo          — link target for the back arrow ('/sleep')
 //
 // The nightly record is the redesigned light model: each day records ONE
@@ -20,12 +24,19 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
+  BedDouble,
   CheckCircle2,
+  CheckSquare,
   ChevronDown,
   CircleDashed,
   CircleOff,
+  Eye,
+  Info,
   Lightbulb,
+  ListOrdered,
   Play,
+  Square,
+  Sun,
 } from 'lucide-react';
 import {
   DAY_LABELS,
@@ -47,6 +58,7 @@ import {
   isCurrentWeekOpen,
   dayIndexForToday,
 } from '../../data/sleepStore';
+import { isOrientationComplete } from '../../data/sleepOrientationStore';
 import HarvestSection from './HarvestSection';
 import MeditationVideoPlayer from '../meditation/MeditationVideoPlayer';
 
@@ -80,6 +92,7 @@ export default function SleepPracticePage({
   videos,
   routine,
   contentSections,
+  mondaySteps = null,
   backTo,
   videoLayout = 'stack',
   videoSlogan = null,
@@ -92,6 +105,7 @@ export default function SleepPracticePage({
   const lastCompleted = getLastCompletedCycle(tier);
   const [error, setError] = useState(null);
   const [videoItem, setVideoItem] = useState(null);
+  const orientationDone = isOrientationComplete();
 
   // ── Cycle completed ────────────────────────────────────────
   if (!active && lastCompleted) {
@@ -100,6 +114,7 @@ export default function SleepPracticePage({
         title={title}
         tier={tier}
         backTo={backTo}
+        orientationDone={orientationDone}
         onRestart={() => {
           const res = startCycle(tier);
           if (!res.ok) setError('A new cycle starts on Monday.');
@@ -121,9 +136,11 @@ export default function SleepPracticePage({
         videos={videos}
         routine={routine}
         contentSections={contentSections}
+        mondaySteps={mondaySteps}
         backTo={backTo}
         videoLayout={videoLayout}
         videoSlogan={videoSlogan}
+        orientationDone={orientationDone}
         onStart={() => {
           startCycle(tier);
           refresh();
@@ -159,6 +176,27 @@ export default function SleepPracticePage({
     refresh();
   };
 
+  const hasStepsTab = !!contentSections?.some((s) =>
+    s.tabs?.some((t) => t.id === 'steps')
+  );
+
+  const cycleRecord = {
+    weekNumber: week.weekNumber,
+    anchorMonday: week.anchorMonday,
+    checkins: week.checkins,
+    checkedDays,
+    todayIndex,
+    weekOpen,
+    editable: orientationDone,
+    orientationDone,
+    error,
+    routine,
+    mondaySteps,
+    dailyQuotes,
+    onSetStatus: handleSetStatus,
+    onSubmit: handleSubmit,
+  };
+
   return (
     <div className="flex flex-col min-h-full bg-[#f5efe6] px-5 pt-12 pb-6">
       <Link
@@ -177,74 +215,11 @@ export default function SleepPracticePage({
         onWatch={setVideoItem}
       />
 
-      {contentSections && <ContentSkeleton sections={contentSections} />}
-
-      {/* Week header */}
-      <div className="bg-white rounded-xl p-4 border border-stone-100 shadow-sm mb-3">
-        <div className="flex items-center justify-between mb-1">
-          <h3 className="font-['Playfair_Display'] text-base text-stone-900">
-            Week {week.weekNumber} of {WEEKS_PER_CYCLE}
-          </h3>
-          <span className="text-stone-400 text-xs">
-            {checkedDays}/{MIN_CHECKINS} days
-          </span>
-        </div>
-        <p className="text-stone-500 text-xs">
-          {weekOpen
-            ? `Week of ${formatDateKey(week.anchorMonday)}`
-            : `Begins ${formatDateKey(week.anchorMonday)}`}
-        </p>
-      </div>
-
-      {error && (
-        <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 text-xs text-amber-800 mb-3">
-          {error}
-        </div>
+      {contentSections && (
+        <ContentSkeleton sections={contentSections} cycle={cycleRecord} />
       )}
 
-      {!weekOpen ? (
-        <div className="bg-white rounded-xl p-5 border border-stone-100 shadow-sm text-center">
-          <p className="text-stone-500 text-sm">
-            Week {week.weekNumber} begins on{' '}
-            <span className="font-medium text-stone-800">
-              {formatDateKey(week.anchorMonday)}
-            </span>
-            .
-          </p>
-          <p className="text-stone-400 text-xs mt-2">
-            The next week always starts on a Monday.
-          </p>
-        </div>
-      ) : (
-        <WeekAccordion
-          key={week.anchorMonday}
-          weekNumber={week.weekNumber}
-          anchorMonday={week.anchorMonday}
-          checkins={week.checkins}
-          todayIndex={todayIndex}
-          editable
-          routine={routine}
-          dailyQuotes={dailyQuotes}
-          onSetStatus={handleSetStatus}
-        />
-      )}
-
-      {weekOpen && (
-        <>
-          <button
-            onClick={handleSubmit}
-            disabled={checkedDays < MIN_CHECKINS}
-            className="mt-4 w-full py-3.5 rounded-xl bg-stone-900 text-white text-sm font-medium hover:bg-stone-800 transition-colors cursor-pointer disabled:bg-stone-300 disabled:cursor-not-allowed"
-          >
-            Complete Week Check-in
-          </button>
-          <p className="text-stone-400 text-xs text-center mt-2">
-            {checkedDays < MIN_CHECKINS
-              ? `Record at least ${MIN_CHECKINS} days (Practiced or Partly Practiced) to finish this week.`
-              : 'Submitting early locks in this week; the next begins Monday.'}
-          </p>
-        </>
-      )}
+      {!hasStepsTab && <WeeklyRecord record={cycleRecord} />}
 
       {videoItem && (
         <MeditationVideoPlayer
@@ -256,6 +231,107 @@ export default function SleepPracticePage({
         />
       )}
     </div>
+  );
+}
+
+// ── Weekly execution record ──────────────────────────────────
+// The active week's record: week header, error / orientation notices, the
+// Mon–Sun accordion, and the week submit button. Rendered in the main flow
+// (Basic) or inside the 'steps' tab of a Practice card (Advanced).
+
+function WeeklyRecord({ record }) {
+  const {
+    weekNumber,
+    anchorMonday,
+    checkins,
+    checkedDays,
+    todayIndex,
+    weekOpen,
+    editable,
+    orientationDone,
+    error,
+    routine,
+    mondaySteps,
+    dailyQuotes,
+    onSetStatus,
+    onSubmit,
+  } = record;
+
+  return (
+    <>
+      <div className="bg-white rounded-xl p-4 border border-stone-100 shadow-sm mb-3">
+        <div className="flex items-center justify-between mb-1">
+          <h3 className="font-['Playfair_Display'] text-base text-stone-900">
+            Week {weekNumber} of {WEEKS_PER_CYCLE}
+          </h3>
+          <span className="text-stone-400 text-xs">
+            {checkedDays}/{MIN_CHECKINS} days
+          </span>
+        </div>
+        <p className="text-stone-500 text-xs">
+          {weekOpen
+            ? `Week of ${formatDateKey(anchorMonday)}`
+            : `Begins ${formatDateKey(anchorMonday)}`}
+        </p>
+      </div>
+
+      {error && (
+        <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 text-xs text-amber-800 mb-3">
+          {error}
+        </div>
+      )}
+
+      {!orientationDone && (
+        <OrientationNotice text="Complete Orientation to record your practice." />
+      )}
+
+      {!weekOpen ? (
+        <div className="bg-white rounded-xl p-5 border border-stone-100 shadow-sm text-center">
+          <p className="text-stone-500 text-sm">
+            Week {weekNumber} begins on{' '}
+            <span className="font-medium text-stone-800">
+              {formatDateKey(anchorMonday)}
+            </span>
+            .
+          </p>
+          <p className="text-stone-400 text-xs mt-2">
+            The next week always starts on a Monday.
+          </p>
+        </div>
+      ) : (
+        <WeekAccordion
+          key={anchorMonday}
+          weekNumber={weekNumber}
+          anchorMonday={anchorMonday}
+          checkins={checkins}
+          todayIndex={todayIndex}
+          editable={editable}
+          routine={routine}
+          mondaySteps={mondaySteps}
+          dailyQuotes={dailyQuotes}
+          onSetStatus={onSetStatus}
+        />
+      )}
+
+      {weekOpen && (
+        <>
+          <button
+            onClick={onSubmit}
+            disabled={checkedDays < MIN_CHECKINS || !orientationDone}
+            className="mt-4 w-full py-3.5 rounded-xl bg-stone-900 text-white text-sm font-medium hover:bg-stone-800 transition-colors cursor-pointer disabled:bg-stone-300 disabled:cursor-not-allowed"
+          >
+            Complete Week Check-in
+          </button>
+          <p className="text-stone-400 text-xs text-center mt-2">
+            {!orientationDone
+              ? 'Complete Orientation to submit your week.'
+              : checkedDays < MIN_CHECKINS
+              ? `Record at least ${MIN_CHECKINS} days (Practiced or Partly Practiced) to finish this week.`
+              : 'Submitting early locks in this week; the next begins Monday.'}
+          </p>
+        </>
+      )}
+    </>
   );
 }
 
@@ -390,27 +466,254 @@ function VideoSlot({ video, slogan, compact, onWatch, showTitle = true }) {
 
 // ── Content skeleton (Advanced only) ────────────────────────
 
-function ContentSkeleton({ sections }) {
+function ContentSkeleton({ sections, cycle }) {
+  const [openId, setOpenId] = useState(null);
+
   return (
     <div className="mb-6">
       <p className="text-stone-400 text-xs uppercase tracking-wider mb-3">
         Practice
       </p>
       <div className="flex flex-col gap-2">
-        {sections.map((s) => (
+        {sections.map((s) => {
+          const isOpen = openId === s.id;
+          const hasTabs = !!s.tabs;
+          return (
+            <div
+              key={s.id}
+              className="bg-white rounded-xl border border-stone-100 shadow-sm overflow-hidden"
+            >
+              {hasTabs ? (
+                <>
+                  <div className="px-4 pt-3">
+                    <h3 className="font-['Playfair_Display'] text-base text-stone-800">
+                      {s.title}
+                    </h3>
+                  </div>
+                  <div className="px-4 py-3">
+                    <SectionContent section={s} cycle={cycle} />
+                  </div>
+                </>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setOpenId(isOpen ? null : s.id)}
+                    className="w-full flex items-center justify-between px-4 py-3 cursor-pointer"
+                  >
+                    <h3 className="font-['Playfair_Display'] text-base text-stone-800">
+                      {s.title}
+                    </h3>
+                    <ChevronDown
+                      size={16}
+                      className={`text-stone-400 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+
+                  {isOpen && (
+                    <div className="px-4 pb-4 border-t border-stone-100 pt-3">
+                      <SectionContent section={s} cycle={cycle} />
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+// SectionContent — body of an expanded Practice card. Cards that define
+// `tabs` render as stacked sub-accordions; cards without content show a
+// placeholder.
+function SectionContent({ section, cycle }) {
+  if (section.tabs) {
+    return <TabbedContent tabs={section.tabs} cycle={cycle} />;
+  }
+  return <p className="text-stone-300 text-xs">Content coming soon</p>;
+}
+
+// Icons shown on the left of each Practice sub-tab, keyed by tab id.
+const TAB_ICONS = {
+  about: Info,
+  steps: ListOrdered,
+};
+
+// Icons shown beside each The Steps item, keyed by the step's `icon` field.
+const STEP_ICONS = {
+  eye: Eye,
+  sun: Sun,
+  bed: BedDouble,
+};
+
+// TabbedContent — stacked sub-tabs (e.g. About / The Steps). Each tab shows
+// an icon + title + subtitle and expands in place; only one tab is open at a
+// time.
+function TabbedContent({ tabs, cycle }) {
+  const [activeId, setActiveId] = useState(null);
+
+  return (
+    <div className="flex flex-col gap-2">
+      {tabs.map((tab) => {
+        const isOpen = activeId === tab.id;
+        const Icon = TAB_ICONS[tab.id] ?? Info;
+        return (
           <div
-            key={s.id}
-            className="bg-white rounded-xl border border-stone-100 shadow-sm px-4 py-3"
+            key={tab.id}
+            className="border border-stone-100 rounded-lg overflow-hidden"
           >
-            <h3 className="font-['Playfair_Display'] text-base text-stone-800">
-              {s.title}
-            </h3>
-            {s.annotation && (
-              <p className="text-stone-400 text-xs mt-0.5">{s.annotation}</p>
+            <button
+              type="button"
+              onClick={() => setActiveId(isOpen ? null : tab.id)}
+              className="w-full flex items-center justify-between px-3 py-2.5 cursor-pointer text-left"
+            >
+              <span className="flex items-center gap-2.5 min-w-0">
+                <Icon size={18} className="text-stone-400 shrink-0" />
+                <span className="min-w-0">
+                  <span className="block text-sm font-medium text-stone-800">
+                    {tab.title}
+                  </span>
+                  {tab.subtitle && (
+                    <span className="block text-xs text-stone-400 mt-0.5">
+                      {tab.subtitle}
+                    </span>
+                  )}
+                </span>
+              </span>
+              <ChevronDown
+                size={16}
+                className={`text-stone-400 transition-transform duration-200 shrink-0 ${
+                  isOpen ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+
+            {isOpen && (
+              <div className="px-3 pb-3 border-t border-stone-100 pt-2.5">
+                <TabBody tab={tab} cycle={cycle} />
+              </div>
             )}
-            <p className="text-stone-300 text-xs mt-1">Content coming soon</p>
           </div>
-        ))}
+        );
+      })}
+    </div>
+  );
+}
+
+// TabBody — content of an expanded sub-tab. The 'steps' tab hosts the weekly
+// cycle; anything else with `content` renders as prose (About).
+function TabBody({ tab, cycle }) {
+  if (tab.id === 'steps') {
+    return <StepsCycleBody cycle={cycle} />;
+  }
+  if (!tab.content) {
+    return <p className="text-stone-300 text-xs">Content coming soon</p>;
+  }
+  return <AboutBody content={tab.content} />;
+}
+
+// StepsCycleBody — the 'steps' tab body. With an active record it renders the
+// full weekly execution record; in the Intro preview it renders the locked
+// Mon–Sun accordion.
+function StepsCycleBody({ cycle }) {
+  if (!cycle) {
+    return <p className="text-stone-300 text-xs">Content coming soon</p>;
+  }
+  if (cycle.onSubmit) {
+    return <WeeklyRecord record={cycle} />;
+  }
+  return (
+    <WeekAccordion
+      weekNumber={cycle.weekNumber}
+      anchorMonday={cycle.anchorMonday}
+      checkins={cycle.checkins}
+      todayIndex={cycle.todayIndex}
+      editable={cycle.editable}
+      routine={cycle.routine}
+      mondaySteps={cycle.mondaySteps}
+      dailyQuotes={cycle.dailyQuotes}
+      onSetStatus={cycle.onSetStatus}
+    />
+  );
+}
+
+// AboutBody — heading + long prose body. The body is clamped to a short
+// preview by default; "Show more" reveals the full text.
+function AboutBody({ content }) {
+  const [expanded, setExpanded] = useState(false);
+
+  return (
+    <div>
+      <h4 className="text-sm font-medium text-stone-800">
+        {content.heading}
+      </h4>
+      <p
+        className={`text-sm text-stone-500 leading-relaxed mt-1.5 whitespace-pre-line ${
+          expanded ? '' : 'line-clamp-3'
+        }`}
+      >
+        {content.body}
+      </p>
+      <button
+        type="button"
+        onClick={() => setExpanded((v) => !v)}
+        className="mt-2 text-xs font-medium text-stone-500 underline hover:text-stone-700 transition-colors cursor-pointer"
+      >
+        {expanded ? 'Show less' : 'Show more'}
+      </button>
+    </div>
+  );
+}
+
+// StepsBody — intro line + ordered steps. Each step carries a tappable
+// checkbox and a step icon on its left, mirroring the Tao Weight item rows.
+function StepsBody({ content }) {
+  const [checked, setChecked] = useState({});
+
+  return (
+    <div>
+      {content.intro && (
+        <p className="text-sm text-stone-500 leading-relaxed mb-3">
+          {content.intro}
+        </p>
+      )}
+      <div className="flex flex-col gap-3">
+        {content.steps.map((step) => {
+          const Icon = STEP_ICONS[step.icon] ?? Eye;
+          const isChecked = !!checked[step.id];
+          return (
+            <div key={step.id} className="flex items-start gap-2.5">
+              <button
+                type="button"
+                onClick={() =>
+                  setChecked((c) => ({ ...c, [step.id]: !c[step.id] }))
+                }
+                aria-pressed={isChecked}
+                aria-label={`Mark "${step.title}" as done`}
+                className="shrink-0 mt-0.5 cursor-pointer text-stone-400 hover:text-stone-700 transition-colors"
+              >
+                {isChecked ? (
+                  <CheckSquare size={18} className="text-stone-900" />
+                ) : (
+                  <Square size={18} />
+                )}
+              </button>
+              <Icon size={18} className="text-stone-900 shrink-0 mt-0.5" />
+              <div className="min-w-0">
+                <h5 className="text-sm font-medium text-stone-800 leading-snug">
+                  {step.title}
+                </h5>
+                <p className="text-sm text-stone-500 leading-relaxed mt-1">
+                  {step.body}
+                </p>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
@@ -425,6 +728,7 @@ function WeekAccordion({
   todayIndex,
   editable,
   routine,
+  mondaySteps,
   dailyQuotes,
   onSetStatus,
 }) {
@@ -454,6 +758,7 @@ function WeekAccordion({
             isMonday={i === 0}
             editable={editable && i <= todayIndex}
             routine={routine}
+            mondaySteps={mondaySteps}
             onToggle={() => setOpenDay(isOpen ? null : i)}
             onSetStatus={onSetStatus}
           />
@@ -473,10 +778,13 @@ function DayPanel({
   isMonday,
   editable,
   routine,
+  mondaySteps,
   onToggle,
   onSetStatus,
 }) {
   const [routineOpen, setRoutineOpen] = useState(isMonday);
+  const hasRoutine =
+    (routine?.part1?.length || 0) + (routine?.part2?.length || 0) > 0;
 
   return (
     <div className="bg-white rounded-xl border border-stone-100 shadow-sm overflow-hidden">
@@ -513,23 +821,33 @@ function DayPanel({
         <div className="px-4 pb-4 border-t border-stone-100 pt-3">
           {quote && <p className="text-xs italic text-stone-500 mb-3">{quote}</p>}
 
-          {!isMonday && !routineOpen && (
-            <button
-              type="button"
-              onClick={() => setRoutineOpen(true)}
-              className="text-xs text-stone-300 hover:text-stone-500 transition-colors mb-3"
-            >
-              Review this week&rsquo;s routine ▸
-            </button>
+          {isMonday && mondaySteps ? (
+            <StepsBody content={mondaySteps} />
+          ) : (
+            <>
+              {!isMonday && hasRoutine && !routineOpen && (
+                <button
+                  type="button"
+                  onClick={() => setRoutineOpen(true)}
+                  className="text-xs text-stone-300 hover:text-stone-500 transition-colors mb-3"
+                >
+                  Review this week&rsquo;s routine ▸
+                </button>
+              )}
+
+              {(isMonday || routineOpen) && hasRoutine && (
+                <RoutineList routine={routine} />
+              )}
+            </>
           )}
 
-          {routineOpen && <RoutineList routine={routine} />}
-
-          <DayStatusPicker
-            value={status}
-            editable={editable}
-            onChange={onSetStatus}
-          />
+          {!(isMonday && mondaySteps) && (
+            <DayStatusPicker
+              value={status}
+              editable={editable}
+              onChange={onSetStatus}
+            />
+          )}
         </div>
       )}
     </div>
@@ -666,9 +984,11 @@ function IntroView({
   videos,
   routine,
   contentSections,
+  mondaySteps,
   backTo,
   videoLayout,
   videoSlogan,
+  orientationDone,
   onStart,
   videoItem,
   onWatch,
@@ -694,30 +1014,37 @@ function IntroView({
         onWatch={onWatch}
       />
 
-      {contentSections && <ContentSkeleton sections={contentSections} />}
+      {contentSections && (
+        <ContentSkeleton
+          sections={contentSections}
+          cycle={{
+            weekNumber: 1,
+            anchorMonday: previewAnchor,
+            checkins: {},
+            todayIndex: -1,
+            editable: false,
+            routine,
+            mondaySteps,
+            onSetStatus: null,
+          }}
+        />
+      )}
 
       {/* How it works — plain text, click to expand */}
       <HowItWorks />
-
-      {/* Weekly preview — locked until the cycle starts */}
-      <WeekAccordion
-        weekNumber={1}
-        anchorMonday={previewAnchor}
-        checkins={{}}
-        todayIndex={-1}
-        editable={false}
-        routine={routine}
-        onSetStatus={null}
-      />
 
       <p className="text-stone-400 text-xs text-center mt-3 mb-3">
         A cycle can only start on a Monday. Next start:{' '}
         {formatDateKey(previewAnchor)}.
       </p>
 
+      {!orientationDone && (
+        <OrientationNotice text="Complete Orientation to start your practice." />
+      )}
+
       <button
         onClick={onStart}
-        disabled={!isMonday}
+        disabled={!isMonday || !orientationDone}
         className="w-full py-3.5 rounded-xl bg-stone-900 text-white text-sm font-medium hover:bg-stone-800 transition-colors cursor-pointer disabled:bg-stone-300 disabled:cursor-not-allowed"
       >
         Start Sleep Practice
@@ -769,9 +1096,24 @@ function HowItWorks() {
   );
 }
 
+// ── Orientation gate notice ──────────────────────────────────
+
+function OrientationNotice({
+  text = 'Complete Orientation to unlock practice.',
+}) {
+  return (
+    <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 text-xs text-amber-800 mb-3">
+      {text}{' '}
+      <Link to="/sleep/orientation" className="font-medium underline">
+        Go to Orientation
+      </Link>
+    </div>
+  );
+}
+
 // ── Cycle completed ──────────────────────────────────────────
 
-function CompletedView({ title, tier, backTo, onRestart, error }) {
+function CompletedView({ title, tier, backTo, orientationDone, onRestart, error }) {
   const navigate = useNavigate();
   return (
     <div className="flex flex-col min-h-full bg-[#f5efe6] px-5 pt-12 pb-6">
@@ -804,8 +1146,16 @@ function CompletedView({ title, tier, backTo, onRestart, error }) {
         </div>
       )}
 
+      {!orientationDone && (
+        <OrientationNotice text="Complete Orientation to submit your Harvest and restart." />
+      )}
+
       {/* Harvest — embedded; submit is enabled once the cycle is complete */}
-      <HarvestSection tier={tier} />
+      <HarvestSection
+        tier={tier}
+        disabled={!orientationDone}
+        disabledHint="Complete Orientation to submit your Harvest."
+      />
 
       {/* Restart options */}
       <div className="bg-white rounded-xl p-4 border border-stone-100 shadow-sm mt-6">
@@ -814,7 +1164,8 @@ function CompletedView({ title, tier, backTo, onRestart, error }) {
         </p>
         <button
           onClick={onRestart}
-          className="w-full py-3 rounded-xl bg-stone-900 text-white text-sm font-medium hover:bg-stone-800 transition-colors cursor-pointer"
+          disabled={!orientationDone}
+          className="w-full py-3 rounded-xl bg-stone-900 text-white text-sm font-medium hover:bg-stone-800 transition-colors cursor-pointer disabled:bg-stone-300 disabled:cursor-not-allowed"
         >
           Restart {title}
         </button>

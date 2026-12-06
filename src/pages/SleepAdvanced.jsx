@@ -9,6 +9,7 @@ import { ADVANCED_TIER } from '../data/sleepStore';
 import {
   ADVANCED_VIDEOS,
   ADVANCED_CONTENT_SECTIONS,
+  ADVANCED_STEPS_CONTENT,
 } from '../data/sleepMock';
 
 export default function SleepAdvanced() {
@@ -20,7 +21,9 @@ export default function SleepAdvanced() {
       videos={ADVANCED_VIDEOS}
       routine={{ part1: [], part2: [] }}
       contentSections={ADVANCED_CONTENT_SECTIONS}
+      mondaySteps={ADVANCED_STEPS_CONTENT}
       backTo="/sleep"
+      videoLayout="tabs"
     />
   );
 }

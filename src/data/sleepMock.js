@@ -90,24 +90,67 @@ export const BASIC_VIDEO_SLOGAN = [
 export const ADVANCED_VIDEOS = [
   {
     id: 'golden-flower',
-    title: 'Based on The Secret of the Golden Flower',
+    title: 'Golden Flower Sleep',
     videoUrl: null,
   },
-  { id: 'sleep-nutrition', title: 'Sleep Nutrition', videoUrl: null },
 ];
 
-// ── Advanced content sections (skeleton titles only) ────────
-// Teaching content (Golden Flower practice items, seasonal nutrition) is
-// supplied later; only the subsection titles exist for now.
+// ── Advanced content sections ────────────────────────────────
+// Golden Flower Sleep = one card with two sub-tabs (About / The Steps).
+// The Steps tab hosts the weekly cycle: Monday shows the full practice
+// (ADVANCED_STEPS_CONTENT), Tue–Sun show only the day's status.
 
 export const ADVANCED_CONTENT_SECTIONS = [
   {
     id: 'golden-flower',
-    title: 'Based on The Secret of the Golden Flower',
-    annotation: '《太乙金华宗旨》',
+    title: 'Golden Flower Sleep',
+    tabs: [
+      {
+        id: 'about',
+        title: 'About',
+        subtitle: 'A Hidden Treasure in The Secret of the Golden Flower',
+        content: {
+          heading: 'About Golden Flower Sleep',
+          body: `The Secret of the Golden Flower is a Taoist classic of inner cultivation. Its goal was never sleep. It points far beyond it — toward the great coalescence of the Golden Flower, the full flowering of a person's inner light.
+
+Yet every step of that long path begins the same way: by turning the light around. Before anything else, the practitioner gathers in the attention that the eyes and ears scatter into the world all day, draws it inward, and lets the mind settle into stillness.
+
+Golden Flower Sleep takes only this first step — and stops there. It does not promise the classic's destination. It borrows the doorway, in two parts: first resting the gaze on the tip of the nose, then turning the light around, until the senses grow quiet. And a mind that has truly grown quiet does not need to be put to sleep. Sleep follows on its own.`,
+        },
+      },
+      {
+        id: 'steps',
+        title: 'The Steps',
+        subtitle: 'Tao Applied to Sleep',
+      },
+    ],
   },
-  { id: 'sleep-nutrition', title: 'Sleep Nutrition', annotation: null },
 ];
+
+// The Steps — Monday's full practice content inside the weekly cycle.
+export const ADVANCED_STEPS_CONTENT = {
+  intro: `Sit comfortably in bed, your back supported. Once you start, you won't need your phone again.`,
+  steps: [
+    {
+      id: 'rest-eyes',
+      icon: 'eye',
+      title: 'Rest Your Eyes on the Tip of Your Nose',
+      body: `Let your eyelids lower, and let your gaze rest softly on the tip of your nose. Don't stare, and don't try to see clearly — a soft, unfocused gaze is enough. If your eyes feel tired, simply let them close and move on. Stay here for a minute or two.`,
+    },
+    {
+      id: 'turn-light',
+      icon: 'sun',
+      title: 'Turn the Light Around',
+      body: `Now close your eyes. Let the point you were resting on drift inward, to the quiet space between your eyes — the Heavenly Heart. Let your hearing turn inward too. Rest your ears on the quietest sound in the room, or on the quiet itself. Don't go searching for it. Your ears will find their resting place on their own. Thoughts will come. Let them pass. Nothing needs your attention now. Stay here for a minute or two.`,
+    },
+    {
+      id: 'lie-down',
+      icon: 'bed',
+      title: 'Lie Down',
+      body: `Lie down, and let the practice end. There is nothing more to do — no watching, no listening, no following. If you are still awake, that's fine. Resting quietly is enough. Everything else can wait until morning.`,
+    },
+  ],
+};
 
 export const DAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
@@ -179,4 +222,43 @@ export const DAILY_QUOTES = [
   'Breathe out the day, breathe in the moon.',
   'Well rested is a quiet superpower.',
   'See you in the morning — the Tao is off duty.',
+];
+
+// ── Orientation (intro unit) ────────────────────────────────
+// One intro video placeholder + a small deck of flip flashcards. Viewing a
+// card's answer marks it complete; completing every card permanently unlocks
+// Basic and Advanced practice (see sleepOrientationStore). Real video and
+// question/answer copy are supplied later by the content team.
+
+export const ORIENTATION_VIDEO = {
+  id: 'orientation-intro',
+  title: 'Introduction',
+  videoUrl: null,
+};
+
+export const ORIENTATION_FLASHCARDS = [
+  {
+    id: 'what-is-taoist-sleep-1',
+    topic: 'What is Taoist Sleep?',
+    front: 'What is Taoist Sleep?',
+    back: 'Placeholder — the full answer will be added later.',
+  },
+  {
+    id: 'what-is-taoist-sleep-2',
+    topic: 'What is Taoist Sleep?',
+    front: 'What is Taoist Sleep?',
+    back: 'Placeholder — the full answer will be added later.',
+  },
+  {
+    id: 'different-from-apps-1',
+    topic: 'How is Taoist Sleep different from regular sleep apps?',
+    front: 'How is Taoist Sleep different from regular sleep apps?',
+    back: 'Placeholder — the full answer will be added later.',
+  },
+  {
+    id: 'different-from-apps-2',
+    topic: 'How is Taoist Sleep different from regular sleep apps?',
+    front: 'How is Taoist Sleep different from regular sleep apps?',
+    back: 'Placeholder — the full answer will be added later.',
+  },
 ];

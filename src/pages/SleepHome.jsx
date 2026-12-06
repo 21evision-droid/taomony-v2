@@ -3,13 +3,14 @@
 // keeps its own independent cycle record (sleepStore, tier-scoped).
 
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import {
   getActiveCycle,
   getLastCompletedCycle,
   BASIC_TIER,
   ADVANCED_TIER,
 } from '../data/sleepStore';
+import { isOrientationComplete } from '../data/sleepOrientationStore';
 
 const CARDS = [
   {
@@ -28,6 +29,7 @@ const CARDS = [
 
 export default function SleepHome() {
   const navigate = useNavigate();
+  const orientationDone = isOrientationComplete();
 
   const stateFor = (card) => {
     if (getActiveCycle(card.tier)) return { badge: 'In progress' };
@@ -51,6 +53,29 @@ export default function SleepHome() {
       </p>
 
       <div className="flex flex-col gap-3">
+        {/* Orientation — intro unit, always reviewable */}
+        <button
+          onClick={() => navigate('/sleep/orientation')}
+          className="bg-white rounded-xl p-4 text-left border border-stone-100 shadow-sm hover:shadow-md hover:border-stone-200 transition-all cursor-pointer"
+        >
+          <div className="flex items-center justify-between mb-1">
+            <h3 className="font-['Playfair_Display'] text-base text-stone-900">
+              Orientation
+            </h3>
+            {orientationDone ? (
+              <span className="flex items-center gap-1 text-[10px] font-medium px-1.5 py-0.5 rounded-full bg-stone-100 text-stone-500">
+                <CheckCircle2 size={12} className="text-stone-900" />
+                Completed
+              </span>
+            ) : (
+              <ArrowRight size={16} className="text-stone-400" />
+            )}
+          </div>
+          <p className="text-stone-500 text-xs leading-relaxed">
+            Understanding Taoist Sleep
+          </p>
+        </button>
+
         {CARDS.map((card) => {
           const state = stateFor(card);
           return (

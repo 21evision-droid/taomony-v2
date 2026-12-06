@@ -20,6 +20,7 @@ import Profile from './pages/Profile';
 import SleepHome from './pages/SleepHome';
 import SleepBasic from './pages/SleepBasic';
 import SleepAdvanced from './pages/SleepAdvanced';
+import SleepOrientation from './pages/SleepOrientation';
 import SleepReflection from './pages/SleepReflection';
 import TaoWeight from './pages/TaoWeight';
 
@@ -46,6 +47,7 @@ function App() {
             <Route path="meditate/harvest/:tier" element={<HarvestView />} />
             <Route path="meditate/harvest/:tier/reflection" element={<MeditationReflection />} />
             <Route path="sleep" element={<SleepHome />} />
+            <Route path="sleep/orientation" element={<SleepOrientation />} />
             <Route path="sleep/basic" element={<SleepBasic />} />
             <Route path="sleep/advanced" element={<SleepAdvanced />} />
             <Route path="sleep/advance" element={<Navigate to="/sleep/advanced" replace />} />

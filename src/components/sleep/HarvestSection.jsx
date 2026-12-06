@@ -21,7 +21,7 @@ const HARVEST_GROUPS = [
   { title: 'Practice', options: HARVEST_BEHAVIOR_OPTIONS },
 ];
 
-export default function HarvestSection({ tier, disabled }) {
+export default function HarvestSection({ tier, disabled, disabledHint }) {
   const navigate = useNavigate();
   // One group open at a time; null = collapsed (only tags shown).
   const [activeGroup, setActiveGroup] = useState(null);
@@ -101,7 +101,7 @@ export default function HarvestSection({ tier, disabled }) {
           </button>
           {disabled && (
             <p className="text-stone-400 text-xs text-center mt-2">
-              Complete your cycle to submit your Harvest.
+              {disabledHint || 'Complete your cycle to submit your Harvest.'}
             </p>
           )}
         </>
