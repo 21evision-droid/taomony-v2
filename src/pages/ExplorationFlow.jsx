@@ -45,6 +45,9 @@ const XFLOW_CSS = `
 .xflow label.opt { display: flex; gap: 12px; align-items: flex-start; padding: 13px 14px; margin: 0 0 10px; border: 1px solid #e3d9c6; border-radius: 12px; cursor: pointer; font-size: 17px; line-height: 1.4; background: #fff; }
 .xflow label.opt:hover { border-color: #b9a67e; }
 .xflow label.opt:has(input:checked) { border-color: #8a7a5c; background: #faf5ea; }
+.xflow label.opt:has(input:disabled) { cursor: default; }
+.xflow label.opt:has(input:disabled) span { color: #a9a08c; }
+.xflow label.opt:has(input:disabled):hover { border-color: #e3d9c6; }
 .xflow label.opt input { width: 20px; height: 20px; margin-top: 2px; accent-color: #8a7a5c; flex: none; }
 .xflow label.opt.none { border-style: dashed; color: #6b6152; }
 .xflow button { font-family: system-ui, sans-serif; font-size: 16px; font-weight: 600; background: #2e2a24; color: #fff; border: 0; border-radius: 999px; padding: 12px 26px; cursor: pointer; margin-top: 8px; }
