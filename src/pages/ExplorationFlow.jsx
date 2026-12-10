@@ -38,7 +38,7 @@ const XFLOW_CSS = `
 .xflow { min-height: 100%; background: #f4efe7; color: #2e2a24; font-family: Georgia, 'Times New Roman', serif; }
 .xflow * { box-sizing: border-box; }
 .xflow .card { max-width: 560px; margin: 48px auto; background: #fffdf8; border: 1px solid #e3d9c6; border-radius: 16px; padding: 28px 28px 32px; box-shadow: 0 4px 24px rgba(60,45,20,.08); }
-.xflow .kicker { font-family: system-ui, sans-serif; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #8a7a5c; margin: 0 0 6px; }
+.xflow .kicker { font-family: system-ui, sans-serif; font-size: 12px; letter-spacing: .14em; color: #8a7a5c; margin: 0 0 6px; }
 .xflow h1 { font-size: 26px; line-height: 1.25; margin: 0 0 4px; font-weight: 600; }
 .xflow .sub { font-family: system-ui, sans-serif; font-size: 14px; color: #7a6f5d; margin: 0 0 20px; }
 .xflow .prompt { font-family: system-ui, sans-serif; font-size: 16px; font-weight: 600; margin: 0 0 14px; }
@@ -67,7 +67,7 @@ const XFLOW_CSS = `
 .xflow .laozi { margin-top: 26px; padding-top: 18px; border-top: 1px solid #e3d9c6; display: flex; gap: 14px; align-items: flex-start; justify-content: center; }
 .xflow .laozi .icon { flex: none; width: 26px; height: 26px; margin-top: 1px; }
 .xflow .laozi .q { font-size: 17px; font-style: italic; line-height: 1.55; margin: 0; text-align: left; white-space: pre-line; }
-.xflow .laozi .a { font-family: system-ui, sans-serif; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #8a7a5c; margin: 8px 0 0; text-align: left; }
+.xflow .laozi .a { font-family: system-ui, sans-serif; font-size: 12px; letter-spacing: .1em; color: #8a7a5c; margin: 8px 0 0; text-align: left; }
 .xflow .person { position: relative; flex: none; width: 36px; height: 36px; border-radius: 50%; background: #f4efe7; border: 1px solid #e3d9c6; display: flex; align-items: center; justify-content: center; }
 .xflow .person svg { width: 22px; height: 22px; }
 .xflow .react { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-family: system-ui, sans-serif; font-size: 8.5px; font-weight: 800; letter-spacing: .05em; padding: 2px 5px; border-radius: 999px; color: #fff; pointer-events: none; }
@@ -155,7 +155,6 @@ function ExplorationFlow() {
     taoQuote,
     taoAttribution,
     lineTitle,
-    lineSubtitle,
     lineExplanation,
     answerPrompt,
     answerHint,
@@ -358,7 +357,6 @@ function ExplorationFlow() {
             <section>
               <p className="kicker">{kicker}</p>
               <h1>{lineTitle}</h1>
-              <p className="sub">{lineSubtitle}</p>
 
               <div
                 className="laozi"
