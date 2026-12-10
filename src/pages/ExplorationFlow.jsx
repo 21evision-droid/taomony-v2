@@ -155,6 +155,7 @@ function ExplorationFlow() {
     taoQuote,
     taoAttribution,
     lineTitle,
+    lineSubtitle,
     lineExplanation,
     answerPrompt,
     answerHint,
@@ -357,6 +358,7 @@ function ExplorationFlow() {
             <section>
               <p className="kicker">{kicker}</p>
               <h1>{lineTitle}</h1>
+              <p className="sub">{lineSubtitle}</p>
 
               <div
                 className="laozi"
