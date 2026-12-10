@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Journey cards — folded sample</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #f4efe7; font-family: Georgia, 'Times New Roman', serif; color: #3d362b; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 20px 18px 48px; }
+  .back { font-family: -apple-system, sans-serif; font-size: 13px; color: #8a7a5c; text-decoration: none; }
+  .kicker { font-family: -apple-system, sans-serif; font-size: 11px; letter-spacing: 2px; color: #a2937a; margin: 22px 0 6px; text-transform: uppercase; }
+  h1 { font-size: 30px; font-weight: 500; margin-bottom: 18px; }
+  .intro { font-size: 15px; line-height: 1.55; color: #5c5344; margin-bottom: 6px; }
+  .card { background: #fffdf8; border: 1px solid #e3d9c6; border-radius: 16px; padding: 16px 18px 14px; margin-top: 12px; position: relative; }
+  .num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: #efe7d8; color: #8a7a5c; font-family: -apple-system, sans-serif; font-size: 12px; font-weight: 600; vertical-align: middle; margin-right: 8px; }
+  .title { font-size: 17px; font-weight: 700; display: inline; vertical-align: middle; }
+  .days { font-family: -apple-system, sans-serif; font-size: 12px; color: #a2937a; margin: 4px 0 0 32px; }
+  .purpose { font-style: italic; font-size: 13.5px; line-height: 1.5; color: #8a7a5c; margin: 10px 0 0 32px; }
+  .badge { display: inline-block; font-family: -apple-system, sans-serif; font-size: 11px; font-weight: 600; color: #4a7a4f; background: #e6efe2; border-radius: 999px; padding: 2px 9px; margin-left: 8px; vertical-align: middle; }
+  .body { display: none; font-size: 14.5px; line-height: 1.6; color: #5c5344; margin: 12px 0 2px 32px; padding-top: 12px; border-top: 1px dashed #e3d9c6; }
+  .card.open .body { display: block; }
+  .row { display: flex; justify-content: space-between; align-items: center; margin: 12px 0 0 32px; }
+  .about { font-family: -apple-system, sans-serif; font-size: 12.5px; color: #a2937a; background: none; border: none; cursor: pointer; padding: 4px 0; }
+  .about .chev { display: inline-block; transition: transform .2s; }
+  .card.open .about .chev { transform: rotate(180deg); }
+  .enter { font-family: -apple-system, sans-serif; font-size: 13px; font-weight: 600; color: #fffdf8; background: #3d362b; border: none; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+  .enter.ghost { background: none; color: #a2937a; border: 1px solid #e3d9c6; font-weight: 500; }
+  .closing .body { margin-left: 0; }
+  .closing ol { margin: 0 0 8px 18px; font-size: 14.5px; line-height: 1.6; color: #5c5344; }
+  .closing .note { font-family: -apple-system, sans-serif; font-size: 12.5px; color: #a2937a; }
+  .hint { font-family: -apple-system, sans-serif; font-size: 12px; color: #b3a68d; text-align: center; margin-top: 26px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="#">← Back to Scenario</a>
+  <div class="kicker">Your Journey</div>
+  <h1>Discovering Your Nature</h1>
+  <div class="kicker">Introduction</div>
+  <p class="intro">A 14-day exploration of your relationship with yourself and the qualities you have learned to judge.</p>
+  <div class="kicker">Explorations</div>
+
+  <div class="card" id="c1">
+    <span class="num">1</span><span class="title">Meet Yourself Without Judgment</span><span class="badge">✓ Explored</span>
+    <div class="days">Day 1–3</div>
+    <p class="purpose">To experience the difference between seeing yourself clearly and immediately judging what you see.</p>
+    <div class="body">Spend a few moments describing yourself without deciding whether each quality is good or bad. You might notice qualities you usually explain, defend, or hide. For now, simply acknowledge that they are part of how you experience yourself.</div>
+    <div class="row">
+      <button class="about" onclick="toggle('c1')">About <span class="chev">▾</span></button>
+      <button class="enter">Open exploration →</button>
+    </div>
+  </div>
+
+  <div class="card" id="c2">
+    <span class="num">2</span><span class="title">Notice One Judgment</span>
+    <div class="days">Day 4–7</div>
+    <p class="purpose">To become aware of the inner standards through which you have learned to evaluate yourself.</p>
+    <div class="body">Notice one recurring judgment you make about yourself. When it appears, allow yourself to observe the thought before accepting it as a complete description of who you are. You do not need to replace it with a more positive thought.</div>
+    <div class="row">
+      <button class="about" onclick="toggle('c2')">About <span class="chev">▾</span></button>
+      <button class="enter ghost">Open exploration →</button>
+    </div>
+  </div>
+
+  <div class="card" id="c3">
+    <span class="num">3</span><span class="title">See Your Nature More Clearly</span>
+    <div class="days">Day 8–11</div>
+    <p class="purpose">To explore how a quality can be understood without being reduced to a weakness.</p>
+    <div class="body">Consider a quality you have often wished were different about yourself. Look at how that quality has shaped your choices, relationships, or way of moving through life. It may have protected you, cost you, or done both.</div>
+    <div class="row">
+      <button class="about" onclick="toggle('c3')">About <span class="chev">▾</span></button>
+      <button class="enter ghost">Open exploration →</button>
+    </div>
+  </div>
+
+  <div class="card" id="c4">
+    <span class="num">4</span><span class="title">Make Room for Who You Are</span>
+    <div class="days">Day 12–14</div>
+    <p class="purpose">To explore self-acceptance as an ongoing relationship with your own nature rather than a final conclusion about yourself.</p>
+    <div class="body">Bring together what you have noticed during this Journey. Consider the parts of yourself you have judged most strongly and the parts you have begun to see differently. Notice what it might mean to make room for yourself without requiring a final definition of who you should become.</div>
+    <div class="row">
+      <button class="about" onclick="toggle('c4')">About <span class="chev">▾</span></button>
+      <button class="enter ghost">Open exploration →</button>
+    </div>
+  </div>
+
+  <div class="card closing" id="c5">
+    <div class="kicker" style="margin-top:0">Closing Questions</div>
+    <div class="body">
+      <ol>
+        <li>What did I discover about the parts of myself I am most likely to judge?</li>
+        <li>What changed when I allowed a quality to exist without immediately calling it a flaw?</li>
+        <li>How might I make more room for who I am while still allowing myself to change?</li>
+      </ol>
+      <p class="note">You will reflect on these when you are ready to close your journey.</p>
+    </div>
+    <div class="row" style="margin-left:0">
+      <button class="about" onclick="toggle('c5')">For the end of the journey <span class="chev">▾</span></button>
+    </div>
+  </div>
+
+  <p class="hint">Sample only — default state shows title + days + one-line purpose.<br>Tap “About” to unfold the long text. One card open at a time.</p>
+</div>
+<script>
+  function toggle(id) {
+    var el = document.getElementById(id);
+    var wasOpen = el.classList.contains('open');
+    document.querySelectorAll('.card.open').forEach(function(c){ c.classList.remove('open'); });
+    if (!wasOpen) el.classList.add('open');
+  }
+</script>
+</body>
+</html>

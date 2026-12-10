@@ -67,6 +67,10 @@ function JourneyView() {
     getEngagements(journeyId)
   );
 
+  // Which card is unfolded — an exploration order or 'closing'. At most one
+  // at a time; toggling any card closes the previously open one.
+  const [openCard, setOpenCard] = useState(null);
+
   // True once the first exploration is engaged and the rest are resolved
   // (engaged or skipped) — this gates Harvest and "Continue to Reflection".
   const allComplete = useMemo(
@@ -168,6 +172,12 @@ function JourneyView() {
           const canEngage = isActiveJourney && !engagement;
           const canSkip = isActiveJourney && (!engagement || isSkipped);
 
+          // Folding works in every lifecycle state (active, closed/expired,
+          // not started); the entry/controls stay gated by lifecycle below.
+          const cardKey = String(practice.order);
+          const cardOpen = openCard === cardKey;
+          const handleToggle = () => setOpenCard(cardOpen ? null : cardKey);
+
           // Template cards (interactive 4-screen flow) replace Insight + skip.
           if (getExplorationTemplate(journey.id, practice.order)) {
             return (
@@ -175,6 +185,8 @@ function JourneyView() {
                 key={practice.order}
                 practice={practice}
                 engagement={engagement}
+                open={cardOpen}
+                onToggle={handleToggle}
                 onOpen={
                   isActiveJourney
                     ? () =>
@@ -192,6 +204,8 @@ function JourneyView() {
               key={practice.order}
               practice={practice}
               engagement={engagement}
+              open={cardOpen}
+              onToggle={handleToggle}
               onInsight={canEngage ? handleInsight(practice.order) : undefined}
               onSkip={canSkip ? handleSkip(practice.order) : undefined}
             />
@@ -221,20 +235,42 @@ function JourneyView() {
           Closing reflection preview
           ════════════════════════════════════════════════════ */}
       {closingReflection && closingReflection.length > 0 && (
-        <div className="mb-6 bg-stone-50 rounded-xl p-5 border border-stone-200">
-          <p className="text-stone-400 text-xs uppercase tracking-wider mb-3">
+        <div className="mb-6 bg-[#fffdf8] border border-[#e3d9c6] rounded-2xl px-[18px] pt-4 pb-[14px]">
+          <p className="text-[11px] tracking-[2px] text-[#a2937a] uppercase">
             Closing Questions
           </p>
-          <div className="flex flex-col gap-2">
-            {closingReflection.map((q, i) => (
-              <p key={i} className="text-stone-500 text-sm leading-relaxed">
-                {q}
+          {openCard === 'closing' && (
+            <div className="mt-3 pt-3 border-t border-dashed border-[#e3d9c6]">
+              <ol className="ml-[18px] mb-2 text-[14.5px] leading-[1.6] text-[#5c5344] list-decimal">
+                {closingReflection.map((q, i) => (
+                  <li key={i}>{q}</li>
+                ))}
+              </ol>
+              <p className="text-[12.5px] text-[#a2937a]">
+                You will reflect on these when you are ready to close your
+                journey.
               </p>
-            ))}
+            </div>
+          )}
+          <div className="flex items-center justify-between mt-3">
+            <button
+              type="button"
+              onClick={() =>
+                setOpenCard(openCard === 'closing' ? null : 'closing')
+              }
+              aria-expanded={openCard === 'closing'}
+              className="text-[12.5px] text-[#a2937a] py-1 cursor-pointer hover:text-[#8a7a5c] transition-colors"
+            >
+              For the end of the journey{' '}
+              <span
+                className={`inline-block transition-transform duration-200 ${
+                  openCard === 'closing' ? 'rotate-180' : ''
+                }`}
+              >
+                ▾
+              </span>
+            </button>
           </div>
-          <p className="text-stone-300 text-xs mt-4">
-            You will reflect on these when you are ready to close your journey.
-          </p>
         </div>
       )}
 
