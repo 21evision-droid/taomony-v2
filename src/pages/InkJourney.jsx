@@ -142,7 +142,7 @@ function InkJourney() {
         </section>
 
         {/* ── 4 · Dwelling + floating scroll ── */}
-        <section className={`ink-screen ${screen === 3 ? 'ink-on' : ''}`}>
+        <section className={`ink-screen ink-dwelling ${screen === 3 ? 'ink-on' : ''}`}>
           <img className="ink-bg" src={assets.dwellingScroll} alt="" />
           <div className="ink-mist" style={{ top: '56%' }} />
           <div className="ink-kicker">{config.challenge}</div>
