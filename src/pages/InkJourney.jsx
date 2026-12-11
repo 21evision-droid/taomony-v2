@@ -27,7 +27,8 @@ function InkJourney() {
   const [scrollOpen, setScrollOpen] = useState(false);
   const [laoziRevealed, setLaoziRevealed] = useState(false);
 
-  // Preload the five images at flow start so screen switches never flash white.
+  // Preload the five images + video at flow start so screen switches never
+  // flash white and screen 5's video is ready before it appears.
   useEffect(() => {
     if (!config) return;
     const images = [
@@ -41,6 +42,10 @@ function InkJourney() {
       const img = new Image();
       img.src = src;
     });
+    const video = document.createElement('video');
+    video.preload = 'auto';
+    video.src = config.assets.laoziWalking;
+    video.load();
   }, [config]);
 
   if (!config) {
@@ -88,7 +93,7 @@ function InkJourney() {
   const quoteLines = config.laozi.quote.split('\n');
 
   return (
-    <div className="h-full">
+    <div className="ink-stage">
       <div className="ink-phone">
         {/* ── 1 · Gate closed ── */}
         <section className={`ink-screen ${screen === 0 ? 'ink-on' : ''}`}>
