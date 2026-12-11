@@ -8,6 +8,7 @@ import ScenarioDetail from './pages/ScenarioDetail';
 import JourneyView from './pages/JourneyView';
 import JourneyReflection from './pages/JourneyReflection';
 import ExplorationFlow from './pages/ExplorationFlow';
+import InkJourney from './pages/InkJourney';
 import LearningArchive from './pages/LearningArchive';
 import Login from './pages/Login';
 import MeditationHome from './pages/MeditationHome';
@@ -42,6 +43,7 @@ function App() {
             {/* Learning routes: static routes before dynamic :dimensionSlug */}
             <Route path="learning" element={<LearningHome />} />
             <Route path="learning/scenario/:scenarioSlug" element={<ScenarioDetail />} />
+            <Route path="learning/ink/:scenarioSlug" element={<InkJourney />} />
             <Route path="learning/journey/:journeyId/reflection" element={<JourneyReflection />} />
             <Route path="learning/journey/:journeyId/exploration/:order" element={<ExplorationFlow />} />
             <Route path="learning/journey/:journeyId" element={<JourneyView />} />
