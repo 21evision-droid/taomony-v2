@@ -26,7 +26,7 @@ export const EXPLORATION_TEMPLATES = {
           'You described what happens — nothing more. No label, no verdict. Seeing it plainly is where acceptance starts.',
       },
       {
-        text: "I'm lazy.",
+        text: "I’m lazy.",
         lead: 'This is a verdict, not a fact.',
         body:
           'Underneath it is a simple fact: you often leave messages unanswered. The fact needs no label.',
@@ -35,10 +35,10 @@ export const EXPLORATION_TEMPLATES = {
         text: 'I speak slowly in meetings.',
         lead: 'This is clear seeing.',
         body:
-          "You described how you speak — you didn't say whether that is good or bad. That is the difference.",
+          "You described how you speak — you didn’t say whether that is good or bad. That is the difference.",
       },
       {
-        text: "I'm not confident enough.",
+        text: "I’m not confident enough.",
         lead: 'This is a verdict.',
         body:
           '“Enough” is where the judgment hides — it measures you against a standard nobody stated.',
@@ -47,7 +47,7 @@ export const EXPLORATION_TEMPLATES = {
         text: 'I enjoy being alone more than being in groups.',
         lead: 'This is clear seeing.',
         body:
-          "You described a preference — you didn't judge it. This is where acceptance starts.",
+          "You described a preference — you didn’t judge it. This is where acceptance starts.",
       },
       {
         text: 'There must be something wrong with me — I enjoy being alone too much.',
@@ -86,7 +86,7 @@ export const EXPLORATION_TEMPLATES = {
         right: true,
       },
     ],
-    answerRightLead: "That's it.",
+    answerRightLead: "That’s it.",
     answerRightBody:
       'You noticed a fact about yourself — and let it be a fact. That is self-knowing, the moment it happens.',
     doneBig:

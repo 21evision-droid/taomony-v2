@@ -23,14 +23,14 @@ import {
 } from '../data/explorationLogStore';
 
 const TAO_TEXT = {
-  note: "That's 3 — enough for one day. The rest will be here tomorrow.",
+  note: "That’s 3 — enough for one day. The rest will be here tomorrow.",
   bypass: 'Keep going anyway',
   go: 'Tao perspective in brief →',
   next: 'Next →',
   finish: 'Finish',
   progressSingle: 'Tao perspective in brief',
   closeHint:
-    "The Finish button lights up once you've found it — then it closes the exploration.",
+    "The Finish button lights up once you’ve found it — then it closes the exploration.",
   back: 'Back to Journey',
 };
 
