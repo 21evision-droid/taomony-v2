@@ -31,6 +31,7 @@ const INK_JOURNEYS = {
       cite: '《Tao Te Ching》Chapter 33',
     },
     journey: { id: 'embrace-your-nature', durationDays: 14 },
+    dimensionSlug: 'self-growth',
     assets: {
       gateClosed,
       gateOpen,

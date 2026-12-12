@@ -11,6 +11,7 @@
 import { useMemo, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { TAO_JOURNEYS } from '../data/learningMock';
+import { getInkJourney } from '../data/inkJourney';
 import {
   getActiveJourney,
   getArchiveRecord,
@@ -110,13 +111,19 @@ function JourneyView() {
     );
   }
 
+  // Back target: ink-wash journeys return to the Lao Zi screen (screen 5)
+  // instead of the retired text scenario page; everything else is unchanged.
+  const backTo = getInkJourney(journey.scenarioId)
+    ? `/learning/ink/${journey.scenarioId}?screen=5`
+    : `/learning/scenario/${journey.scenarioId}`;
+
   const { practices, closingReflection, introduction } = journey.content;
 
   return (
     <div className="flex flex-col min-h-full bg-[#f5efe6] px-5 pt-12 pb-6">
       {/* Back link */}
       <Link
-        to={`/learning/scenario/${journey.scenarioId}`}
+        to={backTo}
         className="text-stone-400 text-xs mb-4 hover:text-stone-600 transition-colors"
       >
         &larr; Back to Scenario
@@ -328,7 +335,7 @@ function JourneyView() {
             This journey has not been started.
           </p>
           <Link
-            to={`/learning/scenario/${journey.scenarioId}`}
+            to={backTo}
             className="block w-full py-3 bg-white border border-stone-200 rounded-xl text-stone-700 font-medium text-sm text-center hover:bg-stone-50 transition-colors"
           >
             Back to Scenario

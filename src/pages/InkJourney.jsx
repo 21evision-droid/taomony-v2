@@ -22,7 +22,11 @@ function InkJourney() {
 
   const config = getInkJourney(scenarioSlug);
 
-  const [screen, setScreen] = useState(0);
+  // Optional ?screen=N (1–5) lets the Journey page return straight to the
+  // Lao Zi screen. Clamped to the 5-screen range; default is screen 1.
+  const screenParam = parseInt(new URLSearchParams(location.search).get('screen'), 10);
+  const initialScreen = screenParam >= 1 && screenParam <= 5 ? screenParam - 1 : 0;
+  const [screen, setScreen] = useState(initialScreen);
   const [zoom, setZoom] = useState(false);
   const [scrollOpen, setScrollOpen] = useState(false);
   const [laoziRevealed, setLaoziRevealed] = useState(false);
@@ -48,6 +52,13 @@ function InkJourney() {
     video.load();
   }, [config]);
 
+  // Start the path push-in a frame after screen 3 (index 2) fades in.
+  useEffect(() => {
+    if (screen === 2) {
+      requestAnimationFrame(() => setZoom(true));
+    }
+  }, [screen]);
+
   if (!config) {
     return (
       <div className="flex flex-col items-center justify-center h-full bg-[#f5efe6] px-5">
@@ -61,13 +72,20 @@ function InkJourney() {
 
   const { assets } = config;
 
-  const go = (n) => {
-    setScreen(n);
-    if (n === 2) {
-      // Start the path push-in a frame after the screen fades in,
-      // matching the sample's requestAnimationFrame timing.
-      requestAnimationFrame(() => setZoom(true));
+  const go = (n) => setScreen(n);
+
+  const goBack = () => {
+    setScrollOpen(false);
+    if (screen === 0) {
+      navigate(`/learning/${config.dimensionSlug}`);
+      return;
     }
+    if (screen === 4) {
+      // Backing out of the Lao Zi screen: keep the scroll closed and show
+      // the "What Lao Zi says" link directly.
+      setLaoziRevealed(true);
+    }
+    setScreen(screen - 1);
   };
 
   const openScroll = () => setScrollOpen(true);
@@ -95,6 +113,11 @@ function InkJourney() {
   return (
     <div className="ink-stage">
       <div className="ink-phone">
+        {!scrollOpen && (
+          <button className="ink-back" onClick={goBack} aria-label="Back">
+            ←
+          </button>
+        )}
         {/* ── 1 · Gate closed ── */}
         <section className={`ink-screen ${screen === 0 ? 'ink-on' : ''}`}>
           <img className="ink-bg" src={assets.gateClosed} alt="" />

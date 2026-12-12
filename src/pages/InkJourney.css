@@ -434,6 +434,25 @@
   pointer-events: auto;
 }
 
+.ink-back {
+  position: absolute;
+  top: 14px;
+  left: 12px;
+  z-index: 30;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  line-height: 1;
+  color: #5d5545;
+  text-shadow: 0 1px 10px #f7f1e0, 0 0 22px #f7f1e0;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
 @keyframes ink-breathe {
   0%, 100% { opacity: 0.55; }
   50% { opacity: 1; }
