@@ -425,7 +425,7 @@ function ExplorationFlow() {
                 <p className="anscount">
                   Answer {ansIdx + 1} of {answers.length}
                 </p>
-                <p className="anshint" style={{ margin: '0 34px 12px 0' }}>
+                <p className="anshint" style={{ margin: '0 34px 12px 0' }} hidden={isRedo}>
                   {answerHint}
                 </p>
                 <div className="ansbody">
