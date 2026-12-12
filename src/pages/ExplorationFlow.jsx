@@ -9,13 +9,14 @@
 // record (engagement + append-only log entry) and shows screen 4. Leaving
 // early on screens 1–3 generates nothing — the card stays un-Explored.
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { getExplorationTemplate } from '../data/explorationTemplates';
 import { recordEngagement } from '../data/journeyStore';
 import {
   DAILY_LIMIT,
   getDailyClaimState,
+  getExplorationRecords,
   recordDailyClaims,
   setDailyBypass,
   appendExplorationRecord,
@@ -84,6 +85,9 @@ const XFLOW_CSS = `
 .xflow .anscard.wrong { opacity: .75; }
 .xflow .ansarrow { position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid #cbbfa4; background: #faf5ea; color: #6b5433; font-size: 17px; font-weight: 700; padding: 0; margin: 0; line-height: 1; }
 .xflow .ansarrow:hover { border-color: #8a7a5c; }
+.xflow .anscard.redo { cursor: default; }
+.xflow .anscard.redo .person { animation: none; }
+.xflow .redo-line { font-family: system-ui, sans-serif; text-align: center; font-style: italic; font-size: 13px; color: #b0a58f; margin: 18px 0 0; }
 .xflow .anscount { font-family: system-ui, sans-serif; font-size: 12px; color: #8a7a5c; margin: 0 34px 10px 0; }
 .xflow .ansbody { display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.4; padding-right: 26px; }
 .xflow .anshint { font-family: system-ui, sans-serif; font-size: 12px; color: #9a8d76; margin: 10px 0 0; }
@@ -128,6 +132,13 @@ function ExplorationFlow() {
   const [idx, setIdx] = useState(0);
   const [ansIdx, setAnsIdx] = useState(0);
   const [ansResult, setAnsResult] = useState(null); // null | 'yes' | 'no'
+
+  // Redo state: this journey+order already has a finished record in the log.
+  const isRedo = useMemo(
+    () =>
+      getExplorationRecords(journeyId).some((r) => r.order === Number(order)),
+    [journeyId, order]
+  );
 
   if (!template) {
     return (
@@ -238,7 +249,7 @@ function ExplorationFlow() {
 
   // Lit Finish only: generate the formal record, then show screen 4.
   const handleFinish = () => {
-    if (ansResult !== 'yes') return;
+    if (!isRedo && ansResult !== 'yes') return;
     recordEngagement(journeyId, Number(order), 'explored');
     appendExplorationRecord({
       journeyId,
@@ -392,20 +403,21 @@ function ExplorationFlow() {
               </p>
 
               <div
-                className={`anscard${
+                className={`anscard${isRedo ? ' redo' : ''}${
                   ansResult === 'yes'
                     ? ' right'
                     : ansResult === 'no'
                     ? ' wrong'
                     : ''
                 }`}
-                onClick={handleAnsPick}
+                onClick={isRedo ? undefined : handleAnsPick}
               >
                 <button
                   type="button"
                   className="ansarrow"
                   title="Next answer"
                   aria-label="Next answer"
+                  disabled={isRedo}
                   onClick={handleAnsNext}
                 >
                   →
@@ -436,6 +448,10 @@ function ExplorationFlow() {
                 </div>
               </div>
 
+              {isRedo && (
+                <p className="redo-line">You've found this line before.</p>
+              )}
+
               <div className="reply" hidden={ansResult !== 'yes'}>
                 <b>{answerRightLead}</b> {answerRightBody}
               </div>
@@ -443,15 +459,15 @@ function ExplorationFlow() {
               <div className="row">
                 <button
                   type="button"
-                  className={ansResult === 'yes' ? '' : 'ghost'}
-                  disabled={ansResult !== 'yes'}
+                  className={ansResult === 'yes' || isRedo ? '' : 'ghost'}
+                  disabled={!isRedo && ansResult !== 'yes'}
                   onClick={handleFinish}
                 >
                   {TAO_TEXT.finish}
                 </button>
               </div>
 
-              <p className="note" hidden={ansResult === 'yes'}>
+              <p className="note" hidden={ansResult === 'yes' || isRedo}>
                 {TAO_TEXT.closeHint}
               </p>
             </section>
