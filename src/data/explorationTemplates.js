@@ -95,6 +95,89 @@ export const EXPLORATION_TEMPLATES = {
     doneNote:
       'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
   },
+
+  'embrace-your-nature:2': {
+    journeyId: 'embrace-your-nature',
+    order: 2,
+    kicker: 'Self-acceptance · Day 4–7',
+    title: 'Notice One Judgment',
+    subtitle: 'Exploration, not a test. There are no right or wrong answers here.',
+    prompt: 'Which of these voices sound familiar? Check any that visit you.',
+    sentences: [
+      {
+        text: 'I should be further along by now.',
+        lead: 'Behind this voice is a timeline.',
+        body:
+          '“Further along” measures your life against a schedule nobody showed you. Notice the schedule, and the voice loses its authority — it becomes one measure among many, not the truth about you.',
+      },
+      {
+        text: 'Other people my age seem to have it figured out.',
+        lead: 'Behind this voice is a comparison.',
+        body:
+          'You are measuring your inside against other people’s outside. The standard was never yours; it was borrowed at a glance.',
+      },
+      {
+        text: 'I keep disappointing myself.',
+        lead: 'Behind this voice is an expectation you never agreed to.',
+        body:
+          'Disappointment needs a promise first. It may be worth asking who made that promise, and when.',
+      },
+      {
+        text: 'I haven’t earned the right to rest yet.',
+        lead: 'Behind this voice is a ledger.',
+        body:
+          'Rest becomes a payment, and you are always slightly in debt. In nature, nothing earns the night. It simply comes.',
+      },
+    ],
+    noneText: 'None of these sound like me',
+    noneLead: 'None of these voices sound familiar — that is fine too.',
+    noneBody:
+      'Judgments speak in many accents. The exploration stays the same: when a verdict about yourself appears today, pause and ask what standard it is measuring you against — and whether that standard was ever yours.',
+    taoQuote:
+      'When people see some things as beautiful, other things become ugly.\nWhen people see some things as good, other things become bad.',
+    taoAttribution: '《Tao Te Ching》Chapter 2',
+    lineTitle: 'Stay with the line',
+    lineSubtitle:
+      'One line from the classic — this is the heart of this exploration.',
+    lineExplanation: [
+      {
+        bold: 'When people see some things as good',
+        rest: '— a standard is set.',
+      },
+      {
+        bold: 'Other things become bad',
+        rest:
+          '— whatever falls outside it is judged. Including, often, yourself.',
+      },
+    ],
+    answerPrompt: 'Which of these is noticing one judgment?',
+    answerHint:
+      'Tap the circle to choose this one. Tap the arrow to see another answer.',
+    answers: [
+      {
+        text: 'Replacing “I’m behind” with “I’m exactly where I should be.”',
+        right: false,
+      },
+      {
+        text:
+          'Proving the judgment wrong with evidence of everything you’ve achieved.',
+        right: false,
+      },
+      {
+        text:
+          'Hearing “I should be further along” and asking: further along whose road?',
+        right: true,
+      },
+    ],
+    answerRightLead: 'Yes.',
+    answerRightBody:
+      'You noticed the judgment — and the standard behind it — without obeying or fighting it.',
+    doneBig:
+      'You heard one judgment today — and the standard hiding inside it. It can keep speaking. It no longer gets the final word.',
+    doneBadge: '✓ Explored — earned by finishing',
+    doneNote:
+      'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
+  },
 };
 
 export function getExplorationTemplate(journeyId, order) {
