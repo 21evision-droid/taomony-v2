@@ -178,6 +178,89 @@ export const EXPLORATION_TEMPLATES = {
     doneNote:
       'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
   },
+
+  'embrace-your-nature:3': {
+    journeyId: 'embrace-your-nature',
+    order: 3,
+    kicker: 'Self-acceptance · Day 8–11',
+    title: 'See Your Nature More Clearly',
+    subtitle: 'Exploration, not a test. There are no right or wrong answers here.',
+    prompt: 'Which of these sound like your nature? Check any that fit.',
+    sentences: [
+      {
+        text: 'I think best when I am alone and unhurried.',
+        lead: 'That is a way of working, not a social flaw.',
+        body:
+          'Some minds open in company; yours opens in quiet. Knowing which one you have saves years of forcing the other.',
+      },
+      {
+        text: 'Crowds drain me, even when I enjoy the people.',
+        lead: 'Enjoyment and cost are different ledgers.',
+        body:
+          'You can love people and still be emptied by noise. Your nature is not rejecting them; it is asking for recovery.',
+      },
+      {
+        text: 'I come alive at certain hours, and go flat at others.',
+        lead: 'You have a tide, like everything in nature.',
+        body:
+          'Energy that rises and falls is not inconsistency. It is a rhythm asking to be worked with, not against.',
+      },
+      {
+        text: 'I need a long time to decide, then I rarely change my mind.',
+        lead: 'Slow is not the same as stuck.',
+        body:
+          'Your decisions ripen rather than snap. What looks like hesitation from outside is thoroughness from inside.',
+      },
+    ],
+    noneText: 'None of these sound like me',
+    noneLead: 'None of these describe me — that is useful too.',
+    noneBody:
+      'Nature shows itself in other ways: what restores you, what drains you, when you come alive. Watch for those this week; they are the same map.',
+    taoQuote:
+      'Man follows the earth.\nEarth follows heaven.\nHeaven follows the Tao.\nTao follows what is natural.',
+    taoAttribution: '《Tao Te Ching》Chapter 25',
+    lineTitle: 'Stay with the line',
+    lineSubtitle:
+      'One line from the classic — this is the heart of this exploration.',
+    lineExplanation: [
+      {
+        bold: 'Tao follows what is natural',
+        rest: '— even the Tao does not force itself into another shape.',
+      },
+      {
+        bold: 'Man follows the earth',
+        rest:
+          '— your nature is not an obstacle to the way. It is where the way begins.',
+      },
+    ],
+    answerPrompt: 'Which of these is seeing your nature clearly?',
+    answerHint:
+      'Tap the circle to choose this one. Tap the arrow to see another answer.',
+    answers: [
+      {
+        text:
+          'Listing your strengths and weaknesses and working on the weaknesses.',
+        right: false,
+      },
+      {
+        text: 'Copying the habits of someone whose life you admire.',
+        right: false,
+      },
+      {
+        text:
+          'Noticing you think best alone, and protecting quiet time without apologizing for it.',
+        right: true,
+      },
+    ],
+    answerRightLead: 'Yes.',
+    answerRightBody:
+      'You saw the pattern as nature — not a flaw to fix, not a trait to perform. Just the shape you were given to work with.',
+    doneBig:
+      'You are not a rough draft of someone else. You are a nature, becoming clearer to itself.',
+    doneBadge: '✓ Explored — earned by finishing',
+    doneNote:
+      'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
+  },
 };
 
 export function getExplorationTemplate(journeyId, order) {
