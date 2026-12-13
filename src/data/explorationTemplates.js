@@ -217,7 +217,7 @@ export const EXPLORATION_TEMPLATES = {
     noneBody:
       'Nature shows itself in other ways: what restores you, what drains you, when you come alive. Watch for those this week; they are the same map.',
     taoQuote:
-      'Man follows the earth.\nEarth follows heaven.\nHeaven follows the Tao.\nTao follows what is natural.',
+      'Each of us follows the world we live in.\nThat world follows the universe.\nThe universe follows the Tao.\nTao follows what is natural.',
     taoAttribution: '《Tao Te Ching》Chapter 25',
     lineTitle: 'Stay with the line',
     lineSubtitle:
@@ -228,7 +228,7 @@ export const EXPLORATION_TEMPLATES = {
         rest: '— even the Tao does not force itself into another shape.',
       },
       {
-        bold: 'Man follows the earth',
+        bold: 'Each of us follows the world we live in',
         rest:
           '— your nature is not an obstacle to the way. It is where the way begins.',
       },
