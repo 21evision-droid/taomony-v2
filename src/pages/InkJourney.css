@@ -448,8 +448,9 @@
   line-height: 1;
   color: #5d5545;
   text-shadow: 0 1px 10px #f7f1e0, 0 0 22px #f7f1e0;
-  background: none;
+  background: rgba(247, 241, 224, 0.78);
   border: none;
+  border-radius: 999px;
   cursor: pointer;
 }
 

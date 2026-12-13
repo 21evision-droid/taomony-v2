@@ -261,6 +261,88 @@ export const EXPLORATION_TEMPLATES = {
     doneNote:
       'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
   },
+
+  'embrace-your-nature:4': {
+    journeyId: 'embrace-your-nature',
+    order: 4,
+    kicker: 'Self-acceptance · Day 12–14',
+    title: 'Make Room for Who You Are',
+    subtitle: 'Exploration, not a test. There are no right or wrong answers here.',
+    prompt: 'Where does your life still not fit you? Check any that ring true.',
+    sentences: [
+      {
+        text: 'My schedule is full of things I never chose.',
+        lead: 'A full schedule is not the same as a chosen one.',
+        body:
+          'Making room starts small: one hour a week that belongs to your nature, defended like an appointment.',
+      },
+      {
+        text: 'I say yes to keep the peace, then resent it later.',
+        lead: 'The resentment is information.',
+        body:
+          'It marks the exact place where your nature was overruled. A kind no, said early, costs less than a resentful yes.',
+      },
+      {
+        text: 'I keep waiting to become someone else before I start living.',
+        lead: 'The waiting room has no door marked “ready.”',
+        body:
+          'Life arranged around who you are now is not settling. It is the only ground anything real can grow from.',
+      },
+      {
+        text: 'The things that restore me are the first things I cut.',
+        lead: 'What restores you is not a reward for finishing.',
+        body:
+          'It is part of how you function. Cutting it first is borrowing from the well you drink from.',
+      },
+    ],
+    noneText: 'None of these sound like me',
+    noneLead: 'None of these ring true — then your life may already fit you.',
+    noneBody:
+      'Notice what made that possible, and protect it. Room, once made, still needs tending.',
+    taoQuote:
+      'Knowing contentment is freedom from disgrace.\nKnowing when to stop is freedom from danger.',
+    taoAttribution: '《Tao Te Ching》Chapter 44',
+    lineTitle: 'Stay with the line',
+    lineSubtitle:
+      'One line from the classic — this is the heart of this exploration.',
+    lineExplanation: [
+      {
+        bold: 'Knowing when to stop',
+        rest: '— room is made by stopping, not by adding.',
+      },
+      {
+        bold: 'Freedom from danger',
+        rest: '— a life that fits you does not need to be escaped from.',
+      },
+    ],
+    answerPrompt: 'Which of these is making room for who you are?',
+    answerHint:
+      'Tap the circle to choose this one. Tap the arrow to see another answer.',
+    answers: [
+      {
+        text: 'Filling every free hour with self-improvement.',
+        right: false,
+      },
+      {
+        text:
+          'Waiting until you feel confident enough to change your schedule.',
+        right: false,
+      },
+      {
+        text:
+          'Declining one draining commitment and giving that hour to what restores you.',
+        right: true,
+      },
+    ],
+    answerRightLead: 'Yes.',
+    answerRightBody:
+      'Room is not found. It is made — one honest boundary, one protected hour at a time.',
+    doneBig:
+      'You do not need a different nature. You need a life with room for the one you have.',
+    doneBadge: '✓ Explored — earned by finishing',
+    doneNote:
+      'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
+  },
 };
 
 export function getExplorationTemplate(journeyId, order) {
