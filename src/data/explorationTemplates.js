@@ -11,10 +11,10 @@
 // or "verdict") plus the explanation, verbatim from the sample.
 
 export const EXPLORATION_TEMPLATES = {
-  'embrace-your-nature:1': {
-    journeyId: 'embrace-your-nature',
+  'self-acceptance:1': {
+    journeyId: 'self-acceptance',
     order: 1,
-    kicker: 'Self-acceptance · Day 1–3',
+    kicker: 'Self-acceptance',
     title: 'Meet Yourself Without Judgment',
     subtitle: 'Exploration, not a test. There are no right or wrong answers here.',
     prompt: 'Which of these sound like you? Check any that fit.',
@@ -96,10 +96,10 @@ export const EXPLORATION_TEMPLATES = {
       'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
   },
 
-  'embrace-your-nature:2': {
-    journeyId: 'embrace-your-nature',
-    order: 2,
-    kicker: 'Self-acceptance · Day 4–7',
+  'perfectionism:1': {
+    journeyId: 'perfectionism',
+    order: 1,
+    kicker: 'Perfectionism',
     title: 'Notice One Judgment',
     subtitle: 'Exploration, not a test. There are no right or wrong answers here.',
     prompt: 'Which of these voices sound familiar? Check any that visit you.',
@@ -179,10 +179,10 @@ export const EXPLORATION_TEMPLATES = {
       'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
   },
 
-  'embrace-your-nature:3': {
-    journeyId: 'embrace-your-nature',
-    order: 3,
-    kicker: 'Self-acceptance · Day 8–11',
+  'identity:1': {
+    journeyId: 'identity',
+    order: 1,
+    kicker: 'Identity',
     title: 'See Your Nature More Clearly',
     subtitle: 'Exploration, not a test. There are no right or wrong answers here.',
     prompt: 'Which of these sound like your nature? Check any that fit.',
@@ -262,10 +262,10 @@ export const EXPLORATION_TEMPLATES = {
       'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
   },
 
-  'embrace-your-nature:4': {
-    journeyId: 'embrace-your-nature',
-    order: 4,
-    kicker: 'Self-acceptance · Day 12–14',
+  'personal-transformation:1': {
+    journeyId: 'personal-transformation',
+    order: 1,
+    kicker: 'Personal transformation',
     title: 'Make Room for Who You Are',
     subtitle: 'Exploration, not a test. There are no right or wrong answers here.',
     prompt: 'Where does your life still not fit you? Check any that ring true.',
@@ -345,6 +345,21 @@ export const EXPLORATION_TEMPLATES = {
   },
 };
 
+// Legacy keys from before the Phase 1 restructure: the four explorations that
+// once belonged to the single 'embrace-your-nature' journey are now four
+// separate challenges. This map keeps any stale reference working.
+export const LEGACY_TEMPLATE_KEY_MAP = {
+  'embrace-your-nature:1': 'self-acceptance:1',
+  'embrace-your-nature:2': 'perfectionism:1',
+  'embrace-your-nature:3': 'identity:1',
+  'embrace-your-nature:4': 'personal-transformation:1',
+};
+
 export function getExplorationTemplate(journeyId, order) {
-  return EXPLORATION_TEMPLATES[`${journeyId}:${order}`] || null;
+  const key = `${journeyId}:${order}`;
+  return (
+    EXPLORATION_TEMPLATES[key] ||
+    EXPLORATION_TEMPLATES[LEGACY_TEMPLATE_KEY_MAP[key]] ||
+    null
+  );
 }

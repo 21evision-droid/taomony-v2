@@ -38,14 +38,31 @@ function DimensionScenarios() {
   // ── Specific challenges for this dimension (confirmed taxonomy) ──
   const challenges = getSpecificChallenges(dimensionSlug);
   const segments = challenges.map((c, i) => ({
-    label: c.label,
+    label: c.shortLabel || c.label,
     color: WHEEL_PALETTE[i % WHEEL_PALETTE.length],
   }));
 
   const handleEnter = () => {
     if (!selectedLabel) return;
-    const challenge = challenges.find((c) => c.label === selectedLabel);
+    const challenge = challenges.find(
+      (c) => (c.shortLabel || c.label) === selectedLabel
+    );
     if (!challenge) return;
+
+    // Self & Growth content challenges (Phase 1) enter their interactive
+    // exploration flow directly. Self-acceptance keeps the ink-wash gate;
+    // the others open their first exploration. Challenges without
+    // exploration content stay "Coming soon".
+    if (challenge.exploration) {
+      if (challenge.slug === 'self-acceptance') {
+        navigate('/learning/ink/self-acceptance');
+      } else {
+        navigate(
+          `/learning/journey/${challenge.exploration.journeyId}/exploration/${challenge.exploration.order}`
+        );
+      }
+      return;
+    }
 
     const scenario = challenge.scenarioId
       ? SCENARIO_TAGS.find((s) => s.id === challenge.scenarioId)

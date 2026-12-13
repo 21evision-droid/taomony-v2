@@ -24,16 +24,61 @@ function cardKey(journeyId, order) {
   return `${journeyId}:${order}`;
 }
 
+// Phase 1 restructure: the single 'embrace-your-nature' journey's four
+// explorations became four separate challenges. Map old order → new slug.
+const LEGACY_JOURNEY_MAP = {
+  'embrace-your-nature': {
+    1: 'self-acceptance',
+    2: 'perfectionism',
+    3: 'identity',
+    4: 'personal-transformation',
+  },
+};
+
+function migrateLegacyJourneys(data) {
+  let changed = false;
+
+  if (Array.isArray(data.entries)) {
+    data.entries = data.entries.map((entry) => {
+      const map = LEGACY_JOURNEY_MAP[entry.journeyId];
+      if (map && map[entry.order]) {
+        changed = true;
+        return { ...entry, journeyId: map[entry.order], order: 1 };
+      }
+      return entry;
+    });
+  }
+
+  const nextCards = {};
+  for (const [key, value] of Object.entries(data.cards || {})) {
+    const [journeyId, orderStr] = key.split(':');
+    const map = LEGACY_JOURNEY_MAP[journeyId];
+    const order = Number(orderStr);
+    if (map && map[order]) {
+      changed = true;
+      nextCards[`${map[order]}:1`] = value;
+    } else {
+      nextCards[key] = value;
+    }
+  }
+  data.cards = nextCards;
+
+  return changed;
+}
+
 function read() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return { cards: {}, entries: [] };
     const data = JSON.parse(raw);
-    if (Array.isArray(data.entries)) {
-      return { cards: data.cards || {}, entries: data.entries };
+    // Legacy flat shape (cards only, no entries) migrates in place too.
+    const result = Array.isArray(data.entries)
+      ? { cards: data.cards || {}, entries: data.entries }
+      : { cards: data, entries: [] };
+    if (migrateLegacyJourneys(result)) {
+      write(result);
     }
-    // Legacy shape (flat card map) — no entries yet.
-    return { cards: data, entries: [] };
+    return result;
   } catch {
     return { cards: {}, entries: [] };
   }

@@ -44,6 +44,13 @@ function App() {
             <Route path="learning" element={<LearningHome />} />
             <Route path="learning/scenario/:scenarioSlug" element={<ScenarioDetail />} />
             <Route path="learning/ink/:scenarioSlug" element={<InkJourney />} />
+            {/* Phase 1 restructure: legacy embrace-your-nature routes redirect
+                to the four split challenges. */}
+            <Route path="learning/journey/embrace-your-nature" element={<Navigate to="/learning/journey/self-acceptance/exploration/1" replace />} />
+            <Route path="learning/journey/embrace-your-nature/exploration/1" element={<Navigate to="/learning/journey/self-acceptance/exploration/1" replace />} />
+            <Route path="learning/journey/embrace-your-nature/exploration/2" element={<Navigate to="/learning/journey/perfectionism/exploration/1" replace />} />
+            <Route path="learning/journey/embrace-your-nature/exploration/3" element={<Navigate to="/learning/journey/identity/exploration/1" replace />} />
+            <Route path="learning/journey/embrace-your-nature/exploration/4" element={<Navigate to="/learning/journey/personal-transformation/exploration/1" replace />} />
             <Route path="learning/journey/:journeyId/reflection" element={<JourneyReflection />} />
             <Route path="learning/journey/:journeyId/exploration/:order" element={<ExplorationFlow />} />
             <Route path="learning/journey/:journeyId" element={<JourneyView />} />

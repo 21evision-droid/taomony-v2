@@ -30,7 +30,7 @@ const INK_JOURNEYS = {
       quote: '“Knowing others is wisdom.\nKnowing yourself is enlightenment.”',
       cite: '《Tao Te Ching》Chapter 33',
     },
-    journey: { id: 'embrace-your-nature', durationDays: 14 },
+    journey: { id: 'self-acceptance', durationDays: 3 },
     dimensionSlug: 'self-growth',
     assets: {
       gateClosed,
