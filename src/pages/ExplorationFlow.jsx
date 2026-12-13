@@ -32,7 +32,6 @@ const TAO_TEXT = {
   progressSingle: 'Tao perspective in brief',
   closeHint:
     "The Finish button lights up once you’ve found it — then it closes the exploration.",
-  back: 'Back to Journey',
 };
 
 // Scoped copy of the sample's design system (all selectors under `.xflow`).
@@ -489,7 +488,7 @@ function ExplorationFlow() {
                 </p>
                 <p className="note">{doneNote}</p>
                 <button type="button" className="app-back" onClick={handleBack}>
-                  {TAO_TEXT.back}
+                  {hasJourney ? 'Back to Journey' : 'Back to Challenges'}
                 </button>
               </div>
             </section>

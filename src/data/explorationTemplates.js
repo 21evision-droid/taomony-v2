@@ -343,6 +343,85 @@ export const EXPLORATION_TEMPLATES = {
     doneNote:
       'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
   },
+
+  'growing-with-the-tao:1': {
+    journeyId: 'growing-with-the-tao',
+    order: 1,
+    kicker: 'Growing with the Tao',
+    title: 'Grow in Your Season',
+    subtitle: 'Exploration, not a test. There are no right or wrong answers here.',
+    prompt: 'Which of these sound like you? Check any that fit.',
+    sentences: [
+      {
+        text: 'I keep checking whether I am growing fast enough.',
+        lead: 'Measuring does not make anything grow.',
+        body:
+          'A plant checked every hour grows no faster. Growth happens between the checks, in the unmeasured days.',
+      },
+      {
+        text: 'Other people’s progress makes mine feel small.',
+        lead: 'Bamboo and pine keep different seasons.',
+        body:
+          'Comparing heights across species tells you nothing. Your season is not late; it is yours.',
+      },
+      {
+        text: 'I want the result without the slow middle part.',
+        lead: 'The slow middle is where the growing happens.',
+        body:
+          'Skipping it would not give you the result sooner. It would give you a result with no roots.',
+      },
+      {
+        text: 'Nothing I achieve ever feels like enough.',
+        lead: 'The finish line moves because you carry it with you.',
+        body:
+          'It is not that the achievements are small. The standard of “enough” keeps moving in your hand. The Tao does not ask whether you are enough. It asks whether you are still growing in your season.',
+      },
+    ],
+    noneText: 'None of these sound like me',
+    noneLead: 'None of these sound like you — then you may already trust your season.',
+    noneBody:
+      'Notice what that trust feels like, and return to it when the measuring starts again.',
+    taoQuote: 'A journey of a thousand miles begins with a single step.',
+    taoAttribution: '《Tao Te Ching》Chapter 64',
+    lineTitle: 'Stay with the line',
+    lineSubtitle:
+      'One line from the classic — this is the heart of this exploration.',
+    lineExplanation: [
+      {
+        bold: 'A single step',
+        rest: '— not small, but the only real unit of any journey.',
+      },
+      {
+        bold: 'A thousand miles',
+        rest:
+          '— the Tao does not hurry any living thing. Growth keeps its own time.',
+      },
+    ],
+    answerPrompt: 'Which of these is growing with the Tao?',
+    answerHint:
+      'Tap the circle to choose this one. Tap the arrow to see another answer.',
+    answers: [
+      {
+        text: 'Setting yourself a harder deadline to grow faster.',
+        right: false,
+      },
+      {
+        text: 'Comparing your progress with someone else’s every day.',
+        right: false,
+      },
+      {
+        text: 'Taking one step today, then putting the measuring tape away.',
+        right: true,
+      },
+    ],
+    answerRightLead: 'Yes.',
+    answerRightBody:
+      'One step, fully taken, is the whole journey in miniature. The season does the rest.',
+    doneBig: 'You are not behind. You are in season.',
+    doneBadge: '✓ Explored — earned by finishing',
+    doneNote:
+      'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
+  },
 };
 
 // Legacy keys from before the Phase 1 restructure: the four explorations that

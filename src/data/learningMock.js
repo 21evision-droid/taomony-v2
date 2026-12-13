@@ -222,7 +222,7 @@ export const SPECIFIC_CHALLENGES = [
   { dimensionSlug: 'self-growth', slug: 'perfectionism', label: 'Perfectionism', exploration: { journeyId: 'perfectionism', order: 1 } },
   { dimensionSlug: 'self-growth', slug: 'identity', label: 'Identity', exploration: { journeyId: 'identity', order: 1 } },
   { dimensionSlug: 'self-growth', slug: 'personal-transformation', label: 'Personal transformation', exploration: { journeyId: 'personal-transformation', order: 1 } },
-  { dimensionSlug: 'self-growth', slug: 'growing-with-the-tao', label: 'Growing with the Tao', shortLabel: 'Growing with Tao', exploration: null },
+  { dimensionSlug: 'self-growth', slug: 'growing-with-the-tao', label: 'Growing with the Tao', exploration: { journeyId: 'growing-with-the-tao', order: 1 } },
 ];
 
 // ═══════════════════════════════════════════════════════════

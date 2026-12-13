@@ -38,15 +38,13 @@ function DimensionScenarios() {
   // ── Specific challenges for this dimension (confirmed taxonomy) ──
   const challenges = getSpecificChallenges(dimensionSlug);
   const segments = challenges.map((c, i) => ({
-    label: c.shortLabel || c.label,
+    label: c.label,
     color: WHEEL_PALETTE[i % WHEEL_PALETTE.length],
   }));
 
   const handleEnter = () => {
     if (!selectedLabel) return;
-    const challenge = challenges.find(
-      (c) => (c.shortLabel || c.label) === selectedLabel
-    );
+    const challenge = challenges.find((c) => c.label === selectedLabel);
     if (!challenge) return;
 
     // Self & Growth content challenges (Phase 1) enter their interactive
