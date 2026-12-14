@@ -148,3 +148,12 @@ export function getExplorationRecords(journeyId) {
     .entries.filter((e) => e.journeyId === journeyId)
     .sort((a, b) => new Date(b.completedAt) - new Date(a.completedAt));
 }
+
+/**
+ * Every finished-exploration record across all journeys, newest first.
+ */
+export function getAllExplorationRecords() {
+  return read()
+    .entries.slice()
+    .sort((a, b) => new Date(b.completedAt) - new Date(a.completedAt));
+}

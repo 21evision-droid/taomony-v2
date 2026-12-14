@@ -8,6 +8,7 @@ import ProfileStats from '../components/profile/ProfileStats';
 import RankingTimeline from '../components/profile/RankingTimeline';
 import CommentActivity from '../components/profile/CommentActivity';
 import MeditationRecordCard from '../components/profile/MeditationRecordCard';
+import ExplorationRecords from '../components/learning/ExplorationRecords';
 import { getCompletedRecords } from '../data/meditationStore';
 
 export default function Profile() {
@@ -67,6 +68,14 @@ export default function Profile() {
               No completed meditations yet.
             </p>
           )}
+        </div>
+
+        {/* Exploration records — finished explorations across all journeys */}
+        <div className="mt-8 pt-6 border-t border-stone-200">
+          <p className="text-stone-400 text-xs uppercase tracking-wider mb-3">
+            Exploration records
+          </p>
+          <ExplorationRecords />
         </div>
       </div>
     </div>

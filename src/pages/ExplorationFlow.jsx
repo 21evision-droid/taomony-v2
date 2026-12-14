@@ -12,6 +12,7 @@
 import { useMemo, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { getExplorationTemplate } from '../data/explorationTemplates';
+import { getDimensionSlugForJourney } from '../data/learningMock';
 import { recordEngagement } from '../data/journeyStore';
 import {
   DAILY_LIMIT,
@@ -53,8 +54,10 @@ const XFLOW_CSS = `
 .xflow button { font-family: system-ui, sans-serif; font-size: 16px; font-weight: 600; background: #2e2a24; color: #fff; border: 0; border-radius: 999px; padding: 12px 26px; cursor: pointer; margin-top: 8px; }
 .xflow button:disabled { opacity: .35; cursor: default; }
 .xflow button.ghost { background: transparent; color: #2e2a24; border: 1px solid #cbbfa4; }
-.xflow button.app-back { width: 100%; margin-top: 18px; background: #fff; color: #44403c; border: 1px solid #e7e5e4; border-radius: 12px; padding: 12px 16px; font-size: 14px; font-weight: 500; }
-.xflow button.app-back:hover { background: #fafaf9; }
+.xflow button.app-primary { width: 100%; margin-top: 18px; background: #2e2a24; color: #fff; border-radius: 12px; padding: 12px 16px; font-size: 14px; font-weight: 500; }
+.xflow button.app-primary:hover { background: #1f1c18; }
+.xflow button.app-secondary { width: 100%; margin-top: 10px; background: transparent; color: #2e2a24; border: 1px solid #cbbfa4; border-radius: 12px; padding: 12px 16px; font-size: 14px; font-weight: 500; }
+.xflow button.app-secondary:hover { background: #faf5ea; }
 .xflow .progress { font-family: system-ui, sans-serif; font-size: 13px; color: #8a7a5c; margin: 0 0 12px; }
 .xflow .quote { font-size: 21px; line-height: 1.45; font-style: italic; margin: 6px 0 18px; }
 .xflow .reply { border-top: 1px solid #e3d9c6; padding-top: 18px; font-family: system-ui, sans-serif; font-size: 16px; line-height: 1.65; }
@@ -267,6 +270,12 @@ function ExplorationFlow() {
   };
 
   const handleBack = () => navigate(`/learning/journey/${journeyId}`);
+
+  const dimensionSlug = getDimensionSlugForJourney(journeyId);
+  const backToChallenges = dimensionSlug
+    ? `/learning/${dimensionSlug}`
+    : '/learning';
+  const handleChallenges = () => navigate(backToChallenges);
 
   return (
     <>
@@ -482,8 +491,15 @@ function ExplorationFlow() {
                   <span className="badge">{doneBadge}</span>
                 </p>
                 <p className="note">{doneNote}</p>
-                <button type="button" className="app-back" onClick={handleBack}>
+                <button type="button" className="app-primary" onClick={handleBack}>
                   Back to Journey
+                </button>
+                <button
+                  type="button"
+                  className="app-secondary"
+                  onClick={handleChallenges}
+                >
+                  Back to Challenges
                 </button>
               </div>
             </section>

@@ -10,8 +10,7 @@
 
 import { useMemo, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { TAO_JOURNEYS } from '../data/learningMock';
-import { getInkJourney } from '../data/inkJourney';
+import { TAO_JOURNEYS, getDimensionSlugForJourney } from '../data/learningMock';
 import {
   getActiveJourney,
   getArchiveRecord,
@@ -27,7 +26,6 @@ import {
 import { getExplorationTemplate } from '../data/explorationTemplates';
 import ExplorationCard from '../components/learning/ExplorationCard';
 import ExplorationEntryCard from '../components/learning/ExplorationEntryCard';
-import ExplorationRecords from '../components/learning/ExplorationRecords';
 import JourneyStatus from '../components/learning/JourneyStatus';
 import HarvestSpace from '../components/learning/HarvestSpace';
 
@@ -111,11 +109,11 @@ function JourneyView() {
     );
   }
 
-  // Back target: ink-wash journeys return to the Lao Zi screen (screen 5)
-  // instead of the retired text scenario page; everything else is unchanged.
-  const backTo = getInkJourney(journey.scenarioId)
-    ? `/learning/ink/${journey.scenarioId}?screen=5`
-    : `/learning/scenario/${journey.scenarioId}`;
+  // Back target: the dimension sub-wheel this journey belongs to
+  // (e.g. /learning/mind-emotions, /learning/self-growth). Journeys not on
+  // any wheel fall back to the Learning home.
+  const dimensionSlug = getDimensionSlugForJourney(journey.id);
+  const backTo = dimensionSlug ? `/learning/${dimensionSlug}` : '/learning';
 
   const { practices, closingReflection, introduction } = journey.content;
 
@@ -126,7 +124,7 @@ function JourneyView() {
         to={backTo}
         className="text-stone-400 text-xs mb-4 hover:text-stone-600 transition-colors"
       >
-        &larr; Back to Scenario
+        &larr; Back to Challenges
       </Link>
 
       {/* ════════════════════════════════════════════════════
@@ -219,12 +217,6 @@ function JourneyView() {
           );
         })}
       </div>
-
-      {/* ════════════════════════════════════════════════════
-          Exploration records — the append-only log of finished
-          explorations (active and closed/expired states alike).
-          ════════════════════════════════════════════════════ */}
-      <ExplorationRecords journeyId={journey.id} />
 
       {/* ════════════════════════════════════════════════════
           Harvest — what the user gained from the journey as a whole.
@@ -338,7 +330,7 @@ function JourneyView() {
             to={backTo}
             className="block w-full py-3 bg-white border border-stone-200 rounded-xl text-stone-700 font-medium text-sm text-center hover:bg-stone-50 transition-colors"
           >
-            Back to Scenario
+            Back to Challenges
           </Link>
         </div>
       )}

@@ -1233,6 +1233,15 @@ export function getSpecificChallenges(dimensionSlug) {
   return SPECIFIC_CHALLENGES.filter((c) => c.dimensionSlug === dimensionSlug);
 }
 
+export function getDimensionSlugForJourney(journeyId) {
+  const journey = TAO_JOURNEYS.find((j) => j.id === journeyId);
+  if (!journey) return null;
+  const challenge = SPECIFIC_CHALLENGES.find(
+    (c) => c.scenarioId === journey.scenarioId
+  );
+  return challenge ? challenge.dimensionSlug : null;
+}
+
 export function getJourneyForScenario(scenarioId) {
   const scenario = SCENARIO_TAGS.find(
     (s) => s.id === scenarioId && s.status === 'published'
