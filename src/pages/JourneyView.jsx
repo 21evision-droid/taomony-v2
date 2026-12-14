@@ -66,8 +66,8 @@ function JourneyView() {
     getEngagements(journeyId)
   );
 
-  // Which card is unfolded — an exploration order or 'closing'. At most one
-  // at a time; toggling any card closes the previously open one.
+  // Which card is unfolded — an exploration order. At most one at a time;
+  // toggling any card closes the previously open one.
   const [openCard, setOpenCard] = useState(null);
 
   // True once the first exploration is engaged and the rest are resolved
@@ -115,7 +115,7 @@ function JourneyView() {
   const dimensionSlug = getDimensionSlugForJourney(journey.id);
   const backTo = dimensionSlug ? `/learning/${dimensionSlug}` : '/learning';
 
-  const { practices, closingReflection, introduction } = journey.content;
+  const { practices, introduction } = journey.content;
 
   return (
     <div className="flex flex-col min-h-full bg-[#f5efe6] px-5 pt-12 pb-6">
@@ -228,49 +228,6 @@ function JourneyView() {
           selectedIds={harvestSelection}
           onToggle={handleHarvestToggle}
         />
-      )}
-
-      {/* ════════════════════════════════════════════════════
-          Closing reflection preview
-          ════════════════════════════════════════════════════ */}
-      {closingReflection && closingReflection.length > 0 && (
-        <div className="mb-6 bg-[#fffdf8] border border-[#e3d9c6] rounded-2xl px-[18px] pt-4 pb-[14px]">
-          <p className="text-[11px] tracking-[2px] text-[#a2937a] uppercase">
-            Closing Questions
-          </p>
-          {openCard === 'closing' && (
-            <div className="mt-3 pt-3 border-t border-dashed border-[#e3d9c6]">
-              <ol className="ml-[18px] mb-2 text-[14.5px] leading-[1.6] text-[#5c5344] list-decimal">
-                {closingReflection.map((q, i) => (
-                  <li key={i}>{q}</li>
-                ))}
-              </ol>
-              <p className="text-[12.5px] text-[#a2937a]">
-                You will reflect on these when you are ready to close your
-                journey.
-              </p>
-            </div>
-          )}
-          <div className="flex items-center justify-between mt-3">
-            <button
-              type="button"
-              onClick={() =>
-                setOpenCard(openCard === 'closing' ? null : 'closing')
-              }
-              aria-expanded={openCard === 'closing'}
-              className="text-[12.5px] text-[#a2937a] py-1 cursor-pointer hover:text-[#8a7a5c] transition-colors"
-            >
-              For the end of the journey{' '}
-              <span
-                className={`inline-block transition-transform duration-200 ${
-                  openCard === 'closing' ? 'rotate-180' : ''
-                }`}
-              >
-                ▾
-              </span>
-            </button>
-          </div>
-        </div>
       )}
 
       {/* ════════════════════════════════════════════════════
