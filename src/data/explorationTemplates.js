@@ -422,6 +422,339 @@ export const EXPLORATION_TEMPLATES = {
     doneNote:
       'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
   },
+
+  'anxiety:1': {
+    journeyId: 'anxiety',
+    order: 1,
+    kicker: 'Anxiety',
+    title: 'Let the Future Wait',
+    subtitle: 'Exploration, not a test. There are no right or wrong answers here.',
+    prompt: 'Which of these sound like your mind on a hard day?',
+    sentences: [
+      {
+        text: 'My thoughts race ahead to worst cases.',
+        lead: 'A racing mind is trying to protect you by rehearsing.',
+        body:
+          'The Tao asks a simpler question: what is happening right now, in this room, in this breath? The worst case is a story. This moment is the ground.',
+      },
+      {
+        text: 'I replay conversations, searching for what I did wrong.',
+        lead: 'Replaying is the mind searching for a mistake to fix.',
+        body:
+          'Most of the time there is nothing to fix — only a conversation that is already over, and a person who has already moved on.',
+      },
+      {
+        text: 'My body feels tense even when nothing is happening.',
+        lead: 'The body keeps the alarm on after the danger has passed.',
+        body:
+          'Stillness is how it learns the alarm can end: slow breath, soft shoulders, one quiet minute at a time.',
+      },
+      {
+        text: 'I check and re-check things to feel safe.',
+        lead: 'Checking promises certainty, but certainty never stays checked.',
+        body:
+          'The Tao offers something else: trust that you can meet what comes when it comes, without meeting it a hundred times in advance.',
+      },
+    ],
+    noneText: 'None of these sound like me',
+    noneLead: 'An unquiet mind takes many shapes.',
+    noneBody:
+      'Whatever yours is doing today, the way back is the same: this moment, this breath, one real step.',
+    taoQuote: 'Empty yourself of everything.\nLet the mind become still.',
+    taoAttribution: '《Tao Te Ching》Chapter 16',
+    lineTitle: 'Stay with the line',
+    lineSubtitle:
+      'One line from the classic — this is the heart of this exploration.',
+    lineExplanation: [
+      {
+        bold: 'Lao Zi points to stillness as the mind’s natural state',
+        rest: '— Anxiety is weather passing over it; stillness is the sky underneath.',
+      },
+    ],
+    answerPrompt: 'When your mind races ahead tonight, what does this line suggest?',
+    answerHint:
+      'Tap the circle to choose this one. Tap the arrow to see another answer.',
+    answers: [
+      { text: 'Think through every worst case until you feel prepared.', right: false },
+      { text: 'Force your thoughts to stop.', right: false },
+      {
+        text: 'Return attention to this moment, and let the future arrive when it does.',
+        right: true,
+      },
+    ],
+    answerRightLead: 'Yes.',
+    answerRightBody: 'The future can wait. This moment is where you live.',
+    doneBig: 'The future will come. You do not have to meet it early.',
+    doneBadge: '✓ Explored — earned by finishing',
+    doneNote:
+      'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
+  },
+
+  'stress:1': {
+    journeyId: 'stress',
+    order: 1,
+    kicker: 'Stress',
+    title: 'Carry Less',
+    subtitle: 'Exploration, not a test. There are no right or wrong answers here.',
+    prompt: 'Which of these sound like your days lately?',
+    sentences: [
+      {
+        text: 'My to-do list never gets shorter.',
+        lead: 'A list that only grows is not a plan; it is a weight.',
+        body:
+          'The Tao movement is subtraction: one thing set down today is worth more than three things added.',
+      },
+      {
+        text: 'I feel guilty when I rest.',
+        lead: 'Guilt at rest means rest has been priced as a reward.',
+        body:
+          'In nature, rest is not earned — winter is not lazy for being winter. It is how spring becomes possible.',
+      },
+      {
+        text: 'Small things irritate me more than they should.',
+        lead: 'Irritation at small things is rarely about the small thing.',
+        body:
+          'It is the load speaking. When everything is carried at once, even a feather lands like a stone.',
+      },
+      {
+        text: 'I am tired in a way sleep does not fix.',
+        lead: 'That tiredness is not only physical.',
+        body:
+          'It is the tiredness of never setting anything down. Sleep rests the body; subtraction rests the life.',
+      },
+    ],
+    noneText: 'None of these sound like me',
+    noneLead: 'However stress shows up for you, the direction is the same:',
+    noneBody: 'not more effort, but one thing less, carried in turns.',
+    taoQuote:
+      'In the pursuit of learning, every day something is acquired.\nIn the pursuit of Tao, every day something is dropped.',
+    taoAttribution: '《Tao Te Ching》Chapter 48',
+    lineTitle: 'Stay with the line',
+    lineSubtitle:
+      'One line from the classic — this is the heart of this exploration.',
+    lineExplanation: [
+      {
+        bold: 'Learning adds; the Tao subtracts',
+        rest:
+          '— Stress eases not when you can carry more, but when you carry less at once.',
+      },
+    ],
+    answerPrompt: 'When everything feels urgent at once, what does this line suggest?',
+    answerHint:
+      'Tap the circle to choose this one. Tap the arrow to see another answer.',
+    answers: [
+      { text: 'Work faster until the list is empty.', right: false },
+      { text: 'Add a better system for carrying it all.', right: false },
+      {
+        text: 'Set one thing down today, and let rest be part of the work.',
+        right: true,
+      },
+    ],
+    answerRightLead: 'Yes.',
+    answerRightBody: 'Less, carried in turns, is lighter.',
+    doneBig: 'You do not have to carry it all at once.',
+    doneBadge: '✓ Explored — earned by finishing',
+    doneNote:
+      'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
+  },
+
+  'inner-conflict:1': {
+    journeyId: 'inner-conflict',
+    order: 1,
+    kicker: 'Inner conflict',
+    title: 'Two Voices, One River',
+    subtitle: 'Exploration, not a test. There are no right or wrong answers here.',
+    prompt: 'Which of these sound like the argument inside?',
+    sentences: [
+      {
+        text: 'I want rest and achievement at the same time.',
+        lead: 'Both wants are telling the truth.',
+        body:
+          'Rest protects the life; achievement builds it. The conflict is not between a good voice and a bad one, but between two goods asking for their turn.',
+      },
+      {
+        text: 'I say yes while something in me says no.',
+        lead: 'That quiet no is information, not weakness.',
+        body: 'Harmony begins when the no is heard before the yes is spoken.',
+      },
+      {
+        text: 'I change my mind and then judge myself for it.',
+        lead: 'Changing your mind is a current shifting, not a character flaw.',
+        body:
+          'A river that never changed course would not be faithful; it would be stuck.',
+      },
+      {
+        text: 'I feel pulled in two directions most days.',
+        lead: 'Being pulled both ways means both directions matter.',
+        body:
+          'The Tao does not ask you to cut one rope. It asks what the two pulls have in common underneath.',
+      },
+    ],
+    noneText: 'None of these sound like me',
+    noneLead: 'Whatever your two voices are, neither is the enemy.',
+    noneBody: 'The work is listening until they point the same way.',
+    taoQuote: 'Yield and overcome.\nBend and be straight.',
+    taoAttribution: '《Tao Te Ching》Chapter 22',
+    lineTitle: 'Stay with the line',
+    lineSubtitle:
+      'One line from the classic — this is the heart of this exploration.',
+    lineExplanation: [
+      {
+        bold: 'Yielding is not losing',
+        rest: '— When neither side is forced, the whole person can move.',
+      },
+    ],
+    answerPrompt: 'When two parts of you disagree, what does this line suggest?',
+    answerHint:
+      'Tap the circle to choose this one. Tap the arrow to see another answer.',
+    answers: [
+      { text: 'Pick the stronger voice and silence the other.', right: false },
+      { text: 'Wait until one side gives up.', right: false },
+      {
+        text: 'Let both voices be heard; harmony is not one side winning.',
+        right: true,
+      },
+    ],
+    answerRightLead: 'Yes.',
+    answerRightBody: 'One river, two currents, one direction.',
+    doneBig: 'Two voices. One river. No war required.',
+    doneBadge: '✓ Explored — earned by finishing',
+    doneNote:
+      'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
+  },
+
+  'anger:1': {
+    journeyId: 'anger',
+    order: 1,
+    kicker: 'Anger',
+    title: 'Soft Overcomes Hard',
+    subtitle: 'Exploration, not a test. There are no right or wrong answers here.',
+    prompt: 'Which of these sound like your anger?',
+    sentences: [
+      {
+        text: 'Small frustrations set me off.',
+        lead: 'A small spark only catches when the wood is already dry.',
+        body:
+          'The frustration is rarely the whole story; tiredness, pressure, and old pain are usually underneath.',
+      },
+      {
+        text: 'I say things in anger that I regret later.',
+        lead: 'Words spoken in fire belong to the fire, not to you.',
+        body:
+          'The Tao practice is simple: let the heat pass before the words leave. Clear water speaks differently.',
+      },
+      {
+        text: 'I hold anger in until it explodes.',
+        lead: 'Held-in anger does not disappear; it gathers pressure.',
+        body:
+          'Softness is not silence — it is letting the water move in small streams instead of one flood.',
+      },
+      {
+        text: 'My body heats up before I notice I am angry.',
+        lead: 'The body knows first.',
+        body:
+          'Heat, tight jaw, fast breath — these are the early signal. Noticing the signal is where choice begins.',
+      },
+    ],
+    noneText: 'None of these sound like me',
+    noneLead: 'However anger moves in you, the answer is not more force.',
+    noneBody: 'It is softness, timing, and clear water.',
+    taoQuote:
+      'Nothing in the world is softer than water, yet nothing is better at overcoming the hard.',
+    taoAttribution: '《Tao Te Ching》Chapter 78',
+    lineTitle: 'Stay with the line',
+    lineSubtitle:
+      'One line from the classic — this is the heart of this exploration.',
+    lineExplanation: [
+      {
+        bold: 'Water wins by yielding, not by striking',
+        rest: '— Softness is not weakness; it is the strongest thing in the world.',
+      },
+    ],
+    answerPrompt: 'When anger rises fast, what does this line suggest?',
+    answerHint:
+      'Tap the circle to choose this one. Tap the arrow to see another answer.',
+    answers: [
+      { text: 'Match the force so you are not pushed around.', right: false },
+      { text: 'Swallow it and say nothing, ever.', right: false },
+      {
+        text: 'Let the anger pass like weather; speak when the water is clear.',
+        right: true,
+      },
+    ],
+    answerRightLead: 'Yes.',
+    answerRightBody: 'Soft overcomes hard.',
+    doneBig: 'Be water. The stone will change shape.',
+    doneBadge: '✓ Explored — earned by finishing',
+    doneNote:
+      'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
+  },
+
+  'grief:1': {
+    journeyId: 'grief',
+    order: 1,
+    kicker: 'Grief',
+    title: 'What Returns',
+    subtitle: 'Exploration, not a test. There are no right or wrong answers here.',
+    prompt: 'Which of these sound like your grief?',
+    sentences: [
+      {
+        text: 'I miss someone or something every day.',
+        lead: 'Daily missing is daily loving.',
+        body:
+          'The Tao does not ask you to miss less; it asks you to notice that what you love has changed form, not disappeared.',
+      },
+      {
+        text: 'Ordinary moments suddenly bring the loss back.',
+        lead: 'A song, a smell, an empty chair — grief returns in waves because love does.',
+        body: 'A wave is not a setback. It is the tide doing what tides do.',
+      },
+      {
+        text: 'I feel guilty when I enjoy something.',
+        lead: 'Joy after loss is not betrayal.',
+        body:
+          'It is spring arriving in a field that winter fed. The one you lost would not ask you to refuse the spring.',
+      },
+      {
+        text: 'I do not know who I am without what I lost.',
+        lead: 'Part of your shape was formed around what is gone.',
+        body:
+          'A new shape takes a season to grow. Not knowing yet is not being lost; it is being in between.',
+      },
+    ],
+    noneText: 'None of these sound like me',
+    noneLead: 'However grief moves in you, it does not need a schedule.',
+    noneBody: 'The turning is already happening, at its own pace.',
+    taoQuote: 'Returning is the movement of the Tao.',
+    taoAttribution: '《Tao Te Ching》Chapter 40',
+    lineTitle: 'Stay with the line',
+    lineSubtitle:
+      'One line from the classic — this is the heart of this exploration.',
+    lineExplanation: [
+      {
+        bold: 'Returning is how the Tao moves',
+        rest:
+          '— endings turn toward beginnings, the way winter turns toward spring.',
+      },
+    ],
+    answerPrompt: 'When grief returns in a wave, what does this line suggest?',
+    answerHint:
+      'Tap the circle to choose this one. Tap the arrow to see another answer.',
+    answers: [
+      { text: 'Push it away and get over it quickly.', right: false },
+      { text: 'Hold on tighter so nothing else changes.', right: false },
+      {
+        text: 'Grieve in your own season; what is lost changes form, it does not vanish.',
+        right: true,
+      },
+    ],
+    answerRightLead: 'Yes.',
+    answerRightBody: 'Loss is real, and so is return.',
+    doneBig: 'What falls feeds what rises.',
+    doneBadge: '✓ Explored — earned by finishing',
+    doneNote:
+      'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
+  },
 };
 
 // Legacy keys from before the Phase 1 restructure: the four explorations that

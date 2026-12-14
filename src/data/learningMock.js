@@ -182,12 +182,11 @@ export const SCENARIO_TAGS = [
 // placeholder in the UI.
 export const SPECIFIC_CHALLENGES = [
   // ── Mind & Emotions ──────────────────────────────────────
-  { dimensionSlug: 'mind-emotions', label: 'Anxiety', scenarioId: 'anxiety' },
-  { dimensionSlug: 'mind-emotions', label: 'Stress', scenarioId: null },
-  { dimensionSlug: 'mind-emotions', label: 'Overthinking', scenarioId: 'overthinking' },
-  { dimensionSlug: 'mind-emotions', label: 'Fear', scenarioId: null },
-  { dimensionSlug: 'mind-emotions', label: 'Inner conflict', scenarioId: null },
-  { dimensionSlug: 'mind-emotions', label: 'Emotional exhaustion', scenarioId: null },
+  { dimensionSlug: 'mind-emotions', slug: 'anxiety', label: 'Anxiety', scenarioId: 'anxiety', exploration: { journeyId: 'anxiety', order: 1 } },
+  { dimensionSlug: 'mind-emotions', slug: 'stress', label: 'Stress', exploration: { journeyId: 'stress', order: 1 } },
+  { dimensionSlug: 'mind-emotions', slug: 'inner-conflict', label: 'Inner conflict', exploration: { journeyId: 'inner-conflict', order: 1 } },
+  { dimensionSlug: 'mind-emotions', slug: 'anger', label: 'Anger', exploration: { journeyId: 'anger', order: 1 } },
+  { dimensionSlug: 'mind-emotions', slug: 'grief', label: 'Grief', exploration: { journeyId: 'grief', order: 1 } },
 
   // ── Relationships ────────────────────────────────────────
   { dimensionSlug: 'relationships', label: 'Marriage', scenarioId: null },
@@ -879,6 +878,161 @@ export const TAO_JOURNEYS = [
     },
     isPrimary: true,
     sortOrder: 12,
+    version: 3,
+  },
+
+  // ── Anxiety ──────────────────────────────────────────────
+  {
+    id: 'anxiety',
+    scenarioId: 'anxiety',
+    slug: 'anxiety',
+    titleEn: 'Let the Future Wait',
+    durationDays: 3,
+    content: {
+      introduction:
+        'A 3-day exploration of the racing mind.\n\nThere is no need to solve the future today. Instead, practice returning to the present, where your life is actually happening.',
+      practices: [
+        {
+          order: 1,
+          title: 'Let the Future Wait',
+          invitation:
+            'Notice when your mind leaves the present — rehearsing, replaying, checking — and what brings it back.',
+          purpose: 'To find the present moment again, one return at a time.',
+          durationHint: 'Day 1-3',
+        },
+      ],
+      closingReflection: [
+        'Where does my mind go when it leaves the present?',
+        'What helped me return?',
+        'What can wait until it actually arrives?',
+      ],
+    },
+    isPrimary: true,
+    sortOrder: 13,
+    version: 3,
+  },
+
+  // ── Stress ───────────────────────────────────────────────
+  {
+    id: 'stress',
+    scenarioId: 'stress',
+    slug: 'stress',
+    titleEn: 'Carry Less',
+    durationDays: 3,
+    content: {
+      introduction:
+        'A 3-day exploration of the load you carry.\n\nThere is no need to become stronger. Instead, notice what can be set down, and how rest belongs inside the work, not after it.',
+      practices: [
+        {
+          order: 1,
+          title: 'Carry Less',
+          invitation:
+            'Notice the weight — what you carry, when you carry it all at once, and what one thing could be set down today.',
+          purpose: 'To carry less at once, and let rest be part of the work.',
+          durationHint: 'Day 1-3',
+        },
+      ],
+      closingReflection: [
+        'What have I been carrying all at once?',
+        'What did I set down, even briefly?',
+        'What rest will I stop treating as a reward?',
+      ],
+    },
+    isPrimary: true,
+    sortOrder: 14,
+    version: 3,
+  },
+
+  // ── Inner conflict ───────────────────────────────────────
+  {
+    id: 'inner-conflict',
+    scenarioId: 'inner-conflict',
+    slug: 'inner-conflict',
+    titleEn: 'Two Voices, One River',
+    durationDays: 3,
+    content: {
+      introduction:
+        'A 3-day exploration of the argument inside.\n\nThere is no need to make one side win. Instead, listen to both voices until they find the same direction.',
+      practices: [
+        {
+          order: 1,
+          title: 'Two Voices, One River',
+          invitation:
+            'Notice your two voices — what each one wants, and what each is trying to protect.',
+          purpose: 'To hear both sides without declaring war on either.',
+          durationHint: 'Day 1-3',
+        },
+      ],
+      closingReflection: [
+        'What are my two voices each protecting?',
+        'What changed when I stopped forcing a winner?',
+        'Where might both voices point the same way?',
+      ],
+    },
+    isPrimary: true,
+    sortOrder: 15,
+    version: 3,
+  },
+
+  // ── Anger ────────────────────────────────────────────────
+  {
+    id: 'anger',
+    scenarioId: 'anger',
+    slug: 'anger',
+    titleEn: 'Soft Overcomes Hard',
+    durationDays: 3,
+    content: {
+      introduction:
+        'A 3-day exploration of anger and softness.\n\nThere is no need to suppress the fire or obey it. Instead, notice its signals, and practice speaking from clear water.',
+      practices: [
+        {
+          order: 1,
+          title: 'Soft Overcomes Hard',
+          invitation:
+            'Notice your anger’s signals — heat, speed, pressure — and what happens when you wait for clear water.',
+          purpose: 'To meet anger with softness instead of force.',
+          durationHint: 'Day 1-3',
+        },
+      ],
+      closingReflection: [
+        'What is usually underneath my anger?',
+        'What changed when I waited before speaking?',
+        'Where can softness do what force could not?',
+      ],
+    },
+    isPrimary: true,
+    sortOrder: 16,
+    version: 3,
+  },
+
+  // ── Grief ────────────────────────────────────────────────
+  {
+    id: 'grief',
+    scenarioId: 'grief',
+    slug: 'grief',
+    titleEn: 'What Returns',
+    durationDays: 3,
+    content: {
+      introduction:
+        'A 3-day exploration of loss and return.\n\nThere is no need to let go on anyone’s schedule. Instead, notice how what you lost has changed form, and what is quietly beginning.',
+      practices: [
+        {
+          order: 1,
+          title: 'What Returns',
+          invitation:
+            'Notice your grief’s seasons — the waves, the guilt, the ordinary moments — without rushing any of them.',
+          purpose: 'To grieve in your own season, trusting the turning.',
+          durationHint: 'Day 1-3',
+        },
+      ],
+      closingReflection: [
+        'What has my loss changed into?',
+        'Where did joy return, even briefly?',
+        'What beginning might this ending be feeding?',
+      ],
+    },
+    isPrimary: true,
+    sortOrder: 17,
     version: 3,
   },
 ];

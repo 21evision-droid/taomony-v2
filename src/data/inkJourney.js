@@ -133,6 +133,118 @@ const INK_JOURNEYS = {
     dimensionSlug: 'self-growth',
     assets: INK_ASSETS,
   },
+
+  anxiety: {
+    theme: 'Mind & Emotions',
+    challenge: 'Anxiety',
+    question: '“My mind won’t stop racing about what might happen.”',
+    perspective: {
+      mountainWords: 'Tao Perspective',
+      core:
+        'Anxiety lives in a future that has not happened.\nThe Tao brings you back to the only moment you can actually live.',
+      body: [
+        'Anxiety is the mind rehearsing disasters that have not occurred. The rehearsal feels like preparation, but it only spends today on a tomorrow that may never arrive. The Tao does not ask you to stop caring about the future. It asks you to return to the present, where your feet are, where the next real step is. Calm is not the absence of uncertainty. It is standing in the present while uncertainty passes overhead, like weather.',
+      ],
+      note: 'Scroll to read · Tap ✕ to close',
+    },
+    laozi: {
+      quote: '“Empty yourself of everything.\nLet the mind become still.”',
+      cite: '《Tao Te Ching》Chapter 16',
+    },
+    journey: { id: 'anxiety', durationDays: 3 },
+    dimensionSlug: 'mind-emotions',
+    assets: INK_ASSETS,
+  },
+
+  stress: {
+    theme: 'Mind & Emotions',
+    challenge: 'Stress',
+    question: '“I am carrying more than I can hold.”',
+    perspective: {
+      mountainWords: 'Tao Perspective',
+      core:
+        'Stress is not only how much you carry.\nIt is carrying it all at once, all the time.',
+      body: [
+        'Modern life teaches adding: more tasks, more tabs open, more weight on the same shoulders. The Tao teaches the opposite movement — subtract. Each day, set one thing down. Not forever, just for now. A load carried in turns is lighter than a load carried all at once, and rest is not what you earn after the work. It is part of how the work gets done.',
+      ],
+      note: 'Scroll to read · Tap ✕ to close',
+    },
+    laozi: {
+      quote:
+        '“In the pursuit of learning, every day something is acquired.\nIn the pursuit of Tao, every day something is dropped.”',
+      cite: '《Tao Te Ching》Chapter 48',
+    },
+    journey: { id: 'stress', durationDays: 3 },
+    dimensionSlug: 'mind-emotions',
+    assets: INK_ASSETS,
+  },
+
+  'inner-conflict': {
+    theme: 'Mind & Emotions',
+    challenge: 'Inner conflict',
+    question: '“Part of me wants one thing. Part of me wants the opposite.”',
+    perspective: {
+      mountainWords: 'Tao Perspective',
+      core:
+        'You are not two people at war.\nYou are one river with two currents — and a river does not fight itself.',
+      body: [
+        'Inner conflict feels like a flaw: a whole person should know what they want. The Tao sees it differently. Opposites belong together — rest and ambition, safety and freedom. The war begins only when you demand that one side win and the other disappear. Harmony is not choosing one voice and silencing the other. It is letting both be heard until they find the same direction.',
+      ],
+      note: 'Scroll to read · Tap ✕ to close',
+    },
+    laozi: {
+      quote: '“Yield and overcome.\nBend and be straight.”',
+      cite: '《Tao Te Ching》Chapter 22',
+    },
+    journey: { id: 'inner-conflict', durationDays: 3 },
+    dimensionSlug: 'mind-emotions',
+    assets: INK_ASSETS,
+  },
+
+  anger: {
+    theme: 'Mind & Emotions',
+    challenge: 'Anger',
+    question: '“My anger comes out faster than I can catch it.”',
+    perspective: {
+      mountainWords: 'Tao Perspective',
+      core:
+        'Anger is hard and fast.\nThe Tao answers with what is soft — and soft is what wears stone away.',
+      body: [
+        'Anger feels like strength, but it is usually pain moving quickly: a boundary crossed, a need unheard. Fighting anger with more force only makes two fires. Water does not argue with stone; it flows around it, and over time the stone changes shape. You do not have to suppress the anger or obey it. You can let it pass through like weather, and speak when the water is clear again.',
+      ],
+      note: 'Scroll to read · Tap ✕ to close',
+    },
+    laozi: {
+      quote:
+        '“Nothing in the world is softer than water, yet nothing is better at overcoming the hard.”',
+      cite: '《Tao Te Ching》Chapter 78',
+    },
+    journey: { id: 'anger', durationDays: 3 },
+    dimensionSlug: 'mind-emotions',
+    assets: INK_ASSETS,
+  },
+
+  grief: {
+    theme: 'Mind & Emotions',
+    challenge: 'Grief',
+    question: '“I have lost something I cannot get back.”',
+    perspective: {
+      mountainWords: 'Tao Perspective',
+      core:
+        'Loss is real, and so is return.\nIn the Tao, nothing ends without turning toward a beginning.',
+      body: [
+        'Grief is love with nowhere to go. The Tao does not rush it or explain it away. Seasons turn: what falls in autumn feeds what rises in spring. What you lost has changed form, not vanished — it lives in what it taught you, whom it made you, and how you now love. You do not have to let go on anyone’s schedule. You only have to trust that the turning is already happening.',
+      ],
+      note: 'Scroll to read · Tap ✕ to close',
+    },
+    laozi: {
+      quote: '“Returning is the movement of the Tao.”',
+      cite: '《Tao Te Ching》Chapter 40',
+    },
+    journey: { id: 'grief', durationDays: 3 },
+    dimensionSlug: 'mind-emotions',
+    assets: INK_ASSETS,
+  },
 };
 
 export function getInkJourney(slug) {
