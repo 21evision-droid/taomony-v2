@@ -1236,8 +1236,12 @@ export function getSpecificChallenges(dimensionSlug) {
 export function getDimensionSlugForJourney(journeyId) {
   const journey = TAO_JOURNEYS.find((j) => j.id === journeyId);
   if (!journey) return null;
+  // Some challenges carry only `exploration.journeyId` (no `scenarioId`),
+  // so match on either.
   const challenge = SPECIFIC_CHALLENGES.find(
-    (c) => c.scenarioId === journey.scenarioId
+    (c) =>
+      (c.scenarioId && c.scenarioId === journey.scenarioId) ||
+      (c.exploration && c.exploration.journeyId === journeyId)
   );
   return challenge ? challenge.dimensionSlug : null;
 }
