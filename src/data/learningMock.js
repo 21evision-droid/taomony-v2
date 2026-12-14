@@ -935,7 +935,7 @@ export const TAO_JOURNEYS = [
       closingReflection: [
         'What have I been carrying all at once?',
         'What did I set down, even briefly?',
-        'What rest will I stop treating as a reward?',
+        'What will I set down first tomorrow?',
       ],
     },
     isPrimary: true,

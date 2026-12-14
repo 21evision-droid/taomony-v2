@@ -505,10 +505,11 @@ export const EXPLORATION_TEMPLATES = {
           'The Tao movement is subtraction: one thing set down today is worth more than three things added.',
       },
       {
-        text: 'I feel guilty when I rest.',
-        lead: 'Guilt at rest means rest has been priced as a reward.',
+        text: 'I am always rushing, even when I am not late.',
+        lead:
+          'Rushing when nothing is late means the load has moved inside: you carry the whole day at once, even in an empty minute.',
         body:
-          'In nature, rest is not earned — winter is not lazy for being winter. It is how spring becomes possible.',
+          'Setting one thing down begins with this minute — walk at the speed of the ground under you, not the list in your head.',
       },
       {
         text: 'Small things irritate me more than they should.',
