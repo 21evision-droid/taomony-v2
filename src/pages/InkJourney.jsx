@@ -229,7 +229,10 @@ function InkJourney() {
             </div>
             <div className="ink-cite">{config.laozi.cite}</div>
           </div>
-          <button className="ink-journeyBtn ink-on" onClick={handleJourney}>
+          <button
+            className={`ink-journeyBtn ${screen === 4 ? 'ink-on' : ''}`}
+            onClick={handleJourney}
+          >
             Journey →
           </button>
         </section>
