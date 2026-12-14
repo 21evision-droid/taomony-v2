@@ -756,6 +756,131 @@ export const TAO_JOURNEYS = [
       'This Journey invites the user to explore the difference between self-acceptance and self-judgment, and to notice what changes when they allow themselves to be seen without constantly measuring who they are against who they think they should become.',
     contentVersions: { perspective: 3, journey: 3 },
   },
+
+  // ── Perfectionism ────────────────────────────────────────
+  {
+    id: 'perfectionism',
+    scenarioId: 'perfectionism',
+    slug: 'perfectionism',
+    titleEn: 'Setting Down the Measure',
+    durationDays: 3,
+    content: {
+      introduction:
+        'A 3-day exploration of the standard you hold yourself to.\n\nThere is no need to lower your standards or prove anything. Instead, notice the measure itself — where it came from, and whether it was ever yours to carry.',
+      practices: [
+        {
+          order: 1,
+          title: 'Notice One Judgment',
+          invitation:
+            'Listen for the voices that measure you — “I should be further along,” “I haven’t earned rest yet.” Notice the standard hiding inside each one.',
+          purpose:
+            'To hear the judgment and the standard behind it, without obeying or fighting it.',
+          durationHint: 'Day 1-3',
+        },
+      ],
+      closingReflection: [
+        'What standard have I been measuring myself against?',
+        'What changed when I saw the standard as a measure rather than the truth about me?',
+        'Where might I set one measure down?',
+      ],
+    },
+    isPrimary: true,
+    sortOrder: 9,
+    version: 3,
+  },
+
+  // ── Identity ─────────────────────────────────────────────
+  {
+    id: 'identity',
+    scenarioId: 'identity',
+    slug: 'identity',
+    titleEn: 'Returning to Yourself',
+    durationDays: 3,
+    content: {
+      introduction:
+        'A 3-day exploration of who you are beneath the shapes you take for other people.\n\nThere is no need to become someone else. Instead, notice what returns when you stop performing, and how much of your nature has been there all along.',
+      practices: [
+        {
+          order: 1,
+          title: 'See Your Nature More Clearly',
+          invitation:
+            'Notice your own shape — how you think best, what drains you, when you come alive — without calling any of it a flaw.',
+          purpose: 'To see your nature as a shape to work with, not a flaw to fix.',
+          durationHint: 'Day 1-3',
+        },
+      ],
+      closingReflection: [
+        'Which of my shapes are for other people, and which are mine?',
+        'What returns when I stop performing?',
+        'How might I return to who I am without apology?',
+      ],
+    },
+    isPrimary: true,
+    sortOrder: 10,
+    version: 3,
+  },
+
+  // ── Personal Transformation ──────────────────────────────
+  {
+    id: 'personal-transformation',
+    scenarioId: 'personal-transformation',
+    slug: 'personal-transformation',
+    titleEn: 'A Life with Room for You',
+    durationDays: 3,
+    content: {
+      introduction:
+        'A 3-day exploration of change that begins with room instead of rejection.\n\nThere is no need to fight the person you are. Instead, notice where your life is too tight, and what a little room makes possible.',
+      practices: [
+        {
+          order: 1,
+          title: 'Make Room for Who You Are',
+          invitation:
+            'Find one place your life is too tight — one commitment, one hour, one expectation — and notice what making room would ask of you.',
+          purpose: 'To experience room as something made, one honest boundary at a time.',
+          durationHint: 'Day 1-3',
+        },
+      ],
+      closingReflection: [
+        'Where has my life felt too tight for who I am?',
+        'What became possible when I made room instead of forcing change?',
+        'What is one small room I can keep protecting?',
+      ],
+    },
+    isPrimary: true,
+    sortOrder: 11,
+    version: 3,
+  },
+
+  // ── Growing with the Tao ─────────────────────────────────
+  {
+    id: 'growing-with-the-tao',
+    scenarioId: 'growing-with-the-tao',
+    slug: 'growing-with-the-tao',
+    titleEn: 'In Your Own Season',
+    durationDays: 3,
+    content: {
+      introduction:
+        'A 3-day exploration of growth in its own season.\n\nThere is no schedule to keep. Instead, notice the rhythm already yours — one step today, and the measuring tape put away.',
+      practices: [
+        {
+          order: 1,
+          title: 'Grow in Your Season',
+          invitation:
+            'Notice the measuring — how often you check whether you are growing fast enough, and the schedule hiding behind the question.',
+          purpose: 'To trust your own season instead of someone else’s pace.',
+          durationHint: 'Day 1-3',
+        },
+      ],
+      closingReflection: [
+        'Where have I been measuring my growth against someone else’s?',
+        'What changed when I put the measuring tape away?',
+        'What does my own season ask of me now?',
+      ],
+    },
+    isPrimary: true,
+    sortOrder: 12,
+    version: 3,
+  },
 ];
 
 // ═══════════════════════════════════════════════════════════

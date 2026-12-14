@@ -11,6 +11,7 @@ import {
   SCENARIO_TAGS,
   WHEEL_PALETTE,
 } from '../data/learningMock';
+import { getInkJourney } from '../data/inkJourney';
 import TaoWheel from '../components/learning/TaoWheel';
 
 function DimensionScenarios() {
@@ -47,18 +48,18 @@ function DimensionScenarios() {
     const challenge = challenges.find((c) => c.label === selectedLabel);
     if (!challenge) return;
 
-    // Self & Growth content challenges (Phase 1) enter their interactive
-    // exploration flow directly. Self-acceptance keeps the ink-wash gate;
-    // the others open their first exploration. Challenges without
-    // exploration content stay "Coming soon".
+    // Challenges with an ink-wash config enter the 5-screen gate directly;
+    // challenges with only an interactive exploration open their first
+    // exploration; everything else stays "Coming soon".
+    if (getInkJourney(challenge.slug)) {
+      navigate(`/learning/ink/${challenge.slug}`);
+      return;
+    }
+
     if (challenge.exploration) {
-      if (challenge.slug === 'self-acceptance') {
-        navigate('/learning/ink/self-acceptance');
-      } else {
-        navigate(
-          `/learning/journey/${challenge.exploration.journeyId}/exploration/${challenge.exploration.order}`
-        );
-      }
+      navigate(
+        `/learning/journey/${challenge.exploration.journeyId}/exploration/${challenge.exploration.order}`
+      );
       return;
     }
 
@@ -67,11 +68,7 @@ function DimensionScenarios() {
       : null;
 
     if (scenario && scenario.status === 'published') {
-      if (scenario.slug === 'self-acceptance') {
-        navigate('/learning/ink/self-acceptance');
-      } else {
-        navigate(`/learning/scenario/${scenario.slug}`);
-      }
+      navigate(`/learning/scenario/${scenario.slug}`);
     } else {
       setComingSoon(true);
     }

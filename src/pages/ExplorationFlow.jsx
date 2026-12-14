@@ -12,7 +12,6 @@
 import { useMemo, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { getExplorationTemplate } from '../data/explorationTemplates';
-import { TAO_JOURNEYS } from '../data/learningMock';
 import { recordEngagement } from '../data/journeyStore';
 import {
   DAILY_LIMIT,
@@ -121,9 +120,6 @@ function ExplorationFlow() {
   const { journeyId, order } = useParams();
   const navigate = useNavigate();
   const template = getExplorationTemplate(journeyId, order);
-  // Non-ink challenges (perfectionism / identity / personal transformation)
-  // have no TAO_JOURNEYS entry — their back target is the dimension wheel.
-  const hasJourney = TAO_JOURNEYS.some((j) => j.id === journeyId);
 
   const [step, setStep] = useState('claim'); // 'claim' | 'reply' | 'line' | 'done'
   const [checked, setChecked] = useState(() => new Set());
@@ -148,7 +144,7 @@ function ExplorationFlow() {
       <div className="flex flex-col items-center justify-center h-full bg-[#f4efe7] px-5">
         <p className="text-stone-400 text-sm">Exploration not found.</p>
         <Link
-          to={hasJourney ? `/learning/journey/${journeyId}` : '/learning/self-growth'}
+          to={`/learning/journey/${journeyId}`}
           className="mt-3 text-stone-600 text-sm underline"
         >
           Back to Journey
@@ -270,8 +266,7 @@ function ExplorationFlow() {
     setStep('done');
   };
 
-  const handleBack = () =>
-    navigate(hasJourney ? `/learning/journey/${journeyId}` : '/learning/self-growth');
+  const handleBack = () => navigate(`/learning/journey/${journeyId}`);
 
   return (
     <>
@@ -488,7 +483,7 @@ function ExplorationFlow() {
                 </p>
                 <p className="note">{doneNote}</p>
                 <button type="button" className="app-back" onClick={handleBack}>
-                  {hasJourney ? 'Back to Journey' : 'Back to Challenges'}
+                  Back to Journey
                 </button>
               </div>
             </section>
