@@ -1,8 +1,8 @@
-import { Activity, CircleDot, Home, Moon, Users } from 'lucide-react'
+import { Activity, CircleDot, Compass, Moon, Users } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 
 const navItems = [
-  { label: 'Home', Icon: Home, to: '/home' },
+  { label: 'Learning', Icon: Compass, to: '/learning' },
   { label: 'Meditate', Icon: CircleDot, to: '/meditate' },
   { label: 'Sleep', Icon: Moon, to: '/sleep' },
   { label: 'Taomony Eating', Icon: Activity, to: '/tao-weight' },

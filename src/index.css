@@ -161,3 +161,180 @@
   animation: ken-burns 20s ease-in-out infinite alternate;
 }
 
+/* ── "What Lao Zi Says About It" hand-drawn scene card ─────────
+   Ported from the handraw-motion prototype (taomony-laozi-prototype.html).
+   Layered SVG micro-motion: the whole scene breathes, Lao Zi sways on
+   his ox, the shadow pulses, and the golden halo fades in while the
+   passage is open. All motion is disabled under prefers-reduced-motion. */
+
+.tp-card {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  background: #fffdf8;
+  border: 1px solid rgba(58, 53, 48, 0.08);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 34px rgba(90, 70, 40, 0.12);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Rice-paper dot noise */
+.tp-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(rgba(58, 53, 48, 0.025) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.tp-controls {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 4;
+  display: flex;
+  gap: 6px;
+}
+
+.tp-help,
+.tp-close {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(58, 53, 48, 0.3);
+  background: rgba(255, 253, 248, 0.75);
+  color: #8a8177;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.tp-scene-wrap {
+  flex: 1 1 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.tp-scene {
+  position: absolute;
+  left: 0;
+  top: -10px;
+  width: 100%;
+  height: calc(100% + 20px);
+  display: block;
+}
+
+/* Whole scene breathes slowly */
+.tp-scene-inner {
+  animation: tp-breathe 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes tp-breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.01); }
+}
+
+/* Lao Zi sways gently on the ox */
+.tp-laozi {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+  animation: tp-sway 7.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes tp-sway {
+  0%, 100% { transform: translateY(0) rotate(-0.9deg); }
+  50% { transform: translateY(-3px) rotate(0.9deg); }
+}
+
+.tp-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tp-shadow-pulse 7.5s ease-in-out infinite;
+}
+
+@keyframes tp-shadow-pulse {
+  0%, 100% { transform: scaleX(1); opacity: 1; }
+  50% { transform: scaleX(0.92); opacity: 0.72; }
+}
+
+/* Golden halo — appears while the passage is open */
+.tp-halo {
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.tp-card.tp-speaking .tp-halo {
+  opacity: 0.9;
+  animation: tp-halo-scale 4s ease-in-out infinite;
+}
+
+@keyframes tp-halo-scale {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.13); }
+}
+
+/* Passage quote — overlaid on the scene's right side */
+.tp-quote {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  z-index: 3;
+}
+
+.tp-card.tp-speaking .tp-quote {
+  border-color: rgba(58, 53, 48, 0.22);
+}
+
+.tp-ql {
+  opacity: 0;
+  transform: translateY(7px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: #3a3530;
+}
+
+.tp-ql.tp-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tp-qsrc {
+  margin-top: 7px;
+  font-size: 10.5px;
+  font-weight: 400;
+  color: #8a8177;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tp-scene-inner,
+  .tp-laozi,
+  .tp-shadow,
+  .tp-halo {
+    animation: none !important;
+  }
+
+  .tp-card.tp-speaking .tp-halo {
+    animation: none !important;
+  }
+}
+
