@@ -196,23 +196,25 @@ export const SPECIFIC_CHALLENGES = [
   { dimensionSlug: 'relationships', slug: 'boundaries', label: 'Boundaries', exploration: { journeyId: 'boundaries', order: 1 } },
 
   // ── Career & Purpose ─────────────────────────────────────
-  { dimensionSlug: 'career-purpose', label: 'Career uncertainty', scenarioId: null },
-  { dimensionSlug: 'career-purpose', label: 'Burnout', scenarioId: 'burnout' },
-  { dimensionSlug: 'career-purpose', label: 'Success pressure', scenarioId: null },
-  { dimensionSlug: 'career-purpose', label: 'Feeling behind', scenarioId: 'feeling-behind' },
-  { dimensionSlug: 'career-purpose', label: 'Finding direction', scenarioId: null },
+  { dimensionSlug: 'career-purpose', slug: 'burnout', label: 'Burnout', exploration: { journeyId: 'burnout', order: 1 } },
+  { dimensionSlug: 'career-purpose', slug: 'finding-direction', label: 'Finding direction', exploration: { journeyId: 'finding-direction', order: 1 } },
+  { dimensionSlug: 'career-purpose', slug: 'success-pressure', label: 'Success pressure', exploration: { journeyId: 'success-pressure', order: 1 } },
+  { dimensionSlug: 'career-purpose', slug: 'meaning', label: 'Meaning', exploration: { journeyId: 'meaning', order: 1 } },
+  { dimensionSlug: 'career-purpose', slug: 'ambition', label: 'Ambition', exploration: { journeyId: 'ambition', order: 1 } },
 
   // ── Money & Consumption ──────────────────────────────────
-  { dimensionSlug: 'money-consumption', label: 'Financial anxiety', scenarioId: 'financial-anxiety' },
-  { dimensionSlug: 'money-consumption', label: 'Material desire', scenarioId: null },
-  { dimensionSlug: 'money-consumption', label: 'Consumer habits', scenarioId: null },
-  { dimensionSlug: 'money-consumption', label: 'Lifestyle pressure', scenarioId: null },
+  { dimensionSlug: 'money-consumption', slug: 'financial-anxiety', label: 'Financial anxiety', exploration: { journeyId: 'financial-anxiety', order: 1 } },
+  { dimensionSlug: 'money-consumption', slug: 'desire', label: 'Desire', exploration: { journeyId: 'desire', order: 1 } },
+  { dimensionSlug: 'money-consumption', slug: 'lifestyle-pressure', label: 'Lifestyle pressure', exploration: { journeyId: 'lifestyle-pressure', order: 1 } },
+  { dimensionSlug: 'money-consumption', slug: 'debt', label: 'Debt', exploration: { journeyId: 'debt', order: 1 } },
+  { dimensionSlug: 'money-consumption', slug: 'giving', label: 'Giving', exploration: { journeyId: 'giving', order: 1 } },
 
   // ── Modern Life ──────────────────────────────────────────
-  { dimensionSlug: 'modern-life', label: 'Digital distraction', scenarioId: 'digital-distraction' },
-  { dimensionSlug: 'modern-life', label: 'Information overload', scenarioId: null },
-  { dimensionSlug: 'modern-life', label: 'Lack of meaning', scenarioId: null },
-  { dimensionSlug: 'modern-life', label: 'Constant stimulation', scenarioId: null },
+  { dimensionSlug: 'modern-life', slug: 'digital-distraction', label: 'Digital distraction', exploration: { journeyId: 'digital-distraction', order: 1 } },
+  { dimensionSlug: 'modern-life', slug: 'rushing', label: 'Rushing', exploration: { journeyId: 'rushing', order: 1 } },
+  { dimensionSlug: 'modern-life', slug: 'comparison', label: 'Comparison', exploration: { journeyId: 'comparison', order: 1 } },
+  { dimensionSlug: 'modern-life', slug: 'emptiness', label: 'Emptiness', exploration: { journeyId: 'emptiness', order: 1 } },
+  { dimensionSlug: 'modern-life', slug: 'stillness', label: 'Stillness', exploration: { journeyId: 'stillness', order: 1 } },
 
   // ── Self & Growth ────────────────────────────────────────
   { dimensionSlug: 'self-growth', slug: 'self-acceptance', label: 'Self-acceptance', scenarioId: 'self-acceptance', exploration: { journeyId: 'self-acceptance', order: 1 } },
@@ -1161,6 +1163,396 @@ export const TAO_JOURNEYS = [
     },
     isPrimary: true,
     sortOrder: 22,
+    version: 3,
+  },
+
+  // ── Burnout ───────────────────────────────────────────────
+  {
+    id: 'burnout',
+    scenarioId: 'burnout',
+    slug: 'burnout',
+    titleEn: 'Bend, Don’t Break',
+    durationDays: 3,
+    content: {
+      introduction:
+        'A 3-day exploration of exhaustion at work you once cared about.\n\nThere is no need to push harder or care less. Instead, notice where you have stopped bending.',
+      practices: [
+        {
+          order: 1,
+          title: 'Bend, Don’t Break',
+          invitation:
+            'Notice where work has gone rigid — what you carry, what you cannot set down, where rest stopped working.',
+          purpose: 'To bend with the wind instead of breaking against it.',
+          durationHint: 'Day 1-3',
+        },
+      ],
+    },
+    isPrimary: true,
+    sortOrder: 23,
+    version: 3,
+  },
+
+  // ── Finding direction ────────────────────────────────────
+  {
+    id: 'finding-direction',
+    scenarioId: 'finding-direction',
+    slug: 'finding-direction',
+    titleEn: 'Stop to Hear',
+    durationDays: 3,
+    content: {
+      introduction:
+        'A 3-day exploration of finding direction without forcing it.\n\nThere is no need to search harder. Instead, notice what becomes audible when you stop.',
+      practices: [
+        {
+          order: 1,
+          title: 'Stop to Hear',
+          invitation:
+            'Notice the noise around your choices — comparisons, plans, urgency — and what remains when it quiets.',
+          purpose: 'To hear your direction instead of chasing it.',
+          durationHint: 'Day 1-3',
+        },
+      ],
+    },
+    isPrimary: true,
+    sortOrder: 24,
+    version: 3,
+  },
+
+  // ── Success pressure ─────────────────────────────────────
+  {
+    id: 'success-pressure',
+    scenarioId: 'success-pressure',
+    slug: 'success-pressure',
+    titleEn: 'The Same Chain',
+    durationDays: 3,
+    content: {
+      introduction:
+        'A 3-day exploration of success, fame, and the eyes on you.\n\nThere is no need to win more or hide. Instead, notice what has attached itself to your name.',
+      practices: [
+        {
+          order: 1,
+          title: 'The Same Chain',
+          invitation:
+            'Notice when praise, blame, and comparison move you — and what the work feels like unwatched.',
+          purpose: 'To set down the chain of fame and disgrace.',
+          durationHint: 'Day 1-3',
+        },
+      ],
+    },
+    isPrimary: true,
+    sortOrder: 25,
+    version: 3,
+  },
+
+  // ── Meaning ──────────────────────────────────────────────
+  {
+    id: 'meaning',
+    scenarioId: 'meaning',
+    slug: 'meaning',
+    titleEn: 'The Empty Cup',
+    durationDays: 3,
+    content: {
+      introduction:
+        'A 3-day exploration of meaning in ordinary work.\n\nThere is no need for a grander mission. Instead, notice what your work makes room for — and what it crowds out.',
+      practices: [
+        {
+          order: 1,
+          title: 'The Empty Cup',
+          invitation:
+            'Notice where your working life is full, and where it is empty — and which emptiness is asking to hold something.',
+          purpose: 'To find meaning in the space, not only in the clay.',
+          durationHint: 'Day 1-3',
+        },
+      ],
+    },
+    isPrimary: true,
+    sortOrder: 26,
+    version: 3,
+  },
+
+  // ── Ambition ─────────────────────────────────────────────
+  {
+    id: 'ambition',
+    scenarioId: 'ambition',
+    slug: 'ambition',
+    titleEn: 'Enough Fire',
+    durationDays: 3,
+    content: {
+      introduction:
+        'A 3-day exploration of ambition and enough.\n\nThere is no need to want nothing. Instead, notice the size of your fire — and whether you ever sit beside it.',
+      practices: [
+        {
+          order: 1,
+          title: 'Enough Fire',
+          invitation:
+            'Notice what happens after you win — how long the warmth lasts, and how quickly the next chase begins.',
+          purpose: 'To tend ambition instead of being consumed by it.',
+          durationHint: 'Day 1-3',
+        },
+      ],
+    },
+    isPrimary: true,
+    sortOrder: 27,
+    version: 3,
+  },
+
+  // ── Financial anxiety ─────────────────────────────────────
+  {
+    id: 'financial-anxiety',
+    scenarioId: 'financial-anxiety',
+    slug: 'financial-anxiety',
+    titleEn: 'Will Life Hold You',
+    durationDays: 3,
+    content: {
+      introduction:
+        'A 3-day exploration of money worry that survives having enough.\n\nThere is no need to save your way to calm. Instead, notice what the fear is really asking.',
+      practices: [
+        {
+          order: 1,
+          title: 'Will Life Hold You',
+          invitation:
+            'Notice when money fear arrives — checking, spending, comparing — and what it says underneath.',
+          purpose: 'To tell the difference between protecting your wealth and living your life.',
+          durationHint: 'Day 1-3',
+        },
+      ],
+    },
+    isPrimary: true,
+    sortOrder: 28,
+    version: 3,
+  },
+
+  // ── Desire ───────────────────────────────────────────────
+  {
+    id: 'desire',
+    scenarioId: 'desire',
+    slug: 'desire',
+    titleEn: 'Salt Water',
+    durationDays: 3,
+    content: {
+      introduction:
+        'A 3-day exploration of wanting that buying cannot finish.\n\nThere is no need to want nothing. Instead, notice what the wanting is thirsty for.',
+      practices: [
+        {
+          order: 1,
+          title: 'Salt Water',
+          invitation:
+            'Notice the moment wanting starts — boredom, comparison, a sale — and how long each purchase actually quiets it.',
+          purpose: 'To taste what you already have before drinking again.',
+          durationHint: 'Day 1-3',
+        },
+      ],
+    },
+    isPrimary: true,
+    sortOrder: 29,
+    version: 3,
+  },
+
+  // ── Lifestyle pressure ───────────────────────────────────
+  {
+    id: 'lifestyle-pressure',
+    scenarioId: 'lifestyle-pressure',
+    slug: 'lifestyle-pressure',
+    titleEn: 'The Expensive Life',
+    durationDays: 3,
+    content: {
+      introduction:
+        'A 3-day exploration of the life you display and the life you live.\n\nThere is no need to impress or to hide. Instead, notice who each expense is for.',
+      practices: [
+        {
+          order: 1,
+          title: 'The Expensive Life',
+          invitation:
+            'Notice which expenses are for living and which are for looking — and what each kind costs you.',
+          purpose: 'To live a life priced by your own needs, not by other people’s eyes.',
+          durationHint: 'Day 1-3',
+        },
+      ],
+    },
+    isPrimary: true,
+    sortOrder: 30,
+    version: 3,
+  },
+
+  // ── Debt ─────────────────────────────────────────────────
+  {
+    id: 'debt',
+    scenarioId: 'debt',
+    slug: 'debt',
+    titleEn: 'Tomorrow, Already Spent',
+    durationDays: 3,
+    content: {
+      introduction:
+        'A 3-day exploration of debt without shame.\n\nThere is no need to hide or to punish yourself. Instead, notice the whole of it, plainly.',
+      practices: [
+        {
+          order: 1,
+          title: 'Tomorrow, Already Spent',
+          invitation:
+            'Notice where debt touches your days — letters unopened, minimums paid, shame carried — and what one honest step would be.',
+          purpose: 'To face the contract without cruelty, and begin buying tomorrow back.',
+          durationHint: 'Day 1-3',
+        },
+      ],
+    },
+    isPrimary: true,
+    sortOrder: 31,
+    version: 3,
+  },
+
+  // ── Giving ───────────────────────────────────────────────
+  {
+    id: 'giving',
+    scenarioId: 'giving',
+    slug: 'giving',
+    titleEn: 'The Flowing River',
+    durationDays: 3,
+    content: {
+      introduction:
+        'A 3-day exploration of giving and enough.\n\nThere is no need to give everything or hold everything. Instead, notice where the water has stopped.',
+      practices: [
+        {
+          order: 1,
+          title: 'The Flowing River',
+          invitation:
+            'Notice your grip — giving, receiving, scorekeeping — and one small place the flow could restart.',
+          purpose: 'To discover wealth that grows by flowing.',
+          durationHint: 'Day 1-3',
+        },
+      ],
+    },
+    isPrimary: true,
+    sortOrder: 32,
+    version: 3,
+  },
+
+  // ── Digital distraction ──────────────────────────────────
+  {
+    id: 'digital-distraction',
+    scenarioId: 'digital-distraction',
+    slug: 'digital-distraction',
+    titleEn: 'Gathered Back',
+    durationDays: 3,
+    content: {
+      introduction:
+        'A 3-day exploration of attention in a digital world.\n\nThere is no need to quit your phone. Instead, notice the reaching, and practice gathering yourself back.',
+      practices: [
+        {
+          order: 1,
+          title: 'Gathered Back',
+          invitation:
+            'Notice the reaching — when it happens, what it wants, and what returning feels like.',
+          purpose: 'To gather your attention back into one.',
+          durationHint: 'Day 1-3',
+        },
+      ],
+    },
+    isPrimary: true,
+    sortOrder: 33,
+    version: 3,
+  },
+
+  // ── Rushing ──────────────────────────────────────────────
+  {
+    id: 'rushing',
+    scenarioId: 'rushing',
+    slug: 'rushing',
+    titleEn: 'Slowly, and Arrives',
+    durationDays: 3,
+    content: {
+      introduction:
+        'A 3-day exploration of speed and stillness.\n\nThere is no need to abandon your life. Instead, notice your pace, and let one thing each day ripen slowly.',
+      practices: [
+        {
+          order: 1,
+          title: 'Slowly, and Arrives',
+          invitation:
+            'Notice your pace — where you rush without need, and what one slow act changes.',
+          purpose: 'To move at nature’s pace, and arrive.',
+          durationHint: 'Day 1-3',
+        },
+      ],
+    },
+    isPrimary: true,
+    sortOrder: 34,
+    version: 3,
+  },
+
+  // ── Comparison ───────────────────────────────────────────
+  {
+    id: 'comparison',
+    scenarioId: 'comparison',
+    slug: 'comparison',
+    titleEn: 'Inside, Outside',
+    durationDays: 3,
+    content: {
+      introduction:
+        'A 3-day exploration of comparison in a scrolling world.\n\nThere is no need to win the feed. Instead, notice the rigged game, and return to your own road.',
+      practices: [
+        {
+          order: 1,
+          title: 'Inside, Outside',
+          invitation:
+            'Notice comparison — when it starts, what it compares, and what putting the phone down restores.',
+          purpose: 'To stop comparing inside to outside.',
+          durationHint: 'Day 1-3',
+        },
+      ],
+    },
+    isPrimary: true,
+    sortOrder: 35,
+    version: 3,
+  },
+
+  // ── Emptiness ────────────────────────────────────────────
+  {
+    id: 'emptiness',
+    scenarioId: 'emptiness',
+    slug: 'emptiness',
+    titleEn: 'What Things Cannot Give',
+    durationDays: 3,
+    content: {
+      introduction:
+        'A 3-day exploration of emptiness amid plenty.\n\nThere is no need to want more. Instead, notice what actually nourishes, and what only sparkles.',
+      practices: [
+        {
+          order: 1,
+          title: 'What Things Cannot Give',
+          invitation:
+            'Notice the emptiness — when it comes, what you reach for, and what truly fills.',
+          purpose: 'To find the fullness no thing can give.',
+          durationHint: 'Day 1-3',
+        },
+      ],
+    },
+    isPrimary: true,
+    sortOrder: 36,
+    version: 3,
+  },
+
+  // ── Stillness ────────────────────────────────────────────
+  {
+    id: 'stillness',
+    scenarioId: 'stillness',
+    slug: 'stillness',
+    titleEn: 'Where Everything Happens',
+    durationDays: 3,
+    content: {
+      introduction:
+        'A 3-day exploration of stillness in a noisy world.\n\nThere is no need to master meditation. Instead, leave one pause unfilled, and notice what arrives.',
+      practices: [
+        {
+          order: 1,
+          title: 'Where Everything Happens',
+          invitation:
+            'Notice your pauses — how you fill them, and what one unfilled pause gives back.',
+          purpose: 'To discover stillness as where everything happens.',
+          durationHint: 'Day 1-3',
+        },
+      ],
+    },
+    isPrimary: true,
+    sortOrder: 37,
     version: 3,
   },
 ];

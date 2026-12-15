@@ -1095,6 +1095,1011 @@ export const EXPLORATION_TEMPLATES = {
     doneNote:
       'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
   },
+
+  'burnout:1': {
+    journeyId: 'burnout',
+    order: 1,
+    kicker: 'Burnout',
+    title: 'Bend, Don’t Break',
+    subtitle: 'Exploration, not a test. There are no right or wrong answers here.',
+    prompt: 'Which of these sound like your work lately?',
+    sentences: [
+      {
+        text: 'I dread work I used to look forward to.',
+        lead: 'Dread is information, not weakness.',
+        body:
+          'Something that once fed you now only takes. Before deciding to leave or stay, find where the taking began — it is usually one load too many, carried too long.',
+      },
+      {
+        text: 'Rest does not restore me anymore.',
+        lead: 'When rest stops working, the problem is not the length of the weekend.',
+        body:
+          'It is that the load is waiting, unchanged, on Monday. Recovery needs the load itself to change shape.',
+      },
+      {
+        text: 'I cannot switch off, even at home.',
+        lead: 'A mind that never sets work down is a hand that never opens.',
+        body:
+          'The work follows you because some part of you believes letting go means falling behind. Nothing held that tightly stays alive.',
+      },
+      {
+        text: 'Small things at work make me snap.',
+        lead: 'Snapping at small things means the big thing has no room left.',
+        body:
+          'Irritability is the smoke, not the fire. The fire is a load carried rigidly past the point where bending was possible.',
+      },
+    ],
+    noneText: 'None of these sound like me',
+    noneLead: 'Burnout wears different faces.',
+    noneBody:
+      'Whatever yours is, the direction is the same: find where you stopped bending.',
+    taoQuote: 'What is soft and yielding is a disciple of life.',
+    taoAttribution: '《Tao Te Ching》Chapter 76',
+    lineTitle: 'Stay with the line',
+    lineSubtitle:
+      'One line from the classic — this is the heart of this exploration.',
+    lineExplanation: [
+      {
+        bold: 'Softness is not weakness.',
+        rest: '— What bends with the wind is what survives it.',
+      },
+    ],
+    answerPrompt: 'When work you cared about exhausts you, what does this line suggest?',
+    answerHint:
+      'Tap the circle to choose this one. Tap the arrow to see another answer.',
+    answers: [
+      { text: 'Push harder until you are strong again.', right: false },
+      { text: 'Care about nothing, so nothing can hurt you.', right: false },
+      {
+        text: 'Find where you have gone rigid, and learn to bend before you break.',
+        right: true,
+      },
+    ],
+    answerRightLead: 'Yes.',
+    answerRightBody: 'Bend, don’t break.',
+    doneBig: 'What bends, lasts.',
+    doneBadge: '✓ Explored — earned by finishing',
+    doneNote:
+      'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
+  },
+
+  'finding-direction:1': {
+    journeyId: 'finding-direction',
+    order: 1,
+    kicker: 'Finding direction',
+    title: 'Stop to Hear',
+    subtitle: 'Exploration, not a test. There are no right or wrong answers here.',
+    prompt: 'Which of these sound like your search?',
+    sentences: [
+      {
+        text: 'Everyone else seems to have a plan.',
+        lead: 'Other people’s plans are loud because they are finished stories.',
+        body:
+          'Yours is still being lived, so it sounds like silence. Comparing a draft to a finished book will always make the draft look lost.',
+      },
+      {
+        text: 'I keep starting things and abandoning them.',
+        lead: 'Abandoned starts are not all failures.',
+        body:
+          'Some are the Tao closing doors that were never yours. The pattern to notice is which doors you keep returning to, even after leaving.',
+      },
+      {
+        text: 'I am afraid of choosing wrong and wasting years.',
+        lead: 'The fear of wasting years can waste more years than a wrong choice.',
+        body:
+          'A path walked honestly teaches; a path never taken only haunts. Direction appears by walking, not by waiting for certainty.',
+      },
+      {
+        text: 'What I want keeps changing.',
+        lead: 'Changing wants are not always confusion.',
+        body:
+          'Sometimes they are seasons. A river is not lost because it bends. Notice what stays the same underneath every change — that is closer to direction.',
+      },
+    ],
+    noneText: 'None of these sound like me',
+    noneLead: 'Losing direction takes many forms.',
+    noneBody:
+      'Whatever yours is, the first movement is the same: stop long enough to hear.',
+    taoQuote: 'Without going outside, you may know the whole world.',
+    taoAttribution: '《Tao Te Ching》Chapter 47',
+    lineTitle: 'Stay with the line',
+    lineSubtitle:
+      'One line from the classic — this is the heart of this exploration.',
+    lineExplanation: [
+      {
+        bold: 'Knowing does not always require going further.',
+        rest: '— Sometimes it requires going quieter.',
+      },
+    ],
+    answerPrompt: 'When you don’t know what to do with your life, what does this line suggest?',
+    answerHint:
+      'Tap the circle to choose this one. Tap the arrow to see another answer.',
+    answers: [
+      { text: 'Run faster until the answer appears.', right: false },
+      { text: 'Copy the plan of someone who looks certain.', right: false },
+      {
+        text: 'Stop, grow quiet, and listen for what is already true in you.',
+        right: true,
+      },
+    ],
+    answerRightLead: 'Yes.',
+    answerRightBody: 'Stop to hear.',
+    doneBig: 'The compass settles when the shaking stops.',
+    doneBadge: '✓ Explored — earned by finishing',
+    doneNote:
+      'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
+  },
+
+  'success-pressure:1': {
+    journeyId: 'success-pressure',
+    order: 1,
+    kicker: 'Success pressure',
+    title: 'The Same Chain',
+    subtitle: 'Exploration, not a test. There are no right or wrong answers here.',
+    prompt: 'Which of these sound like the pressure on you?',
+    sentences: [
+      {
+        text: 'I check how I am doing compared to others.',
+        lead: 'Comparison turns colleagues into mirrors.',
+        body:
+          'Every mirror shows a different verdict, so the checking never ends. The chain is not their success; it is your need to be measured by it.',
+      },
+      {
+        text: 'A setback feels like everyone will know.',
+        lead: 'A setback hurts twice when an audience is imagined.',
+        body:
+          'Most people are watching their own lives. The audience in your head is the strictest one you will ever perform for.',
+      },
+      {
+        text: 'Praise lifts me for a day, then I need more.',
+        lead: 'Praise that must be renewed daily is not nourishment; it is rent.',
+        body:
+          'What is attached to your name needs constant feeding. What is yours by nature does not.',
+      },
+      {
+        text: 'I am afraid of looking like I have failed.',
+        lead: 'Fear of looking like a failure can cost more than failing.',
+        body:
+          'It makes you choose safe over true, again and again, until the life looks successful and feels borrowed.',
+      },
+    ],
+    noneText: 'None of these sound like me',
+    noneLead: 'Success pressure takes many shapes.',
+    noneBody:
+      'Whatever yours is, the chain is the same: worth hanging on other people’s eyes.',
+    taoQuote: 'Favor and disgrace are both alarming.',
+    taoAttribution: '《Tao Te Ching》Chapter 13',
+    lineTitle: 'Stay with the line',
+    lineSubtitle:
+      'One line from the classic — this is the heart of this exploration.',
+    lineExplanation: [
+      {
+        bold: 'Favor binds as tightly as disgrace.',
+        rest: '— Both make you live for the watching.',
+      },
+    ],
+    answerPrompt: 'When everyone seems to be watching whether you succeed, what does this line suggest?',
+    answerHint:
+      'Tap the circle to choose this one. Tap the arrow to see another answer.',
+    answers: [
+      { text: 'Win more, so the watching turns to praise.', right: false },
+      { text: 'Hide, so no one can judge you.', right: false },
+      {
+        text: 'Loosen what fame and disgrace have attached to you, and work for the work itself.',
+        right: true,
+      },
+    ],
+    answerRightLead: 'Yes.',
+    answerRightBody: 'The same chain.',
+    doneBig: 'Unwatched, the work is yours again.',
+    doneBadge: '✓ Explored — earned by finishing',
+    doneNote:
+      'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
+  },
+
+  'meaning:1': {
+    journeyId: 'meaning',
+    order: 1,
+    kicker: 'Meaning',
+    title: 'The Empty Cup',
+    subtitle: 'Exploration, not a test. There are no right or wrong answers here.',
+    prompt: 'Which of these sound like your work?',
+    sentences: [
+      {
+        text: 'I do my job well, and feel nothing.',
+        lead: 'Competence without meaning is a cup polished on the outside and sealed shut.',
+        body:
+          'The skill is real; the space is missing. Ask not what to add, but what the work has no room for.',
+      },
+      {
+        text: 'My work helps no one I can see.',
+        lead: 'Much work helps at a distance, and distance hides it.',
+        body:
+          'But if no one, anywhere, is better for what you do, the emptiness is telling the truth. Meaning needs a receiver.',
+      },
+      {
+        text: 'I stay only for the money.',
+        lead: 'Staying for money is honest, and sometimes necessary.',
+        body:
+          'The danger is pretending it is enough forever. A cup that only holds a salary will eventually ask what else it was made to hold.',
+      },
+      {
+        text: 'I used to believe this work mattered.',
+        lead: 'Losing belief is different from never having it.',
+        body:
+          'Something filled the space where meaning was — process, pressure, repetition. What was crowded out can sometimes be let back in.',
+      },
+    ],
+    noneText: 'None of these sound like me',
+    noneLead: 'Meaninglessness takes many forms.',
+    noneBody:
+      'Whatever yours is, the question is the same: what has your work no room for?',
+    taoQuote: 'We shape clay into a pot, but it is the emptiness inside that holds whatever we want.',
+    taoAttribution: '《Tao Te Ching》Chapter 11',
+    lineTitle: 'Stay with the line',
+    lineSubtitle:
+      'One line from the classic — this is the heart of this exploration.',
+    lineExplanation: [
+      {
+        bold: 'The pot is shaped clay; the holding is done by the emptiness.',
+        rest: '— Usefulness lives in the space.',
+      },
+    ],
+    answerPrompt: 'When work pays the bills but means nothing, what does this line suggest?',
+    answerHint:
+      'Tap the circle to choose this one. Tap the arrow to see another answer.',
+    answers: [
+      { text: 'Add a grander title and meaning will follow.', right: false },
+      { text: 'Meaning is a luxury; ignore the emptiness.', right: false },
+      {
+        text: 'Make room — for people, craft, and a self — and let meaning fill the space.',
+        right: true,
+      },
+    ],
+    answerRightLead: 'Yes.',
+    answerRightBody: 'The empty cup.',
+    doneBig: 'Meaning lives in the room you make.',
+    doneBadge: '✓ Explored — earned by finishing',
+    doneNote:
+      'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
+  },
+
+  'ambition:1': {
+    journeyId: 'ambition',
+    order: 1,
+    kicker: 'Ambition',
+    title: 'Enough Fire',
+    subtitle: 'Exploration, not a test. There are no right or wrong answers here.',
+    prompt: 'Which of these sound like your ambition?',
+    sentences: [
+      {
+        text: 'Reaching a goal feels flat within days.',
+        lead: 'Flatness after arrival means the goal was fuel, not food.',
+        body:
+          'Fuel burns and demands more. Food nourishes and lets you rest. Notice which one your goals have been.',
+      },
+      {
+        text: 'I set the next target before finishing this one.',
+        lead: 'A target set too early steals the finishing.',
+        body:
+          'You never arrive anywhere, because arrival keeps moving. The fire grows; the warmth is never sat beside.',
+      },
+      {
+        text: 'Slowing down feels like falling behind.',
+        lead: 'Slowing down only feels like falling behind inside a race.',
+        body:
+          'Outside the race, it is called tending. The question is who entered you in the race, and whether you still agree to run it.',
+      },
+      {
+        text: 'What I have is never the point; what is next is.',
+        lead: 'A life lived entirely in “next” is a house always being built and never lived in.',
+        body:
+          'Ambition built the rooms. Stillness is what lets you inhabit them.',
+      },
+    ],
+    noneText: 'None of these sound like me',
+    noneLead: 'Ambition takes many forms.',
+    noneBody:
+      'Whatever yours is, the question is the same: is the fire warming the house, or eating it?',
+    taoQuote: 'Without desire, there is stillness, and the world settles itself.',
+    taoAttribution: '《Tao Te Ching》Chapter 37',
+    lineTitle: 'Stay with the line',
+    lineSubtitle:
+      'One line from the classic — this is the heart of this exploration.',
+    lineExplanation: [
+      {
+        bold: 'Stillness is not the end of ambition.',
+        rest: '— It is what lets the fire warm instead of consume.',
+      },
+    ],
+    answerPrompt: 'When every achievement only makes you chase more, what does this line suggest?',
+    answerHint:
+      'Tap the circle to choose this one. Tap the arrow to see another answer.',
+    answers: [
+      { text: 'Put the fire out and want nothing.', right: false },
+      { text: 'Feed the fire bigger goals until it is satisfied.', right: false },
+      {
+        text: 'Tend the fire at a size that warms the house, and learn to sit beside it.',
+        right: true,
+      },
+    ],
+    answerRightLead: 'Yes.',
+    answerRightBody: 'Enough fire.',
+    doneBig: 'A tended fire warms the house it could have burned.',
+    doneBadge: '✓ Explored — earned by finishing',
+    doneNote:
+      'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
+  },
+
+  'financial-anxiety:1': {
+    journeyId: 'financial-anxiety',
+    order: 1,
+    kicker: 'Financial anxiety',
+    title: 'Will Life Hold You',
+    subtitle: 'Exploration, not a test. There are no right or wrong answers here.',
+    prompt: 'Which of these sound like your worry?',
+    sentences: [
+      {
+        text: 'I check my balance more often than I need to.',
+        lead: 'Checking is a search for reassurance that expires in minutes.',
+        body:
+          'The number has not changed; the fear has not either. What you are really checking is whether you are safe — and no balance can answer that for long.',
+      },
+      {
+        text: 'A big expense feels like a disaster, even when I can afford it.',
+        lead: 'When spending feels like falling, money has become the floor itself.',
+        body:
+          'A floor you cannot step on is not security. Notice the difference between “I cannot afford this” and “I am afraid to let go.”',
+      },
+      {
+        text: 'I feel behind everyone else financially.',
+        lead: 'Behind assumes one road and one finish line.',
+        body:
+          'Other people’s houses and holidays are visible; their debts and fears are not. You are comparing your whole life to their shop window.',
+      },
+      {
+        text: 'No amount saved ever feels like enough.',
+        lead: '“Enough” that keeps moving is not a number; it is a feeling looking for a number to hide behind.',
+        body:
+          'Until the feeling is named, every target reached becomes the new minimum.',
+      },
+    ],
+    noneText: 'None of these sound like me',
+    noneLead: 'Money worry wears many faces.',
+    noneBody:
+      'Whatever yours is, the question underneath is the same: do you believe life will hold you?',
+    taoQuote: 'Which is dearer, your life or your wealth?',
+    taoAttribution: '《Tao Te Ching》Chapter 44',
+    lineTitle: 'Stay with the line',
+    lineSubtitle:
+      'One line from the classic — this is the heart of this exploration.',
+    lineExplanation: [
+      {
+        bold: 'Life or wealth — the chapter asks which you are actually protecting.',
+        rest: '— Gripping one can cost the other.',
+      },
+    ],
+    answerPrompt: 'When you worry about money despite having enough, what does this line suggest?',
+    answerHint:
+      'Tap the circle to choose this one. Tap the arrow to see another answer.',
+    answers: [
+      { text: 'Save more until the fear finally stops.', right: false },
+      { text: 'Stop caring about money altogether.', right: false },
+      {
+        text: 'Ask whether you are protecting your wealth at the cost of your life.',
+        right: true,
+      },
+    ],
+    answerRightLead: 'Yes.',
+    answerRightBody: 'Life is dearer.',
+    doneBig: 'The grip loosens; the life returns.',
+    doneBadge: '✓ Explored — earned by finishing',
+    doneNote:
+      'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
+  },
+
+  'desire:1': {
+    journeyId: 'desire',
+    order: 1,
+    kicker: 'Desire',
+    title: 'Salt Water',
+    subtitle: 'Exploration, not a test. There are no right or wrong answers here.',
+    prompt: 'Which of these sound like your wanting?',
+    sentences: [
+      {
+        text: 'The pleasure of buying fades faster than the delivery arrives.',
+        lead: 'When the pleasure is in the clicking, not the having, the thing was never the point.',
+        body:
+          'The wanting wanted a moment of promise. Notice how short that moment is, and what it costs.',
+      },
+      {
+        text: 'I browse shops when I am bored or low.',
+        lead: 'Browsing is thirst looking for a shape.',
+        body:
+          'Boredom and sadness are real; the cart is just the nearest cup. What would the feeling ask for, if the shop were closed?',
+      },
+      {
+        text: 'Sales make me buy things I never planned to.',
+        lead: 'A discount on something you did not want is not saving; it is spending with a story attached.',
+        body:
+          'The urgency is manufactured so the wanting does not have time to cool.',
+      },
+      {
+        text: 'My home is full, but I still feel I am missing something.',
+        lead: 'Full rooms and an empty feeling can coexist when things are asked to do a person’s job.',
+        body:
+          'The missing thing is rarely another thing.',
+      },
+    ],
+    noneText: 'None of these sound like me',
+    noneLead: 'Wanting takes many forms.',
+    noneBody:
+      'Whatever yours is, notice whether what you drink is curing the thirst or feeding it.',
+    taoQuote: 'The five colors blind the eye.',
+    taoAttribution: '《Tao Te Ching》Chapter 12',
+    lineTitle: 'Stay with the line',
+    lineSubtitle:
+      'One line from the classic — this is the heart of this exploration.',
+    lineExplanation: [
+      {
+        bold: 'A flooded eye stops seeing.',
+        rest: '— A flooded wanting stops tasting what it already has.',
+      },
+    ],
+    answerPrompt: 'When buying never stops the wanting, what does this line suggest?',
+    answerHint:
+      'Tap the circle to choose this one. Tap the arrow to see another answer.',
+    answers: [
+      { text: 'Buy better things, and the wanting will be satisfied.', right: false },
+      { text: 'Want nothing, and never buy again.', right: false },
+      {
+        text: 'See the thirst clearly, and stop drinking salt water for it.',
+        right: true,
+      },
+    ],
+    answerRightLead: 'Yes.',
+    answerRightBody: 'Salt water.',
+    doneBig: 'Thirst named is thirst half-cured.',
+    doneBadge: '✓ Explored — earned by finishing',
+    doneNote:
+      'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
+  },
+
+  'lifestyle-pressure:1': {
+    journeyId: 'lifestyle-pressure',
+    order: 1,
+    kicker: 'Lifestyle pressure',
+    title: 'The Expensive Life',
+    subtitle: 'Exploration, not a test. There are no right or wrong answers here.',
+    prompt: 'Which of these sound like the pressure on you?',
+    sentences: [
+      {
+        text: 'I spend to keep up with friends and colleagues.',
+        lead: 'Keeping up means someone else sets your pace and your price.',
+        body:
+          'Their life may not even be the one they want. You could be chasing a display that is chasing another display.',
+      },
+      {
+        text: 'I would be embarrassed if people saw how I really live.',
+        lead: 'Embarrassment means the audience has moved inside.',
+        body:
+          'The home you hide may be perfectly livable; it is the imagined eyes that make it small.',
+      },
+      {
+        text: 'Upgrades feel necessary, not optional.',
+        lead: 'Yesterday’s luxury becomes today’s baseline, and the baseline only moves one way.',
+        body:
+          'When every upgrade is necessary, nothing is chosen anymore.',
+      },
+      {
+        text: 'I earn well, but the lifestyle eats it all.',
+        lead: 'A high income with a higher display is a treadmill with better scenery.',
+        body:
+          'The question is not how much comes in, but how much of your life the looking costs.',
+      },
+    ],
+    noneText: 'None of these sound like me',
+    noneLead: 'Lifestyle pressure takes many shapes.',
+    noneBody:
+      'Whatever yours is, ask who the life is being lived for.',
+    taoQuote: 'Do not display what is desirable, and hearts will not be disturbed.',
+    taoAttribution: '《Tao Te Ching》Chapter 3',
+    lineTitle: 'Stay with the line',
+    lineSubtitle:
+      'One line from the classic — this is the heart of this exploration.',
+    lineExplanation: [
+      {
+        bold: 'What is displayed teaches hearts to want.',
+        rest: '— What is lived quietly costs far less.',
+      },
+    ],
+    answerPrompt: 'When you feel you must look successful, what does this line suggest?',
+    answerHint:
+      'Tap the circle to choose this one. Tap the arrow to see another answer.',
+    answers: [
+      { text: 'Earn more, so the display stops hurting.', right: false },
+      { text: 'Hide your life from everyone.', right: false },
+      {
+        text: 'Stop arranging your life for other people’s eyes, and let it cost what it costs.',
+        right: true,
+      },
+    ],
+    answerRightLead: 'Yes.',
+    answerRightBody: 'The expensive life.',
+    doneBig: 'Unwatched, life gets cheaper — and larger.',
+    doneBadge: '✓ Explored — earned by finishing',
+    doneNote:
+      'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
+  },
+
+  'debt:1': {
+    journeyId: 'debt',
+    order: 1,
+    kicker: 'Debt',
+    title: 'Tomorrow, Already Spent',
+    subtitle: 'Exploration, not a test. There are no right or wrong answers here.',
+    prompt: 'Which of these sound like carrying debt?',
+    sentences: [
+      {
+        text: 'I avoid opening statements and letters.',
+        lead: 'Unopened letters still charge interest.',
+        body:
+          'Avoidance feels like rest but works like borrowing more. Looking is painful for a minute; not looking is painful every day.',
+      },
+      {
+        text: 'I pay the minimum and hope it works out.',
+        lead: 'The minimum is designed to keep the debt alive, not to end it.',
+        body:
+          'Hope is not a payment plan. One honest number, faced, is worth a year of hoping.',
+      },
+      {
+        text: 'Debt makes me feel like a failure.',
+        lead: 'Debt is a situation, not a character.',
+        body:
+          'Many honest lives pass through it. Shame spends energy that repayment needs.',
+      },
+      {
+        text: 'I borrow to cover what I already owe.',
+        lead: 'Borrowing to pay borrowing is tomorrow being spent twice.',
+        body:
+          'The circle breaks at the first place you stop and look at the whole of it at once.',
+      },
+    ],
+    noneText: 'None of these sound like me',
+    noneLead: 'Debt weighs differently on everyone.',
+    noneBody:
+      'Whatever yours is, it lightens the moment it is looked at honestly.',
+    taoQuote: 'The sage holds the contract, but does not press the debtor.',
+    taoAttribution: '《Tao Te Ching》Chapter 79',
+    lineTitle: 'Stay with the line',
+    lineSubtitle:
+      'One line from the classic — this is the heart of this exploration.',
+    lineExplanation: [
+      {
+        bold: 'The contract is held without cruelty.',
+        rest: '— Even debt, faced plainly, loses its power to shame.',
+      },
+    ],
+    answerPrompt: 'When debt follows you everywhere, what does this line suggest?',
+    answerHint:
+      'Tap the circle to choose this one. Tap the arrow to see another answer.',
+    answers: [
+      { text: 'Hide from it until it goes away.', right: false },
+      { text: 'Punish yourself until you deserve to be free of it.', right: false },
+      {
+        text: 'Face the whole of it honestly, and take one real step at a time.',
+        right: true,
+      },
+    ],
+    answerRightLead: 'Yes.',
+    answerRightBody: 'One honest step.',
+    doneBig: 'Tomorrow, slowly, becomes yours again.',
+    doneBadge: '✓ Explored — earned by finishing',
+    doneNote:
+      'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
+  },
+
+  'giving:1': {
+    journeyId: 'giving',
+    order: 1,
+    kicker: 'Giving',
+    title: 'The Flowing River',
+    subtitle: 'Exploration, not a test. There are no right or wrong answers here.',
+    prompt: 'Which of these sound like your grip?',
+    sentences: [
+      {
+        text: 'Giving makes me anxious, even small amounts.',
+        lead: 'Anxiety at small giving shows the grip is not about the amount.',
+        body:
+          'It is about trust — whether life refills what flows out. Start where the anxiety is small enough to watch.',
+      },
+      {
+        text: 'I will give when I have more.',
+        lead: '“When I have more” moves every year, because the feeling of enough does not arrive with income.',
+        body:
+          'The river does not wait to be full before flowing; flowing is how it stays full.',
+      },
+      {
+        text: 'I keep score of what I give and get.',
+        lead: 'Scorekeeping turns giving into lending with nicer words.',
+        body:
+          'What is given with a ledger attached has not really left your hands.',
+      },
+      {
+        text: 'Other people’s generosity makes me uncomfortable.',
+        lead: 'Receiving is also flow.',
+        body:
+          'Refusing every gift dams the river at both ends. Letting yourself be given to is part of the same water.',
+      },
+    ],
+    noneText: 'None of these sound like me',
+    noneLead: 'Grips take many forms.',
+    noneBody:
+      'Whatever yours is, notice what the holding is costing the water.',
+    taoQuote: 'The more you give to others, the more you have.',
+    taoAttribution: '《Tao Te Ching》Chapter 81',
+    lineTitle: 'Stay with the line',
+    lineSubtitle:
+      'One line from the classic — this is the heart of this exploration.',
+    lineExplanation: [
+      {
+        bold: 'Giving does not empty the river.',
+        rest: '— Holding everything is what makes water stagnant.',
+      },
+    ],
+    answerPrompt: 'When you hold money tightly for fear of not enough, what does this line suggest?',
+    answerHint:
+      'Tap the circle to choose this one. Tap the arrow to see another answer.',
+    answers: [
+      { text: 'Hold tighter until you finally feel safe.', right: false },
+      { text: 'Give everything away at once.', right: false },
+      {
+        text: 'Let wealth flow like a river, and discover that flowing is what keeps it full.',
+        right: true,
+      },
+    ],
+    answerRightLead: 'Yes.',
+    answerRightBody: 'The flowing river.',
+    doneBig: 'What flows, stays.',
+    doneBadge: '✓ Explored — earned by finishing',
+    doneNote:
+      'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
+  },
+
+  'digital-distraction:1': {
+    journeyId: 'digital-distraction',
+    order: 1,
+    kicker: 'Digital distraction',
+    title: 'Gathered Back',
+    subtitle: 'Exploration, not a test. There are no right or wrong answers here.',
+    prompt: 'Which of these sound like your attention?',
+    sentences: [
+      {
+        text: 'I check my phone first thing in the morning.',
+        lead: 'The first minutes set the day’s direction.',
+        body:
+          'Giving them to a screen means the world decides before you do. One quiet minute first is a small reclaiming.',
+      },
+      {
+        text: 'I cannot finish a page without reaching for it.',
+        lead: 'The reach is trained, not chosen.',
+        body:
+          'Each time you notice it and return to the page, the training loosens. Attention is a muscle; returning is the exercise.',
+      },
+      {
+        text: 'Silence feels uncomfortable without a screen.',
+        lead: 'Silence is not empty; it is unfilled.',
+        body:
+          'The discomfort is the mind asking for its usual food. Stay a little longer, and another kind of nourishment appears.',
+      },
+      {
+        text: 'I scroll at night and sleep worse for it.',
+        lead: 'The last light of the day shapes the night.',
+        body:
+          'Scrolling feeds the mind noise when it asks for darkness. Let the day end the way it began in nature: gradually, and dim.',
+      },
+    ],
+    noneText: 'None of these sound like me',
+    noneLead: 'However attention leaks for you, the practice is the same:',
+    noneBody:
+      'notice the reaching, and gather yourself back, one return at a time.',
+    taoQuote: 'Close the openings. Shut the doors. Blunt the sharpness. Untie the knots.',
+    taoAttribution: '《Tao Te Ching》Chapter 52',
+    lineTitle: 'Stay with the line',
+    lineSubtitle:
+      'One line from the classic — this is the heart of this exploration.',
+    lineExplanation: [
+      {
+        bold: 'Closing the openings is not shutting out life.',
+        rest: '— It is choosing what enters, so the mind can be one again.',
+      },
+    ],
+    answerPrompt: 'When your hand reaches for the phone by itself, what does this line suggest?',
+    answerHint:
+      'Tap the circle to choose this one. Tap the arrow to see another answer.',
+    answers: [
+      { text: 'Check everything quickly so you can relax.', right: false },
+      { text: 'Throw the phone away forever.', right: false },
+      {
+        text: 'Notice the reaching, and let your attention gather back into one.',
+        right: true,
+      },
+    ],
+    answerRightLead: 'Yes.',
+    answerRightBody: 'Gathered back.',
+    doneBig: 'Your attention is your life. Spend it whole.',
+    doneBadge: '✓ Explored — earned by finishing',
+    doneNote:
+      'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
+  },
+
+  'rushing:1': {
+    journeyId: 'rushing',
+    order: 1,
+    kicker: 'Rushing',
+    title: 'Slowly, and Arrives',
+    subtitle: 'Exploration, not a test. There are no right or wrong answers here.',
+    prompt: 'Which of these sound like your pace?',
+    sentences: [
+      {
+        text: 'I rush even when there is no deadline.',
+        lead: 'Rushing without a deadline means speed has become the default, not the response.',
+        body:
+          'The body forgets there is another gear. One unhurried minute teaches it again.',
+      },
+      {
+        text: 'Waiting makes me anxious and irritated.',
+        lead: 'Waiting only hurts when the mind insists the next moment matters more than this one.',
+        body:
+          'A queue, a red light, a slow kettle — each is a small temple of stillness, if you let it be.',
+      },
+      {
+        text: 'I eat, walk, and talk faster than I need to.',
+        lead: 'Speed leaks into everything once it is the habit.',
+        body:
+          'Choose one ordinary act — one meal, one walk — and do it at nature’s pace. The rest of the day notices.',
+      },
+      {
+        text: 'Rest feels like falling behind.',
+        lead: 'Rest is not the opposite of progress.',
+        body:
+          'Winter is not behind spring; it is preparing it. What ripens slowly, lasts.',
+      },
+    ],
+    noneText: 'None of these sound like me',
+    noneLead: 'However rushing shows up for you, the direction is the same:',
+    noneBody:
+      'slower is not behind. Slower is arriving.',
+    taoQuote: 'Stillness is the master of restlessness.',
+    taoAttribution: '《Tao Te Ching》Chapter 26',
+    lineTitle: 'Stay with the line',
+    lineSubtitle:
+      'One line from the classic — this is the heart of this exploration.',
+    lineExplanation: [
+      {
+        bold: 'Stillness masters restlessness the way deep water masters waves',
+        rest: '— not by fighting, but by depth.',
+      },
+    ],
+    answerPrompt: 'When everything feels urgent at once, what does this line suggest?',
+    answerHint:
+      'Tap the circle to choose this one. Tap the arrow to see another answer.',
+    answers: [
+      { text: 'Move faster until the urgency is gone.', right: false },
+      { text: 'Give up on everything and do nothing.', right: false },
+      {
+        text: 'Slow down to nature’s pace; the Tao moves slowly, and arrives.',
+        right: true,
+      },
+    ],
+    answerRightLead: 'Yes.',
+    answerRightBody: 'Slowly, and arrives.',
+    doneBig: 'Never in a hurry. Everything accomplished.',
+    doneBadge: '✓ Explored — earned by finishing',
+    doneNote:
+      'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
+  },
+
+  'comparison:1': {
+    journeyId: 'comparison',
+    order: 1,
+    kicker: 'Comparison',
+    title: 'Inside, Outside',
+    subtitle: 'Exploration, not a test. There are no right or wrong answers here.',
+    prompt: 'Which of these sound like your scrolling?',
+    sentences: [
+      {
+        text: 'Other people’s success makes mine feel small.',
+        lead: 'Their highlight is not your measure.',
+        body:
+          'A life is not a league table. What you are building has its own season, invisible to the feed.',
+      },
+      {
+        text: 'I post to prove my life is good.',
+        lead: 'Posting for proof means the audience has moved inside your head.',
+        body:
+          'The moment a good moment needs witnesses, it stops being fully yours.',
+      },
+      {
+        text: 'I envy people I would not trade lives with.',
+        lead: 'Envy often wants the picture, not the life.',
+        body:
+          'Ask whether you would take their whole life, debts and all. Usually the envy dissolves.',
+      },
+      {
+        text: 'I feel behind everyone my age.',
+        lead: 'Behind assumes one road.',
+        body:
+          'There are as many roads as lives. The Tao measures nothing against anything; it only asks whether you are on your own.',
+      },
+    ],
+    noneText: 'None of these sound like me',
+    noneLead: 'However comparison catches you, remember the rigging:',
+    noneBody:
+      'inside against outside. Put the phone down, and the game ends.',
+    taoQuote: 'Not displaying what is desirable prevents the heart from being disturbed.',
+    taoAttribution: '《Tao Te Ching》Chapter 3',
+    lineTitle: 'Stay with the line',
+    lineSubtitle:
+      'One line from the classic — this is the heart of this exploration.',
+    lineExplanation: [
+      {
+        bold: 'What is not displayed cannot disturb the heart.',
+        rest: '— Comparison starves when the display stops.',
+      },
+    ],
+    answerPrompt: 'When scrolling makes your life feel small, what does this line suggest?',
+    answerHint:
+      'Tap the circle to choose this one. Tap the arrow to see another answer.',
+    answers: [
+      { text: 'Post something better to even the score.', right: false },
+      { text: 'Work harder until your life looks like theirs.', right: false },
+      {
+        text: 'Remember you are comparing inside to outside; the Tao compares nothing.',
+        right: true,
+      },
+    ],
+    answerRightLead: 'Yes.',
+    answerRightBody: 'Inside, outside — never a fair game.',
+    doneBig: 'The pine does not envy the bamboo.',
+    doneBadge: '✓ Explored — earned by finishing',
+    doneNote:
+      'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
+  },
+
+  'emptiness:1': {
+    journeyId: 'emptiness',
+    order: 1,
+    kicker: 'Emptiness',
+    title: 'What Things Cannot Give',
+    subtitle: 'Exploration, not a test. There are no right or wrong answers here.',
+    prompt: 'Which of these sound like your emptiness?',
+    sentences: [
+      {
+        text: 'Achieving goals leaves me flat.',
+        lead: 'The flatness after achievement is information: the goal was never the hunger.',
+        body:
+          'What you wanted was aliveness, and aliveness is not a trophy.',
+      },
+      {
+        text: 'I buy things hoping to feel something.',
+        lead: 'A purchase gives a spark, not a fire.',
+        body:
+          'When the spark fades, the emptiness is still there, plus a receipt. Fullness is grown, not bought.',
+      },
+      {
+        text: 'My days are full, but nothing feels meaningful.',
+        lead: 'A full calendar can hide an empty center.',
+        body:
+          'Meaning rarely arrives as more activity. It arrives as alignment — one true thing, done wholly.',
+      },
+      {
+        text: 'I do not know what I actually want anymore.',
+        lead: 'Not knowing is honest ground.',
+        body:
+          'Wanting everything the world displays drowns the quieter want underneath. Stillness lets it speak.',
+      },
+    ],
+    noneText: 'None of these sound like me',
+    noneLead: 'However emptiness visits you, it is not asking for more things.',
+    noneBody:
+      'It is asking for alignment with something real.',
+    taoQuote: 'Being and non-being give birth to each other.',
+    taoAttribution: '《Tao Te Ching》Chapter 11',
+    lineTitle: 'Stay with the line',
+    lineSubtitle:
+      'One line from the classic — this is the heart of this exploration.',
+    lineExplanation: [
+      {
+        bold: 'Being and non-being create each other.',
+        rest: '— The emptiness you feel is not a defect; it is the space where meaning can grow.',
+      },
+    ],
+    answerPrompt: 'When having everything still feels empty, what does this line suggest?',
+    answerHint:
+      'Tap the circle to choose this one. Tap the arrow to see another answer.',
+    answers: [
+      { text: 'Set a bigger goal and chase it harder.', right: false },
+      { text: 'Buy the next thing and hope it fills you.', right: false },
+      {
+        text: 'Turn toward alignment with the Tao; fullness is grown, not bought.',
+        right: true,
+      },
+    ],
+    answerRightLead: 'Yes.',
+    answerRightBody: 'What things cannot give.',
+    doneBig: 'Fullness is grown, not bought.',
+    doneBadge: '✓ Explored — earned by finishing',
+    doneNote:
+      'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
+  },
+
+  'stillness:1': {
+    journeyId: 'stillness',
+    order: 1,
+    kicker: 'Stillness',
+    title: 'Where Everything Happens',
+    subtitle: 'Exploration, not a test. There are no right or wrong answers here.',
+    prompt: 'Which of these sound like your stillness?',
+    sentences: [
+      {
+        text: 'I fill every pause with my phone.',
+        lead: 'The pause is not a gap in life; it is life, unadorned.',
+        body:
+          'Leaving one pause unfilled each day is how stillness re-enters.',
+      },
+      {
+        text: 'Quiet makes my thoughts louder.',
+        lead: 'Thoughts are loudest when first heard, like a room’s noise noticed only when the music stops.',
+        body:
+          'Stay, and the volume settles on its own.',
+      },
+      {
+        text: 'I feel I should always be productive.',
+        lead: 'A field left fallow is not lazy; it is recovering its strength.',
+        body:
+          'Stillness is the fallow season of the mind, and nothing grows without it.',
+      },
+      {
+        text: 'I do not know how to just be.',
+        lead: 'Just being is not a technique to master.',
+        body:
+          'It is what remains when reaching stops. Sit, breathe, let the world come to you for once.',
+      },
+    ],
+    noneText: 'None of these sound like me',
+    noneLead: 'However stillness challenges you, begin smaller than you think:',
+    noneBody:
+      'one unfilled pause, one quiet minute.',
+    taoQuote: 'Attain utmost emptiness. Hold fast to stillness.',
+    taoAttribution: '《Tao Te Ching》Chapter 16',
+    lineTitle: 'Stay with the line',
+    lineSubtitle:
+      'One line from the classic — this is the heart of this exploration.',
+    lineExplanation: [
+      {
+        bold: 'Utmost emptiness is not nothingness.',
+        rest: '— It is the clear space where the Tao can finally be heard.',
+      },
+    ],
+    answerPrompt: 'When you cannot sit still, what does this line suggest?',
+    answerHint:
+      'Tap the circle to choose this one. Tap the arrow to see another answer.',
+    answers: [
+      { text: 'Force your mind to be blank.', right: false },
+      { text: 'Fill the pause so it stops bothering you.', right: false },
+      {
+        text: 'Leave one pause unfilled; stillness is where the Tao does everything.',
+        right: true,
+      },
+    ],
+    answerRightLead: 'Yes.',
+    answerRightBody: 'Where everything happens.',
+    doneBig: 'Sit still. Everything is happening.',
+    doneBadge: '✓ Explored — earned by finishing',
+    doneNote:
+      'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
+  },
 };
 
 // Legacy keys from before the Phase 1 restructure: the four explorations that

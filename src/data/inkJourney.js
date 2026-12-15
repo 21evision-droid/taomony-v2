@@ -359,6 +359,336 @@ const INK_JOURNEYS = {
     dimensionSlug: 'relationships',
     assets: INK_ASSETS,
   },
+
+  burnout: {
+    theme: 'Career & Purpose',
+    challenge: 'Burnout',
+    question: '“I am exhausted by work I used to care about.”',
+    perspective: {
+      mountainWords: 'Tao Perspective',
+      core:
+        'Burnout is not working too hard. It is working against your own nature, every day, without bending.\nThe Tao bends — and survives.',
+      body: [
+        'Burnout is rarely caused by caring too little. It comes from carrying everything rigidly — every deadline, every expectation, every proof that you are still good at this. What is stiff breaks; what is supple lasts. The Tao does not ask you to care less. It asks where you have stopped bending, and what would still be standing if you let the wind pass through.',
+      ],
+      note: 'Scroll to read · Tap ✕ to close',
+    },
+    laozi: {
+      quote: '“What is soft and yielding is a disciple of life.”',
+      cite: '《Tao Te Ching》Chapter 76',
+    },
+    journey: { id: 'burnout', durationDays: 3 },
+    dimensionSlug: 'career-purpose',
+    assets: INK_ASSETS,
+  },
+
+  'finding-direction': {
+    theme: 'Career & Purpose',
+    challenge: 'Finding direction',
+    question: '“I don’t know what I should do with my life.”',
+    perspective: {
+      mountainWords: 'Tao Perspective',
+      core:
+        'Your direction is not hiding in another job posting.\nIt is heard in stillness, not in searching.',
+      body: [
+        'When direction is lost, the instinct is to search harder — more plans, more comparisons, more noise. But a compass does not work while it is being shaken. The Tao suggests the opposite movement: stop, grow quiet, and let what is already true in you become audible. Direction is rarely invented. It is recognized.',
+      ],
+      note: 'Scroll to read · Tap ✕ to close',
+    },
+    laozi: {
+      quote: '“Without going outside, you may know the whole world.”',
+      cite: '《Tao Te Ching》Chapter 47',
+    },
+    journey: { id: 'finding-direction', durationDays: 3 },
+    dimensionSlug: 'career-purpose',
+    assets: INK_ASSETS,
+  },
+
+  'success-pressure': {
+    theme: 'Career & Purpose',
+    challenge: 'Success pressure',
+    question: '“Everyone is watching whether I succeed.”',
+    perspective: {
+      mountainWords: 'Tao Perspective',
+      core:
+        'When your worth rises and falls with every review, promotion, and title, you are wearing a chain.\nThe Tao wears none.',
+      body: [
+        'Success pressure is not really about the work. It is about what has attached itself to you — a name, a rank, a reputation that must be defended every day. Lao Zi saw that praise and blame bind the same way: both make your worth depend on other people’s eyes. The Tao loosens the chain not by winning more, but by needing the watching less.',
+      ],
+      note: 'Scroll to read · Tap ✕ to close',
+    },
+    laozi: {
+      quote: '“Favor and disgrace are both alarming.”',
+      cite: '《Tao Te Ching》Chapter 13',
+    },
+    journey: { id: 'success-pressure', durationDays: 3 },
+    dimensionSlug: 'career-purpose',
+    assets: INK_ASSETS,
+  },
+
+  meaning: {
+    theme: 'Career & Purpose',
+    challenge: 'Meaning',
+    question: '“My work pays the bills, but it means nothing to me.”',
+    perspective: {
+      mountainWords: 'Tao Perspective',
+      core:
+        'Work becomes meaningful not when it impresses others,\nbut when it is aligned with the Tao in you.',
+      body: [
+        'Meaning is usually chased as something to add — a bigger title, a grander mission. Lao Zi points the other way: the usefulness of a cup is its emptiness, the space that can hold something. A working life feels meaningless when it is full of everything except room — room for people, for craft, for a self. Meaning returns when space does.',
+      ],
+      note: 'Scroll to read · Tap ✕ to close',
+    },
+    laozi: {
+      quote: '“We shape clay into a pot, but it is the emptiness inside that holds whatever we want.”',
+      cite: '《Tao Te Ching》Chapter 11',
+    },
+    journey: { id: 'meaning', durationDays: 3 },
+    dimensionSlug: 'career-purpose',
+    assets: INK_ASSETS,
+  },
+
+  ambition: {
+    theme: 'Career & Purpose',
+    challenge: 'Ambition',
+    question: '“I cannot enjoy what I have won. I am already chasing more.”',
+    perspective: {
+      mountainWords: 'Tao Perspective',
+      core:
+        'Ambition without the Tao is a fire that must always grow.\nOne day it burns the house it was meant to warm.',
+      body: [
+        'Ambition is fire: it warms, cooks, and lights the way — at the right size. The trouble begins when the fire must always grow, when every achievement only raises the required size of the next. Lao Zi does not ask you to put the fire out. He asks whether you can be still enough to enjoy its warmth. A fire that is tended gives; a fire that is fed without end takes the house.',
+      ],
+      note: 'Scroll to read · Tap ✕ to close',
+    },
+    laozi: {
+      quote: '“Without desire, there is stillness, and the world settles itself.”',
+      cite: '《Tao Te Ching》Chapter 37',
+    },
+    journey: { id: 'ambition', durationDays: 3 },
+    dimensionSlug: 'career-purpose',
+    assets: INK_ASSETS,
+  },
+
+  'financial-anxiety': {
+    theme: 'Money & Consumption',
+    challenge: 'Financial anxiety',
+    question: '“I worry about money even when I have enough.”',
+    perspective: {
+      mountainWords: 'Tao Perspective',
+      core:
+        'Money can guard your life. It cannot be your life.\nThe Tao knows which is heavier.',
+      body: [
+        'Financial anxiety survives every raise because it was never only about money. Underneath sits an older question: if things go wrong, will I be held, or will I fall? Lao Zi asks which is dearer, your life or your wealth — and notices that the one who grips wealth hardest often trusts life least. The Tao does not promise riches. It suggests that a life lived in grip is already a kind of poverty, whatever the balance says.',
+      ],
+      note: 'Scroll to read · Tap ✕ to close',
+    },
+    laozi: {
+      quote: '“Which is dearer, your life or your wealth?”',
+      cite: '《Tao Te Ching》Chapter 44',
+    },
+    journey: { id: 'financial-anxiety', durationDays: 3 },
+    dimensionSlug: 'money-consumption',
+    assets: INK_ASSETS,
+  },
+
+  desire: {
+    theme: 'Money & Consumption',
+    challenge: 'Desire',
+    question: '“I buy things I don’t need, and the wanting never stops.”',
+    perspective: {
+      mountainWords: 'Tao Perspective',
+      core:
+        'Desire without the Tao is thirst drinking salt water.\nEvery purchase promises rest, and delivers more thirst.',
+      body: [
+        'The five colors blind the eye, Lao Zi says — not because color is evil, but because a flooded sense stops sensing. Buying works the same way: each purchase quiets the wanting for a day and trains it for tomorrow. The problem is not the things. It is drinking salt water for thirst, and calling the next drink the cure.',
+      ],
+      note: 'Scroll to read · Tap ✕ to close',
+    },
+    laozi: {
+      quote: '“The five colors blind the eye.”',
+      cite: '《Tao Te Ching》Chapter 12',
+    },
+    journey: { id: 'desire', durationDays: 3 },
+    dimensionSlug: 'money-consumption',
+    assets: INK_ASSETS,
+  },
+
+  'lifestyle-pressure': {
+    theme: 'Money & Consumption',
+    challenge: 'Lifestyle pressure',
+    question: '“I feel I must live a life that looks successful.”',
+    perspective: {
+      mountainWords: 'Tao Perspective',
+      core:
+        'A life lived for other people’s eyes\nis the most expensive life of all.',
+      body: [
+        'The house, the car, the holidays, the schools — each may be good in itself. The pressure begins when they are chosen as evidence, proof shown to an audience that never actually asked. Lao Zi warns that displaying what is desirable teaches the heart to be disturbed. A life arranged for display must be paid for twice: once in money, once in freedom.',
+      ],
+      note: 'Scroll to read · Tap ✕ to close',
+    },
+    laozi: {
+      quote: '“Do not display what is desirable, and hearts will not be disturbed.”',
+      cite: '《Tao Te Ching》Chapter 3',
+    },
+    journey: { id: 'lifestyle-pressure', durationDays: 3 },
+    dimensionSlug: 'money-consumption',
+    assets: INK_ASSETS,
+  },
+
+  debt: {
+    theme: 'Money & Consumption',
+    challenge: 'Debt',
+    question: '“My debt follows me everywhere I go.”',
+    perspective: {
+      mountainWords: 'Tao Perspective',
+      core:
+        'Debt is desire that arrived before discipline.\nThe Tao teaches restraint before the bill teaches it for you.',
+      body: [
+        'Debt follows you because it is time, not just money: next month’s work already belongs to last year’s choices. Shame makes it heavier and secrecy makes it grow, because what is not looked at cannot be repaid. Lao Zi pictures the sage holding the contract without pressing the debtor. The debt is real, but cruelty — including your own — collects nothing.',
+      ],
+      note: 'Scroll to read · Tap ✕ to close',
+    },
+    laozi: {
+      quote: '“The sage holds the contract, but does not press the debtor.”',
+      cite: '《Tao Te Ching》Chapter 79',
+    },
+    journey: { id: 'debt', durationDays: 3 },
+    dimensionSlug: 'money-consumption',
+    assets: INK_ASSETS,
+  },
+
+  giving: {
+    theme: 'Money & Consumption',
+    challenge: 'Giving',
+    question: '“I find it hard to give. Part of me always wants to keep.”',
+    perspective: {
+      mountainWords: 'Tao Perspective',
+      core:
+        'Giving is not losing. It is the Tao moving through you —\nand what moves through you, enriches you.',
+      body: [
+        'The fear says: hold tighter, there may not be enough. The Tao answers with water. A river is not emptied by flowing; it is kept alive by it, while the pond that holds everything slowly stagnates. Lao Zi ends the classic here: the more you give to others, the more you have. Giving is not losing wealth. It is wealth changing into the one form no market can take.',
+      ],
+      note: 'Scroll to read · Tap ✕ to close',
+    },
+    laozi: {
+      quote: '“The more you give to others, the more you have.”',
+      cite: '《Tao Te Ching》Chapter 81',
+    },
+    journey: { id: 'giving', durationDays: 3 },
+    dimensionSlug: 'money-consumption',
+    assets: INK_ASSETS,
+  },
+
+  'digital-distraction': {
+    theme: 'Modern Life',
+    challenge: 'Digital distraction',
+    question: '“I reach for my phone before I even know why.”',
+    perspective: {
+      mountainWords: 'Tao Perspective',
+      core:
+        'Your attention is your life, spent in small pieces.\nThe Tao gathers it back into one.',
+      body: [
+        'The phone is not evil. It is simply very good at spending your attention for you — a message here, a video there, a hundred small withdrawals a day. Information, stimulation, distraction: three names for one leak. The Tao practice is not to smash the phone. It is to notice the reaching, and sometimes, to let the hand rest. Attention gathered back is life gathered back.',
+      ],
+      note: 'Scroll to read · Tap ✕ to close',
+    },
+    laozi: {
+      quote: '“Close the openings. Shut the doors. Blunt the sharpness. Untie the knots.”',
+      cite: '《Tao Te Ching》Chapter 52',
+    },
+    journey: { id: 'digital-distraction', durationDays: 3 },
+    dimensionSlug: 'modern-life',
+    assets: INK_ASSETS,
+  },
+
+  rushing: {
+    theme: 'Modern Life',
+    challenge: 'Rushing',
+    question: '“Everything in my life feels urgent, all the time.”',
+    perspective: {
+      mountainWords: 'Tao Perspective',
+      core:
+        'Speed is not progress.\nThe Tao moves slowly, and arrives.',
+      body: [
+        'Modern life worships speed: instant replies, same-day delivery, faster everything. But a life lived at full speed is a life skimmed, not lived. The Tao is never in a hurry, yet everything is accomplished. Slowness here is not laziness. It is the pace at which things actually ripen — including you.',
+      ],
+      note: 'Scroll to read · Tap ✕ to close',
+    },
+    laozi: {
+      quote: '“Stillness is the master of restlessness.”',
+      cite: '《Tao Te Ching》Chapter 26',
+    },
+    journey: { id: 'rushing', durationDays: 3 },
+    dimensionSlug: 'modern-life',
+    assets: INK_ASSETS,
+  },
+
+  comparison: {
+    theme: 'Modern Life',
+    challenge: 'Comparison',
+    question: '“Scrolling makes me feel my life is not enough.”',
+    perspective: {
+      mountainWords: 'Tao Perspective',
+      core:
+        'You are comparing your inside to everyone else’s outside.\nThe Tao compares nothing.',
+      body: [
+        'The feed shows finished lives: the promotion, the holiday, the perfect morning. Your own life you know from inside — the doubts, the mess, the unfinished parts. Comparing inside to outside is a rigged game, and it always makes you lose. The Tao does not rank the pine against the bamboo. Each grows in its own shape, and neither is behind.',
+      ],
+      note: 'Scroll to read · Tap ✕ to close',
+    },
+    laozi: {
+      quote: '“Not displaying what is desirable prevents the heart from being disturbed.”',
+      cite: '《Tao Te Ching》Chapter 3',
+    },
+    journey: { id: 'comparison', durationDays: 3 },
+    dimensionSlug: 'modern-life',
+    assets: INK_ASSETS,
+  },
+
+  emptiness: {
+    theme: 'Modern Life',
+    challenge: 'Emptiness',
+    question: '“I have everything I wanted, and I feel empty.”',
+    perspective: {
+      mountainWords: 'Tao Perspective',
+      core:
+        'Emptiness is not a lack of things. It is a lack of Tao —\nthe fullness no thing can give.',
+      body: [
+        'Modern life keeps its promise: more comfort, more choice, more everything. And yet the emptiness remains, because it was never a shortage of things. A cup is useful for its emptiness, but a life is not a cup to be filled with objects. Meaning is not delivered. It grows where a person is aligned with something real — nature, craft, love, the Tao itself.',
+      ],
+      note: 'Scroll to read · Tap ✕ to close',
+    },
+    laozi: {
+      quote: '“Being and non-being give birth to each other.”',
+      cite: '《Tao Te Ching》Chapter 11',
+    },
+    journey: { id: 'emptiness', durationDays: 3 },
+    dimensionSlug: 'modern-life',
+    assets: INK_ASSETS,
+  },
+
+  stillness: {
+    theme: 'Modern Life',
+    challenge: 'Stillness',
+    question: '“I cannot sit still without reaching for something.”',
+    perspective: {
+      mountainWords: 'Tao Perspective',
+      core:
+        'Stillness is not doing nothing.\nIt is where the Tao does everything.',
+      body: [
+        'Stillness is modern life’s missing skill. We fill every pause — elevator, queue, red light — as if silence were a problem to solve. But the Tao works in stillness the way roots work in darkness: unseen, and completely. A mind that can be still is not empty. It is finally clear enough to see.',
+      ],
+      note: 'Scroll to read · Tap ✕ to close',
+    },
+    laozi: {
+      quote: '“Attain utmost emptiness. Hold fast to stillness.”',
+      cite: '《Tao Te Ching》Chapter 16',
+    },
+    journey: { id: 'stillness', durationDays: 3 },
+    dimensionSlug: 'modern-life',
+    assets: INK_ASSETS,
+  },
 };
 
 export function getInkJourney(slug) {
