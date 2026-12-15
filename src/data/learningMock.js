@@ -211,7 +211,6 @@ export const SPECIFIC_CHALLENGES = [
   // ── Modern Life ──────────────────────────────────────────
   { dimensionSlug: 'modern-life', label: 'Digital distraction', scenarioId: 'digital-distraction' },
   { dimensionSlug: 'modern-life', label: 'Information overload', scenarioId: null },
-  { dimensionSlug: 'modern-life', label: 'Loneliness', scenarioId: null },
   { dimensionSlug: 'modern-life', label: 'Lack of meaning', scenarioId: null },
   { dimensionSlug: 'modern-life', label: 'Constant stimulation', scenarioId: null },
 
