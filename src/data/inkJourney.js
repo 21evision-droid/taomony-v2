@@ -245,6 +245,120 @@ const INK_JOURNEYS = {
     dimensionSlug: 'mind-emotions',
     assets: INK_ASSETS,
   },
+
+  marriage: {
+    theme: 'Relationships',
+    challenge: 'Marriage',
+    question: '“We live in the same house, but we feel like strangers.”',
+    perspective: {
+      mountainWords: 'Tao Perspective',
+      core:
+        'Marriage is not two people becoming one.\nIt is two whole people learning to move together, like yin and yang.',
+      body: [
+        'A marriage does not fail when two people differ. It strains when each asks the other to stop differing. Yin and yang are not the same, and that is exactly why they can hold each other. Harmony in a marriage is not agreement on everything. It is two whole people, each still themselves, turning toward each other again and again.',
+      ],
+      note: 'Scroll to read · Tap ✕ to close',
+    },
+    laozi: {
+      quote:
+        '“All things carry yin and embrace yang.\nTheir harmony comes from blending together.”',
+      cite: '《Tao Te Ching》Chapter 42',
+    },
+    journey: { id: 'marriage', durationDays: 3 },
+    dimensionSlug: 'relationships',
+    assets: INK_ASSETS,
+  },
+
+  conflict: {
+    theme: 'Relationships',
+    challenge: 'Conflict',
+    question: '“Every disagreement with someone I love turns into a fight.”',
+    perspective: {
+      mountainWords: 'Tao Perspective',
+      core:
+        'Winning the argument and keeping the relationship are rarely the same thing.\nThe Tao chooses the relationship.',
+      body: [
+        'In a fight with someone you love, there are always two things on the table: the point, and the person. Winning protects the point and spends the person. The Tao fighter does not need an enemy. They stay soft enough to hear what the argument is really asking for, and firm enough not to abandon themselves to end it.',
+      ],
+      note: 'Scroll to read · Tap ✕ to close',
+    },
+    laozi: {
+      quote:
+        '“A good fighter is never angry.\nA good winner never needs to fight.”',
+      cite: '《Tao Te Ching》Chapter 68',
+    },
+    journey: { id: 'conflict', durationDays: 3 },
+    dimensionSlug: 'relationships',
+    assets: INK_ASSETS,
+  },
+
+  'letting-go': {
+    theme: 'Relationships',
+    challenge: 'Letting go',
+    question: '“The relationship is over, but I cannot let it go.”',
+    perspective: {
+      mountainWords: 'Tao Perspective',
+      core:
+        'Holding on does not keep what is gone.\nIt only keeps you from what is next.',
+      body: [
+        'A closed hand cannot receive anything. That is the quiet cost of holding on: not only pain about the past, but no room for what is arriving. The Tao does not ask you to pretend it did not matter. It asks you to notice when something is finished, and to open your hands — not because it was worthless, but because it is complete.',
+      ],
+      note: 'Scroll to read · Tap ✕ to close',
+    },
+    laozi: {
+      quote:
+        '“When the work is done, withdraw.\nThis is the way of the Tao.”',
+      cite: '《Tao Te Ching》Chapter 9',
+    },
+    journey: { id: 'letting-go', durationDays: 3 },
+    dimensionSlug: 'relationships',
+    assets: INK_ASSETS,
+  },
+
+  loneliness: {
+    theme: 'Relationships',
+    challenge: 'Loneliness',
+    question: '“I am surrounded by people, and still I feel alone.”',
+    perspective: {
+      mountainWords: 'Tao Perspective',
+      core:
+        'When the Tao is fulfilled in you,\nloneliness finds nowhere to stand.',
+      body: [
+        'Modern loneliness is strange: more contact than ever, and emptier than ever. That is because loneliness is not a shortage of people. It is a shortage of connection to what is real. The Tao does not depend on noise, crowds, or being needed. It stands alone and is never exhausted, because it is one with the universe and the world we live in. As the Tao becomes fulfilled in a person, the emptiness loneliness feeds on is simply no longer there.',
+      ],
+      note: 'Scroll to read · Tap ✕ to close',
+    },
+    laozi: {
+      quote:
+        '“It stands alone and does not change.\nIt goes everywhere and is never exhausted.”',
+      cite: '《Tao Te Ching》Chapter 25',
+    },
+    journey: { id: 'loneliness', durationDays: 3 },
+    dimensionSlug: 'relationships',
+    assets: INK_ASSETS,
+  },
+
+  boundaries: {
+    theme: 'Relationships',
+    challenge: 'Boundaries',
+    question: '“I say yes to everyone, and there is nothing left for me.”',
+    perspective: {
+      mountainWords: 'Tao Perspective',
+      core:
+        'Too far breeds resentment. Too close breeds contempt.\nThe Tao keeps the right distance.',
+      body: [
+        'In every relationship there is a distance where respect lives. Stand too far and people feel your coldness; stand too close, always giving, always available, and people stop seeing the gift. This is yin and yang in human form: warmth needs space the way fire needs air. Knowing what is enough — enough time, enough giving, enough of you — is not selfishness. It is how love keeps its value.',
+      ],
+      note: 'Scroll to read · Tap ✕ to close',
+    },
+    laozi: {
+      quote: '“Who knows that enough is enough will always have enough.”',
+      cite: '《Tao Te Ching》Chapter 46',
+    },
+    journey: { id: 'boundaries', durationDays: 3 },
+    dimensionSlug: 'relationships',
+    assets: INK_ASSETS,
+  },
 };
 
 export function getInkJourney(slug) {

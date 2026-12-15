@@ -756,6 +756,345 @@ export const EXPLORATION_TEMPLATES = {
     doneNote:
       'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
   },
+
+  'marriage:1': {
+    journeyId: 'marriage',
+    order: 1,
+    kicker: 'Marriage',
+    title: 'Two Whole People',
+    subtitle: 'Exploration, not a test. There are no right or wrong answers here.',
+    prompt: 'Which of these sound like your marriage lately?',
+    sentences: [
+      {
+        text: 'We talk about logistics, but rarely about us.',
+        lead: 'A household can run perfectly while a marriage goes quiet.',
+        body:
+          'The Tao movement is small: one real question, asked when neither of you is rushing, is worth more than a weekend of catching up.',
+      },
+      {
+        text: 'We keep score of who does more.',
+        lead: 'Scorekeeping turns a partner into an opponent.',
+        body:
+          'Yin does not invoice yang. When the counting starts, the question underneath is usually simpler: do you see what I carry?',
+      },
+      {
+        text: 'I want closeness, but I also need space.',
+        lead: 'Wanting both is not a contradiction; it is the shape of a whole person.',
+        body:
+          'Closeness that requires disappearing is not closeness. It is merging, and merging leaves no one there to love.',
+      },
+      {
+        text: 'We have the same argument again and again.',
+        lead: 'A repeating argument is rarely about its topic.',
+        body:
+          'It is two people asking the same unanswered question in louder ways. Harmony begins when the question underneath gets named.',
+      },
+    ],
+    noneText: 'None of these sound like me',
+    noneLead: 'Every marriage has its own weather.',
+    noneBody:
+      'Whatever yours is doing today, the direction is the same: two whole people, turning toward each other.',
+    taoQuote:
+      'All things carry yin and embrace yang.\nTheir harmony comes from blending together.',
+    taoAttribution: '《Tao Te Ching》Chapter 42',
+    lineTitle: 'Stay with the line',
+    lineSubtitle:
+      'One line from the classic — this is the heart of this exploration.',
+    lineExplanation: [
+      {
+        bold: 'Yin and yang do not erase each other',
+        rest: '— Their difference is what makes harmony possible.',
+      },
+    ],
+    answerPrompt: 'When you and your partner differ, what does this line suggest?',
+    answerHint:
+      'Tap the circle to choose this one. Tap the arrow to see another answer.',
+    answers: [
+      { text: 'One of you should become more like the other.', right: false },
+      { text: 'Avoid the difference so the house stays quiet.', right: false },
+      {
+        text: 'Stay whole, stay different, and keep turning toward each other.',
+        right: true,
+      },
+    ],
+    answerRightLead: 'Yes.',
+    answerRightBody: 'Two whole people. One turning.',
+    doneBig: 'Two whole people, still turning toward each other.',
+    doneBadge: '✓ Explored — earned by finishing',
+    doneNote:
+      'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
+  },
+
+  'conflict:1': {
+    journeyId: 'conflict',
+    order: 1,
+    kicker: 'Conflict',
+    title: 'Win Less, Keep More',
+    subtitle: 'Exploration, not a test. There are no right or wrong answers here.',
+    prompt: 'Which of these sound like your disagreements?',
+    sentences: [
+      {
+        text: 'I need the other person to admit I am right.',
+        lead: 'Needing the admission means the point has become a verdict on your worth.',
+        body:
+          'You can be right about the facts and still lose the person. The Tao asks which one you came for.',
+      },
+      {
+        text: 'I go silent for days after an argument.',
+        lead: 'Silence can be rest, or it can be a wall with no door.',
+        body:
+          'Rest returns. A wall waits for the other person to climb. Notice which one yours is.',
+      },
+      {
+        text: 'I bring up old arguments in new ones.',
+        lead: 'Old arguments return when they were won but never finished.',
+        body:
+          'What was settled by force stays unsettled underneath. Finishing is slower than winning, and it lasts.',
+      },
+      {
+        text: 'I say things in the heat of it that I cannot take back.',
+        lead: 'Heat speaks to win the minute.',
+        body:
+          'The relationship has to live with the words for years. Pausing is not surrender; it is choosing who does the talking.',
+      },
+    ],
+    noneText: 'None of these sound like me',
+    noneLead: 'Conflict takes many shapes.',
+    noneBody:
+      'Whatever yours is, the choice underneath is the same: the point, or the person.',
+    taoQuote:
+      'A good fighter is never angry.\nA good winner never needs to fight.',
+    taoAttribution: '《Tao Te Ching》Chapter 68',
+    lineTitle: 'Stay with the line',
+    lineSubtitle:
+      'One line from the classic — this is the heart of this exploration.',
+    lineExplanation: [
+      {
+        bold: 'The strongest fighter does not need anger',
+        rest: '— Not fighting is not losing; it is refusing to make an enemy of someone you love.',
+      },
+    ],
+    answerPrompt: 'In a disagreement with someone you love, what does this line suggest?',
+    answerHint:
+      'Tap the circle to choose this one. Tap the arrow to see another answer.',
+    answers: [
+      { text: 'Stay calm on the surface and win anyway.', right: false },
+      { text: 'Give in every time to keep the peace.', right: false },
+      {
+        text: 'Protect the relationship without abandoning yourself.',
+        right: true,
+      },
+    ],
+    answerRightLead: 'Yes.',
+    answerRightBody: 'Win less. Keep more.',
+    doneBig: 'The point can wait. The person cannot.',
+    doneBadge: '✓ Explored — earned by finishing',
+    doneNote:
+      'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
+  },
+
+  'letting-go:1': {
+    journeyId: 'letting-go',
+    order: 1,
+    kicker: 'Letting go',
+    title: 'Open Hands',
+    subtitle: 'Exploration, not a test. There are no right or wrong answers here.',
+    prompt: 'Which of these sound like where you are?',
+    sentences: [
+      {
+        text: 'I keep checking their life from a distance.',
+        lead: 'Checking feels like staying connected, but it only reopens the door you are trying to close.',
+        body:
+          'Each look is a small decision to stay. Not looking is also a decision, and it gets easier.',
+      },
+      {
+        text: 'I replay what I could have done differently.',
+        lead: 'Replaying searches for the version where it worked.',
+        body:
+          'That version does not exist, and searching for it keeps you living in a house that has already been emptied.',
+      },
+      {
+        text: 'Part of me hopes they will come back.',
+        lead: 'Hope is not foolish; it is love with nowhere to go yet.',
+        body:
+          'But hope pointed backward cannot see anything arriving from the front. Open hands can hold both: gratitude, and room.',
+      },
+      {
+        text: 'I am afraid of who I am without them.',
+        lead: 'A shape formed around another person takes time to become your own again.',
+        body:
+          'Not knowing who you are yet is not emptiness. It is a season of becoming.',
+      },
+    ],
+    noneText: 'None of these sound like me',
+    noneLead: 'Letting go rarely happens all at once.',
+    noneBody:
+      'Whatever stage yours is at, the movement is the same: hands opening, a little at a time.',
+    taoQuote:
+      'When the work is done, withdraw.\nThis is the way of the Tao.',
+    taoAttribution: '《Tao Te Ching》Chapter 9',
+    lineTitle: 'Stay with the line',
+    lineSubtitle:
+      'One line from the classic — this is the heart of this exploration.',
+    lineExplanation: [
+      {
+        bold: 'Knowing when something is complete, and withdrawing with open hands, is not defeat',
+        rest: '— It is how the Tao moves.',
+      },
+    ],
+    answerPrompt: 'When a relationship is over but you cannot release it, what does this line suggest?',
+    answerHint:
+      'Tap the circle to choose this one. Tap the arrow to see another answer.',
+    answers: [
+      { text: 'Force yourself to feel nothing about it.', right: false },
+      { text: 'Hold on until they return.', right: false },
+      {
+        text: 'Honor that it mattered, and open your hands to what is next.',
+        right: true,
+      },
+    ],
+    answerRightLead: 'Yes.',
+    answerRightBody: 'Open hands can receive.',
+    doneBig: 'What is complete can be set down with gratitude.',
+    doneBadge: '✓ Explored — earned by finishing',
+    doneNote:
+      'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
+  },
+
+  'loneliness:1': {
+    journeyId: 'loneliness',
+    order: 1,
+    kicker: 'Loneliness',
+    title: 'Nowhere to Stand',
+    subtitle: 'Exploration, not a test. There are no right or wrong answers here.',
+    prompt: 'Which of these sound like your loneliness?',
+    sentences: [
+      {
+        text: 'People know my life, but not really me.',
+        lead: 'Being known about is not being known.',
+        body:
+          'But the deeper hunger is not for an audience. It is for a life connected to something real, where being unseen by people stops feeling like being nothing.',
+      },
+      {
+        text: 'I scroll and message all day, and feel emptier after.',
+        lead: 'Noise is not nourishment.',
+        body:
+          'A hundred small touches cannot fill what only stillness and nature can. The emptiness after scrolling is the Tao in you asking for quieter food.',
+      },
+      {
+        text: 'Being alone with my thoughts is the hardest part.',
+        lead: 'If your own company hurts, more company only postpones the meeting.',
+        body:
+          'Sit with yourself the way you would sit by a river: nothing to fix, just water passing. Alone stops meaning lonely there.',
+      },
+      {
+        text: 'I feel most alone at night, when everything is quiet.',
+        lead: 'Night removes the noise that covers the emptiness.',
+        body:
+          'It also removes the cover from the sky. The same quiet that exposes loneliness is where the Tao is easiest to hear.',
+      },
+    ],
+    noneText: 'None of these sound like me',
+    noneLead: 'Loneliness wears many faces.',
+    noneBody:
+      'Whatever yours is, its cure is not more people. It is a fuller life within.',
+    taoQuote:
+      'It stands alone and does not change.\nIt goes everywhere and is never exhausted.',
+    taoAttribution: '《Tao Te Ching》Chapter 25',
+    lineTitle: 'Stay with the line',
+    lineSubtitle:
+      'One line from the classic — this is the heart of this exploration.',
+    lineExplanation: [
+      {
+        bold: 'The Tao stands alone without loneliness, because it lacks nothing',
+        rest: '— Fulfilled in you, it leaves loneliness nowhere to stand.',
+      },
+    ],
+    answerPrompt: 'When you feel alone among people, what does this line suggest?',
+    answerHint:
+      'Tap the circle to choose this one. Tap the arrow to see another answer.',
+    answers: [
+      { text: 'Fill every hour so you are never alone.', right: false },
+      { text: 'Wait for the right person to fix the feeling.', right: false },
+      {
+        text: 'Turn toward the Tao within; a fulfilled life leaves loneliness nowhere to stand.',
+        right: true,
+      },
+    ],
+    answerRightLead: 'Yes.',
+    answerRightBody: 'Nowhere to stand.',
+    doneBig: 'Fulfilled within, alone is no longer lonely.',
+    doneBadge: '✓ Explored — earned by finishing',
+    doneNote:
+      'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
+  },
+
+  'boundaries:1': {
+    journeyId: 'boundaries',
+    order: 1,
+    kicker: 'Boundaries',
+    title: 'The Right Distance',
+    subtitle: 'Exploration, not a test. There are no right or wrong answers here.',
+    prompt: 'Which of these sound like your yes?',
+    sentences: [
+      {
+        text: 'I cannot say no without feeling guilty.',
+        lead: 'Guilt at saying no means your yes has been priced as love itself.',
+        body:
+          'But a yes that cannot refuse is not a gift; it is a tax. The right distance begins with one honest no.',
+      },
+      {
+        text: 'People take my help for granted.',
+        lead: 'What is always available stops being seen.',
+        body:
+          'This is not only their fault; distance is something we set. Give a little less automatically, and what you give becomes visible again.',
+      },
+      {
+        text: 'I give more than I receive, and I resent it.',
+        lead: 'Resentment is the signal that the distance is wrong.',
+        body:
+          'You have stood too close for too long. Step back half a step — not in anger, in balance — and let the relationship find its level.',
+      },
+      {
+        text: 'When I pull back, people think I do not care.',
+        lead: 'Pulling back is not the opposite of caring.',
+        body:
+          'Fire too close burns; fire at the right distance warms. The people who matter learn the difference.',
+      },
+    ],
+    noneText: 'None of these sound like me',
+    noneLead: 'Boundaries are hard in different ways for different people.',
+    noneBody:
+      'Whatever yours is, the measure is the same: not too far, not too close.',
+    taoQuote: 'Who knows that enough is enough will always have enough.',
+    taoAttribution: '《Tao Te Ching》Chapter 46',
+    lineTitle: 'Stay with the line',
+    lineSubtitle:
+      'One line from the classic — this is the heart of this exploration.',
+    lineExplanation: [
+      {
+        bold: 'Knowing enough is the root of the right distance',
+        rest: '— Who knows where enough is, always has enough to give.',
+      },
+    ],
+    answerPrompt: 'When your yes has left nothing for you, what does this line suggest?',
+    answerHint:
+      'Tap the circle to choose this one. Tap the arrow to see another answer.',
+    answers: [
+      { text: 'Give more, so no one is disappointed.', right: false },
+      { text: 'Cut everyone off and protect yourself completely.', right: false },
+      {
+        text: 'Know what is enough, and keep the right distance.',
+        right: true,
+      },
+    ],
+    answerRightLead: 'Yes.',
+    answerRightBody: 'Not too far, not too close.',
+    doneBig: 'Warmth needs space, the way fire needs air.',
+    doneBadge: '✓ Explored — earned by finishing',
+    doneNote:
+      'Explored is given by the platform when you finish — it is no longer something you tick yourself.',
+  },
 };
 
 // Legacy keys from before the Phase 1 restructure: the four explorations that

@@ -189,12 +189,11 @@ export const SPECIFIC_CHALLENGES = [
   { dimensionSlug: 'mind-emotions', slug: 'grief', label: 'Grief', exploration: { journeyId: 'grief', order: 1 } },
 
   // ── Relationships ────────────────────────────────────────
-  { dimensionSlug: 'relationships', label: 'Marriage', scenarioId: null },
-  { dimensionSlug: 'relationships', label: 'Family', scenarioId: null },
-  { dimensionSlug: 'relationships', label: 'Friendship', scenarioId: null },
-  { dimensionSlug: 'relationships', label: 'Attachment', scenarioId: 'attachment' },
-  { dimensionSlug: 'relationships', label: 'Letting go', scenarioId: null },
-  { dimensionSlug: 'relationships', label: 'Conflict', scenarioId: null },
+  { dimensionSlug: 'relationships', slug: 'marriage', label: 'Marriage', exploration: { journeyId: 'marriage', order: 1 } },
+  { dimensionSlug: 'relationships', slug: 'conflict', label: 'Conflict', exploration: { journeyId: 'conflict', order: 1 } },
+  { dimensionSlug: 'relationships', slug: 'letting-go', label: 'Letting go', exploration: { journeyId: 'letting-go', order: 1 } },
+  { dimensionSlug: 'relationships', slug: 'loneliness', label: 'Loneliness', exploration: { journeyId: 'loneliness', order: 1 } },
+  { dimensionSlug: 'relationships', slug: 'boundaries', label: 'Boundaries', exploration: { journeyId: 'boundaries', order: 1 } },
 
   // ── Career & Purpose ─────────────────────────────────────
   { dimensionSlug: 'career-purpose', label: 'Career uncertainty', scenarioId: null },
@@ -1033,6 +1032,136 @@ export const TAO_JOURNEYS = [
     },
     isPrimary: true,
     sortOrder: 17,
+    version: 3,
+  },
+
+  // ── Marriage ─────────────────────────────────────────────
+  {
+    id: 'marriage',
+    scenarioId: 'marriage',
+    slug: 'marriage',
+    titleEn: 'Two Whole People',
+    durationDays: 3,
+    content: {
+      introduction:
+        'A 3-day exploration of marriage as two whole people.\n\nThere is no need to become one person. Instead, notice how difference and closeness can hold each other.',
+      practices: [
+        {
+          order: 1,
+          title: 'Two Whole People',
+          invitation:
+            'Notice when you merge, keep score, or go quiet — and what turning toward each other actually looks like.',
+          purpose: 'To be whole, and together, at the same time.',
+          durationHint: 'Day 1-3',
+        },
+      ],
+    },
+    isPrimary: true,
+    sortOrder: 18,
+    version: 3,
+  },
+
+  // ── Conflict ─────────────────────────────────────────────
+  {
+    id: 'conflict',
+    scenarioId: 'conflict',
+    slug: 'conflict',
+    titleEn: 'Win Less, Keep More',
+    durationDays: 3,
+    content: {
+      introduction:
+        'A 3-day exploration of conflict with the people closest to you.\n\nThere is no need to win. Instead, notice what the argument is really asking for.',
+      practices: [
+        {
+          order: 1,
+          title: 'Win Less, Keep More',
+          invitation:
+            'Notice when you fight to win, go silent, or reach for old arguments — and what changes when the person matters more than the point.',
+          purpose: 'To disagree without making an enemy.',
+          durationHint: 'Day 1-3',
+        },
+      ],
+    },
+    isPrimary: true,
+    sortOrder: 19,
+    version: 3,
+  },
+
+  // ── Letting go ───────────────────────────────────────────
+  {
+    id: 'letting-go',
+    scenarioId: 'letting-go',
+    slug: 'letting-go',
+    titleEn: 'Open Hands',
+    durationDays: 3,
+    content: {
+      introduction:
+        'A 3-day exploration of releasing what is finished.\n\nThere is no need to pretend it did not matter. Instead, notice what open hands make room for.',
+      practices: [
+        {
+          order: 1,
+          title: 'Open Hands',
+          invitation:
+            'Notice when you check, replay, or hope backward — and what small opening feels possible.',
+          purpose: 'To set down what is complete, with gratitude.',
+          durationHint: 'Day 1-3',
+        },
+      ],
+    },
+    isPrimary: true,
+    sortOrder: 20,
+    version: 3,
+  },
+
+  // ── Loneliness ───────────────────────────────────────────
+  {
+    id: 'loneliness',
+    scenarioId: 'loneliness',
+    slug: 'loneliness',
+    titleEn: 'Nowhere to Stand',
+    durationDays: 3,
+    content: {
+      introduction:
+        'A 3-day exploration of loneliness among people.\n\nThere is no need to collect more company. Instead, notice what actually fills the emptiness.',
+      practices: [
+        {
+          order: 1,
+          title: 'Nowhere to Stand',
+          invitation:
+            'Notice when noise leaves you emptier, and when quiet and nature leave you full.',
+          purpose: 'To let the Tao be fulfilled in you, until loneliness finds nowhere to stand.',
+          durationHint: 'Day 1-3',
+        },
+      ],
+    },
+    isPrimary: true,
+    sortOrder: 21,
+    version: 3,
+  },
+
+  // ── Boundaries ───────────────────────────────────────────
+  {
+    id: 'boundaries',
+    scenarioId: 'boundaries',
+    slug: 'boundaries',
+    titleEn: 'The Right Distance',
+    durationDays: 3,
+    content: {
+      introduction:
+        'A 3-day exploration of distance and respect.\n\nThere is no need to build walls or give yourself away. Instead, find the distance where warmth and respect both live.',
+      practices: [
+        {
+          order: 1,
+          title: 'The Right Distance',
+          invitation:
+            'Notice your distances — where you stand too close, where too far, and what enough means for you.',
+          purpose: 'To keep the right distance, where respect can live.',
+          durationHint: 'Day 1-3',
+        },
+      ],
+    },
+    isPrimary: true,
+    sortOrder: 22,
     version: 3,
   },
 ];
