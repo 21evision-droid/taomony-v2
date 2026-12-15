@@ -1,3 +1,5 @@
+// LEGACY — Previous Profile architecture (Comment Activity feed).
+// To be replaced by Member Profile: Personal Harmony Archive.
 import { useEffect, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { getComments, subscribe } from '../../data/commentStore';

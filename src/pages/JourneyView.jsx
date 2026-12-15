@@ -100,7 +100,7 @@ function JourneyView() {
   // ── Not found ─────────────────────────────────────────────
   if (!journey) {
     return (
-      <div className="flex flex-col items-center justify-center h-full bg-[#f5efe6] px-5">
+      <div className="flex flex-col items-center justify-center h-full px-5">
         <p className="text-stone-400 text-sm">Journey not found.</p>
         <Link to="/learning" className="mt-3 text-stone-600 text-sm underline">
           Back to Learning
@@ -118,7 +118,7 @@ function JourneyView() {
   const { practices, introduction } = journey.content;
 
   return (
-    <div className="flex flex-col min-h-full bg-[#f5efe6] px-5 pt-12 pb-6">
+    <div className="flex flex-col min-h-full px-5 pt-12 pb-6">
       {/* Back link */}
       <Link
         to={backTo}
@@ -240,7 +240,7 @@ function JourneyView() {
         <div className="mt-auto pt-4 border-t border-stone-200">
           {allComplete ? (
             <>
-              <p className="text-stone-400 text-xs mb-3">
+              <p className="text-stone-600 text-xs mb-3">
                 When you feel ready, continue to reflect on your experience.
               </p>
               <button
@@ -254,7 +254,7 @@ function JourneyView() {
             </>
           ) : (
             <>
-              <p className="text-stone-400 text-xs mb-3">
+              <p className="text-stone-600 text-xs mb-3">
                 Complete the first exploration and resolve the others to continue.
               </p>
               <button
@@ -268,7 +268,7 @@ function JourneyView() {
         </div>
       ) : lifecycle ? (
         <div className="mt-auto pt-4 border-t border-stone-200">
-          <p className="text-stone-400 text-xs mb-3">
+          <p className="text-stone-600 text-xs mb-3">
             This journey is part of your personal Tao archive.
           </p>
           <Link
@@ -280,7 +280,7 @@ function JourneyView() {
         </div>
       ) : (
         <div className="mt-auto pt-4 border-t border-stone-200">
-          <p className="text-stone-400 text-xs mb-3">
+          <p className="text-stone-600 text-xs mb-3">
             This journey has not been started.
           </p>
           <Link

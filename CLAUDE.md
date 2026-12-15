@@ -65,7 +65,13 @@
 ## 全局规则
 - **所有下载的文件都必须放入 D 盘**，避免占用 C 盘空间。软件包、仓库克隆、Chrome 配置profile 等都优先放到 D:\Developer\ 或 D:\Dev\ 下。
 - **所有 skill 必须安装在 `~\.claude\skills\` 下**，不要放在项目级别的 `.agents\skills\` 或其他位置。安装后需同时链接到 Cowork 目录：`C:\Users\Admin\AppData\Local\Claude-3p\local-agent-mode-sessions\skills-plugin\00000000-0000-4000-8000-000000000001\ec00fb06-0add-448b-8bf9-65948e8cf6c9\skills\`，确保 Cowork 也能使用。
-- **⚠️ 关键工作文件（CRITICAL）**：所有开发修改都必须在 `file:///D:/Documents/Claude/Projects/Taomony%20App/index.html` 上直接进行。该文件是唯一打开的浏览器页面，用户通过 Chrome 的 `file://` 协议直接访问。**不要修改 Vite 项目中的 src/ 文件**来试图影响页面行为 —— 页面加载的是 index.html 中的内联 React/Babel 代码，不经过 Vite 构建。任何编辑后只需刷新浏览器即可验证。
+
+### 规则执行与安全（2026-09 更新）
+- 上述"全局规则"目前是 **prompt 约束**（AI 自觉遵守），不是强制拦截。已知违反案例：open-design 安装包曾下载到桌面（C 盘）。
+- 未来方向：Claude Mods（Function Hooks）稳定后，把"下载落 D 盘""git 危险命令""密钥脱敏"等硬规则迁移为**强制 Mod 拦截**。
+- 当前阶段的安全边界 = `settings.json` 权限 + 人工确认。Mods 尚有三个已知漏洞（超时静默失败→危险操作照执行；拦截不告知原因→AI 换工具绕过；安全检查误判），**不能当作安全兜底**。
+- 本机为 MSIX 3p 部署（claude-desktop-3p），新功能可能滞后于官方 CLI。
+
 
 ## 技术栈
 - **框架**: React 19 + Vite 8
@@ -74,6 +80,20 @@
 - **图标**: Lucide React
 - **后端**: Supabase
 - **字体**: Playfair Display (英文标题), Lato (正文), Noto Serif SC (中文)
+
+## 模块架构
+
+Taomony v2 有 5 个核心模块，围绕"道"智慧组织：
+
+| 模块 | 路由 | 描述 |
+|---|---|---|
+| **Learning** | `/learning` | 通过生活情境探索 Tao 智慧（Life Dimension → Scenario → Tao Perspective → Journey → Reflection → Archive） |
+| **Meditate** | `/meditate` | 冥想练习 |
+| **Sleep** | `/sleep` | 睡眠和谐 |
+| **Eating** | `/tao-weight` | 饮食实践（TaoWeight） |
+| **Resonance** | `/harmony-resonance` | 人际共鸣（集体智慧） |
+
+Learning 模块是主要的个人探索系统。它的产品宪法详见 `docs/LEARNING_MODULE_SPEC.md`，所有实现以此文档为最高权威。
 
 ## 项目结构
 ```
@@ -84,13 +104,43 @@ src/
 ├── index.css               # 全局样式 + Tailwind 配置
 ├── components/             # 公共组件
 │   ├── Header.jsx          # 顶部导航
-│   └── BottomNav.jsx       # 底部导航
+│   ├── BottomNav.jsx       # 底部导航（Learning/Meditate/Sleep/Eating/Resonance）
+│   ├── learning/           # Learning 模块组件
+│   │   ├── DimensionCard.jsx
+│   │   ├── ExplorationCard.jsx
+│   │   ├── JourneyIntroduction.jsx
+│   │   ├── JourneyStatus.jsx
+│   │   ├── ReflectionSpace.jsx
+│   │   ├── ScenarioCard.jsx
+│   │   ├── TaoPassageView.jsx
+│   │   └── TaoPerspectiveView.jsx
+│   └── profile/            # Profile 组件（Legacy + 新版）
+│       ├── CommentActivity.jsx     # LEGACY
+│       ├── LearningArchiveCard.jsx # 新版：Tao Archive 卡片
+│       ├── ProfileHeader.jsx       # LEGACY
+│       ├── ProfileStats.jsx        # LEGACY
+│       └── RankingTimeline.jsx     # LEGACY
 ├── pages/                  # 页面组件
-│   ├── Home.jsx
+│   ├── LearningHome.jsx           # 新版：6 Life Dimension 入口
+│   ├── DimensionScenarios.jsx      # 新版：Dimension 下的 Scenario 列表
+│   ├── ScenarioDetail.jsx          # 新版：核心转换页（Life → Tao Perspective → Journey）
+│   ├── JourneyView.jsx             # 新版：Journey 所有探索内容
+│   ├── JourneyReflection.jsx       # 新版：反思空间 + 关闭 Journey
+│   ├── LearningArchive.jsx         # 新版：个人 Tao Archive
 │   ├── Meditate.jsx
 │   ├── Sleep.jsx
 │   ├── TaoWeight.jsx
-│   └── HarmonyPavilion.jsx
+│   ├── HarmonyResonance.jsx
+│   ├── Profile.jsx                # LEGACY（待替换为 Member Profile）
+│   └── Login.jsx
+├── data/                   # 数据层
+│   ├── learningMock.js     # Phase 1 mock 数据（6 Dimensions, 8 Scenarios, 8 Journeys, 15 Mappings）
+│   ├── journeyStore.js     # Journey 生命周期管理（localStorage, 待迁移到 Supabase）
+│   ├── commentStore.js     # LEGACY
+│   ├── submissionStore.js  # LEGACY
+│   └── profileData.js      # LEGACY
+├── contexts/
+│   └── AuthContext.jsx     # 认证上下文
 └── lib/
     ├── supabase.js         # Supabase 客户端
     └── youtubeUtils.js
@@ -103,11 +153,21 @@ src/
 - 容器最大宽度 480px（移动端优先）
 
 ## 路由
-- `/home` - 首页
+- `/` - 首页（重定向到 `/learning`）
+- `/learning` - Learning 模块：Life Dimension 入口
+- `/learning/:dimensionSlug` - Dimension 下的 Scenario 列表
+- `/learning/scenario/:scenarioSlug` - 核心转换页（Life Situation → Tao Perspective → Journey）
+- `/learning/journey/:journeyId` - Journey 探索内容
+- `/learning/journey/:journeyId/reflection` - Journey 反思空间
+- `/learning/archive` - 个人 Tao Archive
 - `/meditate` - 冥想
 - `/sleep` - 睡眠
-- `/tao-weight` - 体重/养生
-- `/harmony-pavilion` - 和谐阁（社区）
+- `/tao-weight` - 饮食（TaoWeight）
+- `/harmony-resonance` - 和谐共鸣
+- `/profile` - 个人档案（Legacy，待替换为 Member Profile）
+- `/login` - 登录
+
+**重要：** Learning 路由中，所有静态路由（`scenario`、`journey`、`archive`）必须在动态 `:dimensionSlug` 之前，避免 React Router 将其匹配为 dimension slug。
 
 ## graphify
 

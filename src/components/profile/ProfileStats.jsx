@@ -1,3 +1,5 @@
+// LEGACY — Previous Profile architecture (Score/Streak metrics).
+// To be replaced by Member Profile: Personal Harmony Archive.
 import { useState, useEffect } from 'react';
 import { getSubmissions, getTotalScore } from '../../data/submissionStore';
 

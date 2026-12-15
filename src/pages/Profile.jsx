@@ -49,7 +49,7 @@ export default function Profile() {
 
         {/* Meditation — completed micro-tasks (design §10.1) */}
         <div className="mt-8 pt-6 border-t border-stone-200">
-          <p className="text-stone-400 text-xs uppercase tracking-wider mb-3">
+          <p className="text-stone-600 text-xs uppercase tracking-wider mb-3">
             Meditation
           </p>
           {meditationRecords.length > 0 ? (
@@ -64,7 +64,7 @@ export default function Profile() {
               ))}
             </div>
           ) : (
-            <p className="text-stone-400 text-sm">
+            <p className="text-stone-600 text-sm">
               No completed meditations yet.
             </p>
           )}
@@ -72,7 +72,7 @@ export default function Profile() {
 
         {/* Exploration records — finished explorations across all journeys */}
         <div className="mt-8 pt-6 border-t border-stone-200">
-          <p className="text-stone-400 text-xs uppercase tracking-wider mb-3">
+          <p className="text-stone-600 text-xs uppercase tracking-wider mb-3">
             Exploration records
           </p>
           <ExplorationRecords />

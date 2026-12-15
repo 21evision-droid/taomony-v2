@@ -27,7 +27,7 @@ export default function MeditationCombination() {
 
   if (!combination) {
     return (
-      <div className="flex flex-col min-h-full bg-[#f5efe6] px-5 pt-12 pb-6">
+      <div className="flex flex-col min-h-full px-5 pt-12 pb-6">
         <Link to="/meditate" className="text-stone-400 text-xs hover:text-stone-600 transition-colors">
           &larr; Meditation
         </Link>
@@ -73,7 +73,7 @@ export default function MeditationCombination() {
   };
 
   return (
-    <div className="flex flex-col min-h-full bg-[#f5efe6] px-5 pt-12 pb-6">
+    <div className="flex flex-col min-h-full px-5 pt-12 pb-6">
       <Link
         to="/meditate/combinations"
         className="text-stone-400 text-xs hover:text-stone-600 transition-colors"

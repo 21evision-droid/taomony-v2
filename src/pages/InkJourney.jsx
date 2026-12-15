@@ -61,7 +61,7 @@ function InkJourney() {
 
   if (!config) {
     return (
-      <div className="flex flex-col items-center justify-center h-full bg-[#f5efe6] px-5">
+      <div className="flex flex-col items-center justify-center h-full px-5">
         <p className="text-stone-400 text-sm">This journey is not available.</p>
         <Link to="/learning" className="mt-3 text-stone-600 text-sm underline">
           Back to Learning

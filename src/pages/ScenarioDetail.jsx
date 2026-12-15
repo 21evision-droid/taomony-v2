@@ -37,7 +37,7 @@ function ScenarioDetail() {
 
   if (!scenario) {
     return (
-      <div className="flex flex-col items-center justify-center h-full bg-[#f5efe6] px-5">
+      <div className="flex flex-col items-center justify-center h-full px-5">
         <p className="text-stone-400 text-sm">Scenario not found.</p>
         <Link to="/learning" className="mt-3 text-stone-600 text-sm underline">
           Back to Learning
@@ -57,7 +57,7 @@ function ScenarioDetail() {
       : '/learning';
 
   return (
-    <div className="flex flex-col h-full bg-[#f5efe6] px-5 pt-12 pb-6">
+    <div className="flex flex-col h-full px-5 pt-12 pb-6">
       {/* Back link */}
       <Link
         to={backTo}

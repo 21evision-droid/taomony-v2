@@ -23,7 +23,7 @@ export default function MeditationCombinations() {
   const allCombosComplete = doneCombos === combinations.length;
 
   return (
-    <div className="flex flex-col min-h-full bg-[#f5efe6] px-5 pt-12 pb-6">
+    <div className="flex flex-col min-h-full px-5 pt-12 pb-6">
       <div className="flex items-start justify-between mb-6">
         <div>
           <Link to="/meditate" className="text-stone-400 text-xs hover:text-stone-600 transition-colors">

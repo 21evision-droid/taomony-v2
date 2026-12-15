@@ -661,7 +661,7 @@ const INK_JOURNEYS = {
     },
     laozi: {
       quote: '“Being and non-being give birth to each other.”',
-      cite: '《Tao Te Ching》Chapter 11',
+      cite: '《Tao Te Ching》Chapter 2',
     },
     journey: { id: 'emptiness', durationDays: 3 },
     dimensionSlug: 'modern-life',

@@ -17,7 +17,7 @@ function LearningArchive() {
   const archive = getArchive();
 
   return (
-    <div className="flex flex-col min-h-full bg-[#f5efe6] px-5 pt-12 pb-6">
+    <div className="flex flex-col min-h-full px-5 pt-12 pb-6">
       {/* Back + title */}
       <Link
         to="/learning"
@@ -48,10 +48,10 @@ function LearningArchive() {
         </div>
       ) : (
         <div className="text-center py-16">
-          <p className="text-stone-400 text-sm">
+          <p className="text-stone-600 text-sm">
             No journeys in your archive yet.
           </p>
-          <p className="text-stone-300 text-xs mt-1 mb-6">
+          <p className="text-stone-600 text-xs mt-1 mb-6">
             Each journey you close will appear here as part of your personal Tao
             record.
           </p>
@@ -66,10 +66,10 @@ function LearningArchive() {
 
       {/* Future: other module archives placeholder */}
       <div className="mt-8 pt-6 border-t border-stone-200">
-        <p className="text-stone-300 text-xs text-center">
+        <p className="text-stone-600 text-xs text-center">
           Meditate &middot; Sleep &middot; Eating &middot; Resonance
         </p>
-        <p className="text-stone-300 text-[10px] text-center mt-1">
+        <p className="text-stone-600 text-[10px] text-center mt-1">
           Archives from other Taomony modules will appear here over time.
         </p>
       </div>

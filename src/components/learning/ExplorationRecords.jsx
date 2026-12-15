@@ -22,7 +22,7 @@ function ExplorationRecords() {
 
   if (!records.length) {
     return (
-      <p className="text-stone-400 text-sm">No finished explorations yet.</p>
+      <p className="text-stone-600 text-sm">No finished explorations yet.</p>
     );
   }
 

@@ -8,7 +8,6 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { LIFE_DIMENSIONS, WHEEL_PALETTE } from '../data/learningMock';
 import TaoWheel from '../components/learning/TaoWheel';
-import TaoMapCard from '../components/learning/TaoMapCard';
 
 function LearningHome() {
   const navigate = useNavigate();
@@ -28,7 +27,7 @@ function LearningHome() {
   };
 
   return (
-    <div className="flex flex-col h-full bg-[#f5efe6] px-5 pt-12 pb-6">
+    <div className="flex flex-col h-full px-5 pt-12 pb-6">
       {/* Header */}
       <div className="mb-6 text-center">
         <h1 className="font-['Playfair_Display'] text-2xl text-stone-900 mb-2">
@@ -48,22 +47,18 @@ function LearningHome() {
       >
         Enter
       </button>
-      <p className="text-stone-300 text-xs text-center mt-3">
+      <p className="text-stone-600 text-xs text-center mt-3">
         Drag the wheel to choose a direction, then enter
       </p>
 
       {/* Future: Tao Guide AI entry */}
       <div className="mt-6 pt-5 border-t border-stone-200">
-        <p className="text-stone-400 text-xs text-center">
+        <p className="text-stone-600 text-xs text-center">
           Not sure where to start? Tao Guide will help you discover the right
           path.
         </p>
       </div>
 
-      {/* Tao Map — always visible at the very bottom of the module */}
-      <div className="mt-6">
-        <TaoMapCard />
-      </div>
     </div>
   );
 }

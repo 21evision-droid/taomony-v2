@@ -25,7 +25,7 @@ function DimensionScenarios() {
   // ── Error: invalid dimension ─────────────────────────────
   if (!dimension) {
     return (
-      <div className="flex flex-col items-center justify-center h-full bg-[#f5efe6] px-5">
+      <div className="flex flex-col items-center justify-center h-full px-5">
         <p className="text-stone-400 text-sm">
           This dimension is not available.
         </p>
@@ -77,7 +77,7 @@ function DimensionScenarios() {
   // ── Empty state: no challenges in this dimension ─────────
   if (challenges.length === 0) {
     return (
-      <div className="flex flex-col h-full bg-[#f5efe6] px-5 pt-12 pb-6">
+      <div className="flex flex-col h-full px-5 pt-12 pb-6">
         <Link
           to="/learning"
           className="text-stone-400 text-xs mb-6 hover:text-stone-600 transition-colors"
@@ -94,7 +94,7 @@ function DimensionScenarios() {
   }
 
   return (
-    <div className="flex flex-col h-full bg-[#f5efe6] px-5 pt-12 pb-6">
+    <div className="flex flex-col h-full px-5 pt-12 pb-6">
       {/* Back link */}
       <Link
         to="/learning"
@@ -131,11 +131,11 @@ function DimensionScenarios() {
       </button>
 
       {comingSoon ? (
-        <p className="text-stone-400 text-xs text-center mt-3">
+        <p className="text-stone-600 text-xs text-center mt-3">
           Coming soon
         </p>
       ) : (
-        <p className="text-stone-300 text-xs text-center mt-3">
+        <p className="text-stone-600 text-xs text-center mt-3">
           Drag the wheel to choose a challenge, then enter
         </p>
       )}

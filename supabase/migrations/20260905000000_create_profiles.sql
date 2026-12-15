@@ -9,12 +9,15 @@ CREATE TABLE IF NOT EXISTS public.profiles (
 
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS allow_read_profiles ON public.profiles;
 CREATE POLICY allow_read_profiles ON public.profiles
   FOR SELECT USING (true);
 
+DROP POLICY IF EXISTS allow_insert_own_profile ON public.profiles;
 CREATE POLICY allow_insert_own_profile ON public.profiles
   FOR INSERT WITH CHECK (auth.uid() = id);
 
+DROP POLICY IF EXISTS allow_update_own_profile ON public.profiles;
 CREATE POLICY allow_update_own_profile ON public.profiles
   FOR UPDATE USING (auth.uid() = id);
 

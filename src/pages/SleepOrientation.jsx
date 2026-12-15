@@ -23,7 +23,7 @@ export default function SleepOrientation() {
   };
 
   return (
-    <div className="flex flex-col min-h-full bg-[#f5efe6] px-5 pt-12 pb-6">
+    <div className="flex flex-col min-h-full px-5 pt-12 pb-6">
       <Link
         to="/sleep"
         className="text-stone-400 text-xs hover:text-stone-600 transition-colors"

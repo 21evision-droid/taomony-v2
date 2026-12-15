@@ -27,4 +27,16 @@ CREATE POLICY "Users can insert own reflections" ON public.reflections
   FOR INSERT WITH CHECK (auth.uid() = user_id);
 
 -- Enable Realtime (postgres_changes) for the reflections table.
-ALTER PUBLICATION supabase_realtime ADD TABLE public.reflections;
+-- Idempotent: skip if already a member (re-run against a drifted DB).
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_publication_tables
+    WHERE pubname = 'supabase_realtime'
+      AND schemaname = 'public'
+      AND tablename = 'reflections'
+  ) THEN
+    ALTER PUBLICATION supabase_realtime ADD TABLE public.reflections;
+  END IF;
+END;
+$$;

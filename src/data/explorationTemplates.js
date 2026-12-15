@@ -2005,7 +2005,7 @@ export const EXPLORATION_TEMPLATES = {
     noneBody:
       'It is asking for alignment with something real.',
     taoQuote: 'Being and non-being give birth to each other.',
-    taoAttribution: '《Tao Te Ching》Chapter 11',
+    taoAttribution: '《Tao Te Ching》Chapter 2',
     lineTitle: 'Stay with the line',
     lineSubtitle:
       'One line from the classic — this is the heart of this exploration.',

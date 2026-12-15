@@ -37,7 +37,7 @@ function SleepReflection() {
   // ── Closed screen: quiet confirmation, not "achievement" ──
   if (closed) {
     return (
-      <div className="flex flex-col items-center justify-center h-full bg-[#f5efe6] px-5 pt-12 pb-6 text-center">
+      <div className="flex flex-col items-center justify-center h-full px-5 pt-12 pb-6 text-center">
         <div className="size-16 rounded-full bg-stone-100 flex items-center justify-center mb-6">
           <span className="text-2xl">☯</span>
         </div>
@@ -60,7 +60,7 @@ function SleepReflection() {
 
   // ── Reflection form ──────────────────────────────────────
   return (
-    <div className="flex flex-col h-full bg-[#f5efe6] px-5 pt-12 pb-6">
+    <div className="flex flex-col h-full px-5 pt-12 pb-6">
       {/* Back link */}
       <Link
         to={backTo}
@@ -96,7 +96,7 @@ function SleepReflection() {
         Close Reflection
       </button>
 
-      <p className="text-stone-300 text-xs text-center mt-3">
+      <p className="text-stone-600 text-xs text-center mt-3">
         Closing this reflection records your experience. You can practice again
         anytime.
       </p>

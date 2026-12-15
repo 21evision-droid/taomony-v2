@@ -1,3 +1,5 @@
+// LEGACY — Previous Profile architecture. To be replaced by Member Profile.
+// See: docs/LEARNING_MODULE_SPEC.md
 import { useAuth } from '../../contexts/AuthContext';
 import { MEMBER_SINCE } from '../../data/profileData';
 

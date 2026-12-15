@@ -45,7 +45,7 @@ export default function MeditationHome() {
   };
 
   return (
-    <div className="flex flex-col min-h-full bg-[#f5efe6] px-5 pt-12 pb-6">
+    <div className="flex flex-col min-h-full px-5 pt-12 pb-6">
       <div className="mb-6 text-center">
         <h1 className="font-['Playfair_Display'] text-2xl text-stone-900 mb-2">
           Meditation
@@ -144,6 +144,17 @@ export default function MeditationHome() {
         <p className="text-stone-500 text-xs leading-relaxed">
           Cross-dimension practices — the heart of your training
         </p>
+      </button>
+
+      {/* Virtual Group Practice — placeholder entry, content to come */}
+      <button
+        onClick={() => navigate('/meditate/group-practice')}
+        className="mt-3 bg-white rounded-xl p-4 text-left border border-stone-100 shadow-sm hover:shadow-md hover:border-stone-200 transition-all cursor-pointer"
+      >
+        <h3 className="font-['Playfair_Display'] text-base text-stone-900 mb-1">
+          Virtual Group Practice
+        </h3>
+        <p className="text-stone-400 text-xs leading-relaxed">Coming soon</p>
       </button>
 
       {/* Sub-task Harvest — unlocked with all sub-tasks complete */}

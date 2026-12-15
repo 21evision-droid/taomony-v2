@@ -1,3 +1,7 @@
+// LEGACY — Previous Profile architecture (Score, Ranking, Module Tabs).
+// This data model will be replaced by the new Member Profile system:
+// Personal Harmony Archive across Learning, Meditate, Sleep, Eating, Resonance.
+// See: docs/LEARNING_MODULE_SPEC.md §10-12
 // ── Mock Profile Data ───────────────────────────────────────
 // In production, this data comes from Supabase profiles table
 // and various analytics tables.

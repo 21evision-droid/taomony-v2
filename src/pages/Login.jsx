@@ -1,10 +1,15 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+
+// Username: 1–10 characters, English letters and digits only.
+const USERNAME_RE = /^[A-Za-z0-9]{1,10}$/;
 
 export default function Login() {
   const { signIn, signUp } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const redirect = searchParams.get('redirect');
 
   const [mode, setMode] = useState('login'); // 'login' | 'signup'
   const [email, setEmail] = useState('');
@@ -20,9 +25,14 @@ export default function Login() {
     try {
       if (mode === 'login') {
         await signIn(email, password);
-        navigate('/home');
+        navigate(redirect && redirect.startsWith('/') ? redirect : '/learning');
       } else {
-        await signUp(email, password, displayName);
+        const username = displayName.trim();
+        if (!USERNAME_RE.test(username)) {
+          setError('Username must be 1–10 characters, letters and numbers only.');
+          return;
+        }
+        await signUp(email, password, username);
         // After signup, Supabase sends a confirmation email by default
         setError(''); // clear any errors
         setMode('check-email');
@@ -87,15 +97,19 @@ export default function Login() {
 
           {mode === 'signup' && (
             <div className="mb-4">
-              <label className="mb-1 block text-xs font-medium text-[#5a4a3a]">Name</label>
+              <label className="mb-1 block text-xs font-medium text-[#5a4a3a]">Username</label>
               <input
                 type="text"
                 required
+                maxLength={10}
                 value={displayName}
                 onChange={(e) => setDisplayName(e.target.value)}
-                placeholder="How would you like to be called?"
+                placeholder="Letters & numbers, max 10"
                 className="w-full rounded-lg border border-[#e0d5c0] bg-[#faf6ef] px-3.5 py-2.5 text-sm outline-none transition-colors focus:border-[#d4a843] focus:bg-white font-sans"
               />
+              <p className="mt-1 text-[11px] text-[#5a4a3a] opacity-60">
+                1–10 characters, letters and numbers only.
+              </p>
             </div>
           )}
 

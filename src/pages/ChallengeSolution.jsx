@@ -130,7 +130,7 @@ function IntroView({ onRefresh }) {
   };
 
   return (
-    <div className="flex flex-col min-h-full bg-[#f5efe6] px-5 pt-12 pb-6">
+    <div className="flex flex-col min-h-full px-5 pt-12 pb-6">
       <Link
         to="/tao-weight"
         className="text-stone-400 text-xs hover:text-stone-600 transition-colors"
@@ -241,7 +241,7 @@ function CheckInView({ run, onRefresh }) {
   };
 
   return (
-    <div className="flex flex-col min-h-full bg-[#f5efe6] px-5 pt-12 pb-6">
+    <div className="flex flex-col min-h-full px-5 pt-12 pb-6">
       <Link
         to="/tao-weight"
         className="text-stone-400 text-xs hover:text-stone-600 transition-colors"
@@ -562,7 +562,7 @@ function ResultChecklistView({ run, onRefresh }) {
   };
 
   return (
-    <div className="flex flex-col min-h-full bg-[#f5efe6] px-5 pt-12 pb-6">
+    <div className="flex flex-col min-h-full px-5 pt-12 pb-6">
       <Link
         to="/tao-weight"
         className="text-stone-400 text-xs hover:text-stone-600 transition-colors"
@@ -709,7 +709,7 @@ function ReviewView({ run, onRefresh }) {
   };
 
   return (
-    <div className="flex flex-col min-h-full bg-[#f5efe6] px-5 pt-12 pb-6">
+    <div className="flex flex-col min-h-full px-5 pt-12 pb-6">
       <Link
         to="/tao-weight"
         className="text-stone-400 text-xs hover:text-stone-600 transition-colors"

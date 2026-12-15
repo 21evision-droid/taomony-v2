@@ -101,7 +101,7 @@ Set via `supabase secrets set` in the project root.
 which only works if Supabase Edge Functions are run locally via `supabase
 functions serve`. For cloud-deployed Edge Functions, this needs a tunnel.
 
-See **[docs/dify-connectivity-plan.md](./dify-connectivity-plan.md)** for a
+See **[docs/dify-connectivity-plan.md](dify-connectivity-plan.md)** for a
 detailed comparison of Cloudflare Tunnel, ngrok, and VPS deployment options,
 with step-by-step setup instructions for each environment.
 

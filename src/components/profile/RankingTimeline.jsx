@@ -1,3 +1,5 @@
+// LEGACY — Previous Profile architecture (Ranking/Timeline).
+// To be replaced by Member Profile: Personal Harmony Archive.
 import { useState, useEffect } from 'react';
 import { getSubmissions } from '../../data/submissionStore';
 

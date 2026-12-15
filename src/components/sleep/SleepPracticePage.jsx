@@ -198,7 +198,7 @@ export default function SleepPracticePage({
   };
 
   return (
-    <div className="flex flex-col min-h-full bg-[#f5efe6] px-5 pt-12 pb-6">
+    <div className="flex flex-col min-h-full px-5 pt-12 pb-6">
       <Link
         to={backTo}
         className="text-stone-400 text-xs hover:text-stone-600 transition-colors"
@@ -997,7 +997,7 @@ function IntroView({
   const previewAnchor = nextStartableMonday();
 
   return (
-    <div className="flex flex-col min-h-full bg-[#f5efe6] px-5 pt-12 pb-6">
+    <div className="flex flex-col min-h-full px-5 pt-12 pb-6">
       <Link
         to={backTo}
         className="text-stone-400 text-xs hover:text-stone-600 transition-colors"
@@ -1116,7 +1116,7 @@ function OrientationNotice({
 function CompletedView({ title, tier, backTo, orientationDone, onRestart, error }) {
   const navigate = useNavigate();
   return (
-    <div className="flex flex-col min-h-full bg-[#f5efe6] px-5 pt-12 pb-6">
+    <div className="flex flex-col min-h-full px-5 pt-12 pb-6">
       <Link
         to={backTo}
         className="text-stone-400 text-xs hover:text-stone-600 transition-colors"

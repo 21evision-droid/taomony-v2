@@ -38,7 +38,7 @@ export default function SleepHome() {
   };
 
   return (
-    <div className="flex flex-col min-h-full bg-[#f5efe6] px-5 pt-12 pb-6">
+    <div className="flex flex-col min-h-full px-5 pt-12 pb-6">
       <div className="mb-4 text-center">
         <p className="text-stone-400 text-base uppercase tracking-wider mb-2">
           Taomony Sleep

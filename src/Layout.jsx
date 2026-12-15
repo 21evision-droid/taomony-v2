@@ -9,6 +9,11 @@ function Layout() {
 
   return (
     <div className="app-container">
+      {/* Global mountain background — InkJourney's fixed .ink-stage (z-70)
+          and Login (outside Layout) cover it automatically. */}
+      <div className="app-bg" aria-hidden="true" />
+      <div className="app-veil" aria-hidden="true" />
+
       {/* Floating profile — top-right, no header bar */}
       <div className="absolute top-[52px] right-4 z-40">
         {user ? (
@@ -35,7 +40,7 @@ function Layout() {
       <main className="flex-1 overflow-y-auto scrollbar-hide">
         <Outlet />
       </main>
-      <BottomNav />
+      <BottomNav transparent />
       {import.meta.env.DEV && <DevPanel />}
     </div>
   )

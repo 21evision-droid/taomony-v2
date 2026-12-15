@@ -65,10 +65,10 @@ the issue if not yet satisfied. The checklist is organized by layer and severity
 
 | # | Criterion | Status | Notes |
 |---|-----------|--------|-------|
-| 🔴 | All migrations applied to production database | ⚠️ BLOCKED | `20260606` version mismatch prevents clean `db push`. Workaround: repair before each push. |
+| 🔴 | All migrations applied to production database | ✅ DONE | All 17 migrations applied; `db push` clean (2026-10-22) |
 | 🟡 | Migration rollback procedure documented | ❌ NOT DONE | Need strategy for reverting failed migrations |
-| 🟢 | Old-named migrations (`create_profiles.sql`, etc.) reconciled | ⚠️ ONGOING | These are skipped by CLI but affect version comparison |
-| 🔵 | Migration `20260606` version mismatch resolved | ⚠️ KNOWN | Local file `20260606_add_harmony_resonance_category.sql` vs remote `20260606` entry. Needs permanent fix. |
+| 🟢 | Old-named migrations (`create_profiles.sql`, etc.) reconciled | ✅ DONE | `create_profiles.sql` → `20260905000000_create_profiles.sql`; `ensure_table_grants.sql` → `20261022000000_add_data_api_grants.sql` |
+| 🔵 | Migration `20260606` version mismatch resolved | ✅ DONE | No longer blocks push. `20260606_add_harmony_resonance_category.sql` is redundant with 20260605 seed; left as-is (harmless `ON CONFLICT DO NOTHING`) |
 
 ### 2.2 Indexes
 

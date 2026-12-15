@@ -41,7 +41,7 @@ function JourneyReflection() {
   // ── Not found ─────────────────────────────────────────────
   if (!journey) {
     return (
-      <div className="flex flex-col items-center justify-center h-full bg-[#f5efe6] px-5">
+      <div className="flex flex-col items-center justify-center h-full px-5">
         <p className="text-stone-400 text-sm">Journey not found.</p>
         <Link to="/learning" className="mt-3 text-stone-600 text-sm underline">
           Back to Learning
@@ -58,7 +58,7 @@ function JourneyReflection() {
   // ── Closed screen: quiet confirmation, not "achievement" ──
   if (closed) {
     return (
-      <div className="flex flex-col items-center justify-center h-full bg-[#f5efe6] px-5 pt-12 pb-6 text-center">
+      <div className="flex flex-col items-center justify-center h-full px-5 pt-12 pb-6 text-center">
         <div className="size-16 rounded-full bg-stone-100 flex items-center justify-center mb-6">
           <span className="text-2xl">☯</span>
         </div>
@@ -90,7 +90,7 @@ function JourneyReflection() {
   // ── Gate: non-active journeys cannot reflect or close ──
   if (!isActiveJourney) {
     return (
-      <div className="flex flex-col items-center justify-center h-full bg-[#f5efe6] px-5 pt-12 pb-6 text-center">
+      <div className="flex flex-col items-center justify-center h-full px-5 pt-12 pb-6 text-center">
         <div className="size-16 rounded-full bg-stone-100 flex items-center justify-center mb-6">
           <span className="text-2xl">☯</span>
         </div>
@@ -114,7 +114,7 @@ function JourneyReflection() {
 
   // ── Reflection form ──────────────────────────────────────
   return (
-    <div className="flex flex-col h-full bg-[#f5efe6] px-5 pt-12 pb-6">
+    <div className="flex flex-col h-full px-5 pt-12 pb-6">
       {/* Back link */}
       <Link
         to={`/learning/journey/${journey.id}`}
@@ -151,7 +151,7 @@ function JourneyReflection() {
         Close Journey
       </button>
 
-      <p className="text-stone-300 text-xs text-center mt-3">
+      <p className="text-stone-600 text-xs text-center mt-3">
         Closing this journey means you have reached the end of your current exploration
         cycle. You can always start again.
       </p>

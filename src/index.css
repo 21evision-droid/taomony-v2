@@ -56,8 +56,38 @@
 
 @layer components {
   .app-container {
-    @apply relative flex h-screen w-full max-w-[480px] flex-col overflow-hidden shadow-2xl;
+    /* z-0 makes this the stacking context so the negative-z background
+       layers stay inside the frame (above this paper fallback, below the
+       in-flow content). InkJourney's fixed .ink-stage (z-70) still escapes
+       to this context and covers the nav. */
+    @apply relative z-0 flex h-screen w-full max-w-[480px] flex-col overflow-hidden shadow-2xl;
     background: #f5efe6;
+  }
+
+  /* ── Global mountain background ────────────────────────────────
+     Fixed layers behind <main>; the paper fallback color shows while the
+     webp loads so the first paint is never white. Veil gradient is copied
+     verbatim from mountain-background-sample-v2.html. Negative z-index
+     keeps both layers under in-flow content without trapping InkJourney's
+     fixed overlay. */
+  .app-bg {
+    @apply absolute inset-0 -z-10;
+    background-color: #e8e2d6;
+    background-image: url('/app-mountain-bg.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .app-veil {
+    @apply absolute inset-0 -z-[1];
+    background: linear-gradient(
+      180deg,
+      rgba(247, 243, 235, 0.78) 0%,
+      rgba(247, 243, 235, 0.38) 38%,
+      rgba(247, 243, 235, 0.3) 62%,
+      rgba(60, 58, 50, 0.45) 100%
+    );
   }
 }
 

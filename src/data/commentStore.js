@@ -4,7 +4,54 @@
 // Falls back to MOCK_COMMENTS for first-time seeding.
 
 import { supabase } from '../lib/supabase';
-import { MOCK_COMMENTS } from './taoWeightData';
+
+// Inlined from the old taoWeightData.js — MOCK_COMMENTS was the only export
+// still consumed after the legacy Eating/Challenge modules were removed.
+const MOCK_COMMENTS = [
+  {
+    id: 1, author: '李娜', avatar: '👩‍🍳', time: '2 hours ago', tag: 'blood-sugar', module: 'challenge', subModule: 'challenge-discussion',
+    text: '这个月的挑战太棒了！每天晚上坚持做养生晚餐，血糖明显稳定了很多。推荐红枣姜汤👍',
+    likes: 5, liked: false,
+    replies: [
+      { id: 101, author: '张伟', avatar: '🧑‍🌾', time: '1 hour ago', text: '同感！我已经瘦了3斤了💪', likes: 2, liked: false },
+      { id: 102, author: 'Sarah', avatar: '🧑‍🎨', time: '30 min ago', text: '红枣姜汤真的很好喝，我加了点枸杞', likes: 1, liked: false },
+    ],
+  },
+  {
+    id: 2, author: '王强', avatar: '🧘‍♂️', time: '5 hours ago', tag: 'wellness', module: 'challenge', subModule: 'challenge-discussion',
+    text: '这个月不小心忘记打卡了好几次，下个月一定要坚持满勤！',
+    likes: 8, liked: false,
+    replies: [
+      { id: 201, author: 'Lisa', avatar: '🧘‍♀️', time: '4 hours ago', text: '加油！一起坚持💪', likes: 3, liked: false },
+    ],
+  },
+  {
+    id: 3, author: 'Michael', avatar: '🏃‍♂️', time: '1 day ago', tag: 'recipes', module: 'challenge', subModule: 'challenge-discussion',
+    text: '晚餐食谱很实用，特别是冬瓜薏仁粥，晚上吃完很舒服。',
+    likes: 4, liked: false,
+    replies: [],
+  },
+  {
+    id: 4, author: 'Sarah', avatar: '🧘‍♀️', time: '3 days ago', tag: 'wellness', module: 'meditate', subModule: 'meditation-guide',
+    text: 'The beginner meditation course changed my morning routine completely. I actually look forward to waking up now.',
+    likes: 12, liked: false,
+    replies: [],
+  },
+  {
+    id: 5, author: 'David', avatar: '👨‍💻', time: '1 week ago', tag: 'wellness', module: 'sleep', subModule: 'sleep-stories',
+    text: 'The sleep stories are incredibly relaxing. The bamboo forest one puts me out in under 5 minutes.',
+    likes: 8, liked: false,
+    replies: [
+      { id: 301, author: 'Emma', avatar: '🎨', time: '5 days ago', text: 'Same here! The rain sound layer is my favorite part.', likes: 2, liked: false },
+    ],
+  },
+  {
+    id: 6, author: 'Michael', avatar: '🏃‍♂️', time: '2 weeks ago', tag: 'wellness', module: 'home', subModule: 'wisdom-library',
+    text: 'The Tao Te Ching daily guidance has become my morning anchor. Reading a chapter each day before work changed my mindset.',
+    likes: 15, liked: false,
+    replies: [],
+  },
+];
 
 const CHANGE_EVENT = 'comments-changed';
 const listeners = new Set();
