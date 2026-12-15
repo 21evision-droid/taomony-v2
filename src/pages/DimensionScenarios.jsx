@@ -125,7 +125,7 @@ function DimensionScenarios() {
 
       <button
         onClick={handleEnter}
-        className="mt-5 w-full py-3.5 bg-stone-900 text-white rounded-xl font-medium text-sm hover:bg-stone-800 transition-colors"
+        className="mt-5 self-center py-3 px-[34px] rounded-full bg-[#2b2b26] text-[#f7f3eb] text-[15px] font-medium hover:bg-[#3d3d36] transition-colors"
       >
         Enter
       </button>

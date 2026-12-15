@@ -6,11 +6,11 @@
 import { NavLink } from 'react-router-dom'
 
 const navItems = [
-  { label: 'Learning', glyph: '☰', to: '/learning' },
-  { label: 'Meditate', glyph: '◐', to: '/meditate' },
-  { label: 'Sleep', glyph: '☾', to: '/sleep' },
-  { label: 'Tao Weight', glyph: '♨', to: '/tao-weight' },
-  { label: 'Resonance', glyph: '≋', to: '/harmony-resonance' },
+  { label: 'Learning', glyph: '☰', glyphSize: 15, to: '/learning' },
+  { label: 'Meditate', glyph: '◐', glyphSize: 19, to: '/meditate' },
+  { label: 'Sleep', glyph: '☾', glyphSize: 19, to: '/sleep' },
+  { label: 'Tao Weight', glyph: '♨', glyphSize: 19, to: '/tao-weight' },
+  { label: 'Resonance', glyph: '≋', glyphSize: 19, to: '/harmony-resonance' },
 ]
 
 function BottomNav({ transparent = false }) {
@@ -24,7 +24,7 @@ function BottomNav({ transparent = false }) {
       aria-label="Primary"
     >
       <ul className="flex">
-        {navItems.map(({ label, glyph, to }) => (
+        {navItems.map(({ label, glyph, glyphSize, to }) => (
           <li key={to} className="flex-1">
             <NavLink
               to={to}
@@ -45,16 +45,19 @@ function BottomNav({ transparent = false }) {
                 <>
                   {transparent ? (
                     <span
-                      className={`flex size-[38px] items-center justify-center rounded-full text-[19px] leading-none ${
+                      className={`flex size-[38px] items-center justify-center rounded-full leading-none ${
                         isActive
                           ? 'bg-[rgba(247,243,235,0.92)] text-[#2b2b26]'
                           : ''
                       }`}
+                      style={{ fontSize: glyphSize }}
                     >
                       {glyph}
                     </span>
                   ) : (
-                    <span className="text-[20px] leading-none">{glyph}</span>
+                    <span className="leading-none" style={{ fontSize: glyphSize }}>
+                      {glyph}
+                    </span>
                   )}
                   <span className={transparent && isActive ? 'text-white' : ''}>
                     {label}
