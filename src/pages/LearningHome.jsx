@@ -33,7 +33,7 @@ function LearningHome() {
         <h1 className="font-['Playfair_Display'] text-2xl text-stone-900 mb-2">
           Explore Your Life Through Tao
         </h1>
-        <p className="text-stone-500 text-sm leading-relaxed [text-shadow:0_0_10px_rgba(247,243,235,0.85)]">
+        <p className="text-stone-500 text-sm leading-relaxed [text-shadow:0_0_8px_rgba(247,243,235,0.85),0_0_18px_rgba(247,243,235,0.85)]">
           Choose what resonates with you
         </p>
       </div>
@@ -47,13 +47,13 @@ function LearningHome() {
       >
         Enter
       </button>
-      <p className="text-stone-600 text-xs text-center mt-3 [text-shadow:0_0_10px_rgba(247,243,235,0.85)]">
+      <p className="text-stone-600 text-xs text-center mt-3 [text-shadow:0_0_8px_rgba(247,243,235,0.85),0_0_18px_rgba(247,243,235,0.85)]">
         Drag the wheel to choose a direction, then enter
       </p>
 
       {/* Future: Tao Guide AI entry */}
       <div className="mt-6 pt-5 border-t border-stone-200">
-        <p className="text-stone-600 text-xs text-center [text-shadow:0_0_10px_rgba(247,243,235,0.85)]">
+        <p className="text-stone-600 text-xs text-center [text-shadow:0_0_8px_rgba(247,243,235,0.85),0_0_18px_rgba(247,243,235,0.85)]">
           Not sure where to start? Tao Guide will help you discover the right
           path.
         </p>
