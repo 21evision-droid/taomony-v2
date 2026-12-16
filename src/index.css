@@ -66,10 +66,11 @@
 
   /* ── Global mountain background ────────────────────────────────
      Fixed layers behind <main>; the paper fallback color shows while the
-     webp loads so the first paint is never white. Veil gradient is copied
-     verbatim from mountain-background-sample-v2.html. Negative z-index
-     keeps both layers under in-flow content without trapping InkJourney's
-     fixed overlay. */
+     webp loads so the first paint is never white. Veil gradient keeps the
+     top light and fades to a cream fog band at the base so bottom text and
+     the nav sit on a soft light field instead of the mountain's ink details.
+     Negative z-index keeps both layers under in-flow content without
+     trapping InkJourney's fixed overlay. */
   .app-bg {
     @apply absolute inset-0 -z-10;
     background-color: #e8e2d6;
@@ -85,8 +86,9 @@
       180deg,
       rgba(247, 243, 235, 0.78) 0%,
       rgba(247, 243, 235, 0.38) 38%,
-      rgba(247, 243, 235, 0.3) 62%,
-      rgba(60, 58, 50, 0.45) 100%
+      rgba(247, 243, 235, 0.3) 55%,
+      rgba(247, 243, 235, 0.72) 78%,
+      rgba(247, 243, 235, 0.8) 100%
     );
   }
 }
