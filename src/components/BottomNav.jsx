@@ -52,12 +52,12 @@ function BottomNav({ transparent = false }) {
                             ? '[text-shadow:0_0_8px_rgba(255,255,255,0.85)]'
                             : ''
                       }`}
-                      style={{ fontSize: glyphSize }}
+                      style={{ fontSize: glyphSize, WebkitTextStroke: '0.6px currentColor' }}
                     >
                       {glyph}
                     </span>
                   ) : (
-                    <span className="leading-none" style={{ fontSize: glyphSize }}>
+                    <span className="leading-none" style={{ fontSize: glyphSize, WebkitTextStroke: '0.6px currentColor' }}>
                       {glyph}
                     </span>
                   )}
