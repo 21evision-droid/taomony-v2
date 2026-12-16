@@ -53,7 +53,6 @@ function TaoWheel({ segments, onSelect, labelFontSize = 12 }) {
   }, [selectedIndex]);
 
   if (N === 0) return null;
-  const selected = segments[selectedIndex];
 
   const center = () => {
     const r = svgRef.current.getBoundingClientRect();
@@ -153,9 +152,9 @@ function TaoWheel({ segments, onSelect, labelFontSize = 12 }) {
     );
   });
 
-  // Center hub always mirrors the selected label — kept clearly readable.
-  const hubLines = toLines(selected.label);
-  const hubFontSize = hubLines.some((l) => l.length > 14) ? 13 : 15;
+  // Center hub — fixed "Tao" mark, scaled to the smaller circle.
+  const hubRadius = 36;
+  const hubFontSize = 14;
 
   return (
     <svg
@@ -175,32 +174,21 @@ function TaoWheel({ segments, onSelect, labelFontSize = 12 }) {
       <circle
         cx={CX}
         cy={CY}
-        r={66}
+        r={hubRadius}
         fill="#fffdf8"
         stroke="rgba(58,53,48,0.12)"
       />
       <text
         x={CX}
-        y={hubLines.length === 1 ? 200 : 195}
+        y={CY}
         textAnchor="middle"
+        dominantBaseline="central"
         fontSize={hubFontSize}
         fontWeight={700}
         fill="#3a3530"
       >
-        {hubLines[0] || ''}
+        Tao
       </text>
-      {hubLines[1] && (
-        <text
-          x={CX}
-          y={213}
-          textAnchor="middle"
-          fontSize={hubFontSize}
-          fontWeight={700}
-          fill="#3a3530"
-        >
-          {hubLines[1]}
-        </text>
-      )}
     </svg>
   );
 }

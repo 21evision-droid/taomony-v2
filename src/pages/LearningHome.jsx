@@ -50,13 +50,6 @@ function LearningHome() {
       >
         Enter
       </button>
-      {/* Future: Tao Guide AI entry */}
-      <div className="mt-6">
-        <p className="text-stone-700 text-xs text-center">
-          Not sure where to start? Ask Tao Guide →
-        </p>
-      </div>
-
     </div>
   );
 }
