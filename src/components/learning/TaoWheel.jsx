@@ -29,6 +29,19 @@ function toLines(label) {
   return [words.slice(0, mid).join(' '), words.slice(mid).join(' ')];
 }
 
+// Standard taiji (yin-yang) path: the black fish occupies the right half
+// with its head at the top; the white fish's head sits at the bottom.
+function taijiPath(cx, cy, r) {
+  const r2 = r / 2;
+  return [
+    `M ${cx} ${cy - r}`,
+    `A ${r} ${r} 0 0 1 ${cx} ${cy + r}`,
+    `A ${r2} ${r2} 0 0 1 ${cx} ${cy}`,
+    `A ${r2} ${r2} 0 0 0 ${cx} ${cy - r}`,
+    'Z',
+  ].join(' ');
+}
+
 function TaoWheel({ segments, onSelect, labelFontSize = 12 }) {
   const svgRef = useRef(null);
   const dragRef = useRef({ dragging: false, startDeg: 0, startRot: 0 });
@@ -152,9 +165,8 @@ function TaoWheel({ segments, onSelect, labelFontSize = 12 }) {
     );
   });
 
-  // Center hub — fixed "Tao" mark, scaled to the smaller circle.
+  // Center hub — taiji (yin-yang) mark, sized to match the smaller circle.
   const hubRadius = 36;
-  const hubFontSize = 14;
 
   return (
     <svg
@@ -171,24 +183,30 @@ function TaoWheel({ segments, onSelect, labelFontSize = 12 }) {
       <g transform={`rotate(${rot} ${CX} ${CY})`}>{slices}</g>
       <g>{labels}</g>
       <path d="M184 18 L216 18 L200 40 Z" fill="#3a3530" />
-      <circle
-        cx={CX}
-        cy={CY}
-        r={hubRadius}
-        fill="#fffdf8"
-        stroke="rgba(58,53,48,0.12)"
-      />
-      <text
-        x={CX}
-        y={CY}
-        textAnchor="middle"
-        dominantBaseline="central"
-        fontSize={hubFontSize}
-        fontWeight={700}
-        fill="#3a3530"
-      >
-        Tao
-      </text>
+      <g>
+        <circle cx={CX} cy={CY} r={hubRadius} fill="#fffdf8" />
+        <path d={taijiPath(CX, CY, hubRadius)} fill="#2b2b26" />
+        <circle
+          cx={CX}
+          cy={CY - hubRadius / 2}
+          r={hubRadius / 6}
+          fill="#fffdf8"
+        />
+        <circle
+          cx={CX}
+          cy={CY + hubRadius / 2}
+          r={hubRadius / 6}
+          fill="#2b2b26"
+        />
+        <circle
+          cx={CX}
+          cy={CY}
+          r={hubRadius}
+          fill="none"
+          stroke="rgba(160,145,120,0.6)"
+          strokeWidth={1}
+        />
+      </g>
     </svg>
   );
 }
