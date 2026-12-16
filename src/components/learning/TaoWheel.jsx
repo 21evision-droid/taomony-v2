@@ -30,14 +30,16 @@ function toLines(label) {
 }
 
 // Standard taiji (yin-yang) path: the black fish occupies the right half
-// with its head at the top; the white fish's head sits at the bottom.
+// with its head (a full r/2 disk) at the top; the white fish's head sits
+// at the bottom. Sweep flags: right half → clockwise; the bottom disk
+// bulges right (excluded from black); the top disk bulges left (added).
 function taijiPath(cx, cy, r) {
   const r2 = r / 2;
   return [
     `M ${cx} ${cy - r}`,
     `A ${r} ${r} 0 0 1 ${cx} ${cy + r}`,
-    `A ${r2} ${r2} 0 0 1 ${cx} ${cy}`,
-    `A ${r2} ${r2} 0 0 0 ${cx} ${cy - r}`,
+    `A ${r2} ${r2} 0 0 0 ${cx} ${cy}`,
+    `A ${r2} ${r2} 0 0 1 ${cx} ${cy - r}`,
     'Z',
   ].join(' ');
 }
@@ -188,6 +190,15 @@ function TaoWheel({ segments, onSelect, labelFontSize = 12 }) {
         <path d={taijiPath(CX, CY, hubRadius)} fill="#2b2b26" />
         <circle
           cx={CX}
+          cy={CY}
+          r={hubRadius}
+          fill="none"
+          stroke="rgba(160,145,120,0.6)"
+          strokeWidth={1}
+        />
+        {/* Eyes drawn last so they sit on top of both fish */}
+        <circle
+          cx={CX}
           cy={CY - hubRadius / 2}
           r={hubRadius / 6}
           fill="#fffdf8"
@@ -197,14 +208,6 @@ function TaoWheel({ segments, onSelect, labelFontSize = 12 }) {
           cy={CY + hubRadius / 2}
           r={hubRadius / 6}
           fill="#2b2b26"
-        />
-        <circle
-          cx={CX}
-          cy={CY}
-          r={hubRadius}
-          fill="none"
-          stroke="rgba(160,145,120,0.6)"
-          strokeWidth={1}
         />
       </g>
     </svg>
