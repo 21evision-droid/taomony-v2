@@ -49,7 +49,7 @@ function BottomNav({ transparent = false }) {
                         isActive
                           ? 'bg-[#2b2b26] text-[#f7f3eb]'
                           : glow
-                            ? '[text-shadow:0_0_8px_rgba(255,255,255,0.85)]'
+                            ? '[text-shadow:0_0_8px_rgba(255,255,255,0.85),0_0_18px_rgba(255,255,255,0.8)]'
                             : ''
                       }`}
                       style={{ fontSize: glyphSize, WebkitTextStroke: '0.6px currentColor' }}
@@ -64,7 +64,7 @@ function BottomNav({ transparent = false }) {
                   <span
                     className={
                       transparent
-                        ? '[text-shadow:0_0_8px_rgba(255,255,255,0.85)]'
+                        ? '[text-shadow:0_0_8px_rgba(255,255,255,0.85),0_0_18px_rgba(255,255,255,0.8)]'
                         : ''
                     }
                   >

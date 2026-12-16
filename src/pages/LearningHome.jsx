@@ -40,7 +40,7 @@ function LearningHome() {
       {/* Life Dimension wheel */}
       <TaoWheel segments={segments} onSelect={handleSelect} />
 
-      <p className="mt-2 text-center text-xs text-[#2b2b26]">
+      <p className="mt-2 text-center text-xs text-[#2b2b26] [text-shadow:0_0_8px_rgba(255,255,255,0.85),0_0_18px_rgba(255,255,255,0.8)]">
         Drag to turn · Tap a theme to bring it to the top
       </p>
 
