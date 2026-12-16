@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 // nearest segment under the top pointer, center hub shows the selected label.
 //
 // Props:
-//   segments       — [{ label, color }] (order defines the slices)
+//   segments       — [{ label }] (order defines the slices)
 //   onSelect       — (label) => void, fired when the selected segment changes
 //   labelFontSize  — ring label size (long labels may need a smaller value)
 
@@ -120,7 +120,7 @@ function TaoWheel({ segments, onSelect, labelFontSize = 12 }) {
       <path
         key={i}
         d={`M ${CX} ${CY} L ${p0.x.toFixed(2)} ${p0.y.toFixed(2)} A ${R} ${R} 0 0 1 ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} Z`}
-        fill={s.color}
+        fill={isSel ? 'rgba(43,43,38,0.85)' : 'rgba(255,252,246,0.55)'}
         stroke={isSel ? '#3a3530' : 'rgba(58,53,48,0.12)'}
         strokeWidth={isSel ? 3 : 1.5}
       />
@@ -137,7 +137,7 @@ function TaoWheel({ segments, onSelect, labelFontSize = 12 }) {
         textAnchor="middle"
         fontSize={labelFontSize}
         fontWeight={600}
-        fill="#3a3530"
+        fill={i === selectedIndex ? '#f7f3eb' : '#3a3530'}
       >
         {lines.map((ln, j) => (
           <tspan

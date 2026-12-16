@@ -78,17 +78,18 @@
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+    filter: contrast(1.15) saturate(0.9);
   }
 
   .app-veil {
     @apply absolute inset-0 -z-[1];
     background: linear-gradient(
       180deg,
-      rgba(247, 243, 235, 0.78) 0%,
+      rgba(247, 243, 235, 0.55) 0%,
       rgba(247, 243, 235, 0.38) 38%,
-      rgba(247, 243, 235, 0.3) 55%,
-      rgba(247, 243, 235, 0.72) 78%,
-      rgba(247, 243, 235, 0.8) 100%
+      rgba(247, 243, 235, 0.15) 55%,
+      rgba(247, 243, 235, 0.65) 78%,
+      rgba(247, 243, 235, 0.65) 100%
     );
   }
 }

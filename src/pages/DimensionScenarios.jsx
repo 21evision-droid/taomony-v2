@@ -9,7 +9,6 @@ import {
   getDimensionBySlug,
   getSpecificChallenges,
   SCENARIO_TAGS,
-  WHEEL_PALETTE,
 } from '../data/learningMock';
 import { getInkJourney } from '../data/inkJourney';
 import TaoWheel from '../components/learning/TaoWheel';
@@ -38,9 +37,8 @@ function DimensionScenarios() {
 
   // ── Specific challenges for this dimension (confirmed taxonomy) ──
   const challenges = getSpecificChallenges(dimensionSlug);
-  const segments = challenges.map((c, i) => ({
+  const segments = challenges.map((c) => ({
     label: c.label,
-    color: WHEEL_PALETTE[i % WHEEL_PALETTE.length],
   }));
 
   const handleEnter = () => {
