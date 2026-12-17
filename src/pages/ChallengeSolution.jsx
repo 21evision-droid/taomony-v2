@@ -329,7 +329,7 @@ function CheckInView({ run, onRefresh }) {
 // ── Weekly checklist accordion (one day open at a time) ─────
 
 function ChecklistAccordion({ plan, anchorMonday, checkins, todayIndex, editable, onToggle }) {
-  const [openDay, setOpenDay] = useState(0);
+  const [openDay, setOpenDay] = useState(null);
   const [infoItem, setInfoItem] = useState(null);
 
   return (

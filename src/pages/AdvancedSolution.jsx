@@ -325,8 +325,8 @@ function AdvancedAccordion({
   onFields,
   onSetStatus,
 }) {
-  // Monday (day 0) is open by default; only one day is open at a time.
-  const [openDay, setOpenDay] = useState(0);
+  // All days start collapsed; only one day is open at a time.
+  const [openDay, setOpenDay] = useState(null);
 
   return (
     <div className="bg-white/80 backdrop-blur-sm rounded-[20px] border border-stone-200/60 overflow-hidden">
