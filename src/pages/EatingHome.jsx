@@ -129,7 +129,8 @@ export default function EatingHome() {
         Choose a practice to begin.
       </p>
 
-      <div className="flex flex-col gap-3">
+      <div className="w-full max-w-[92%] mx-auto rounded-[20px] border border-stone-500/40 p-[3px]">
+        <div className="rounded-[17px] border border-stone-400/35 p-2 flex flex-col gap-2">
         {CARDS.map((card) => {
           const state = stateFor(card);
           if (state.available) {
@@ -137,7 +138,7 @@ export default function EatingHome() {
               <button
                 key={card.id}
                 onClick={() => navigate(state.to)}
-                className="bg-white rounded-xl p-4 text-left border border-stone-100 shadow-sm hover:shadow-md hover:border-stone-200 transition-all cursor-pointer"
+                className="bg-white/80 backdrop-blur-sm rounded-xl p-4 text-left border border-stone-100 shadow-sm hover:shadow-md hover:border-stone-200 transition-all cursor-pointer"
               >
                 <div className="flex items-center justify-between mb-1">
                   <h3 className="font-['Playfair_Display'] text-base text-stone-900">
@@ -185,7 +186,7 @@ export default function EatingHome() {
             <button
               key={card.id}
               onClick={() => navigate(state.to)}
-              className="bg-white rounded-xl p-4 text-left border border-stone-100 shadow-sm hover:shadow-md hover:border-stone-200 transition-all cursor-pointer"
+              className="bg-white/80 backdrop-blur-sm rounded-xl p-4 text-left border border-stone-100 shadow-sm hover:shadow-md hover:border-stone-200 transition-all cursor-pointer"
             >
               <div className="flex items-center justify-between mb-1">
                 <h3 className="font-['Playfair_Display'] text-base text-stone-900">
@@ -206,6 +207,7 @@ export default function EatingHome() {
             </button>
           );
         })}
+        </div>
       </div>
     </div>
   );
