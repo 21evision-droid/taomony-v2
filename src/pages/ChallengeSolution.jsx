@@ -334,10 +334,10 @@ function ChecklistAccordion({ plan, anchorMonday, checkins, todayIndex, editable
 
   return (
     <>
-    <div className="flex flex-col gap-2">
-      {plan.note && (
-        <p className="text-[11px] text-stone-400 px-1 -mt-1">{plan.note}</p>
-      )}
+    {plan.note && (
+      <p className="text-[11px] text-stone-400 px-1 -mt-1">{plan.note}</p>
+    )}
+    <div className="bg-white/80 backdrop-blur-sm rounded-[20px] border border-stone-200/60 overflow-hidden">
       {DAY_LABELS.map((label, i) => {
         const date = formatDateKey(dayKeyAt(anchorMonday, i));
         const day = checkins?.[i] || {};
@@ -349,7 +349,7 @@ function ChecklistAccordion({ plan, anchorMonday, checkins, todayIndex, editable
         return (
           <div
             key={label}
-            className="bg-white rounded-xl border border-stone-100 shadow-sm overflow-hidden"
+            className="border-b border-stone-200/60 last:border-b-0"
           >
             <button
               type="button"

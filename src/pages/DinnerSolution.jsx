@@ -269,7 +269,7 @@ function WeekAccordion({
   const [openDay, setOpenDay] = useState(0);
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="bg-white/80 backdrop-blur-sm rounded-[20px] border border-stone-200/60 overflow-hidden">
       {DAY_LABELS.map((label, i) => {
         const date = formatDateKey(dayKeyAt(anchorMonday, i));
         const vegId = checkins?.[i]?.rootVeg;
@@ -325,7 +325,7 @@ function DayPanel({
   // Skipped status for that same dinner.
 
   return (
-    <div className="bg-white rounded-xl border border-stone-100 shadow-sm overflow-hidden">
+    <div className="border-b border-stone-200/60 last:border-b-0">
       {/* Day header */}
       <button
         type="button"
