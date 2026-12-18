@@ -81,6 +81,18 @@
     filter: contrast(1.15) saturate(0.9);
   }
 
+  /* Animated variant for module homepages — same frame, cover/crop and
+     filter as .app-bg. Rendered after .app-bg at the same -z-10 so it
+     paints above the static image, while .app-veil still overlays both. */
+  .app-bg-video {
+    @apply absolute inset-0 -z-10;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: contrast(1.15) saturate(0.9);
+  }
+
   .app-veil {
     @apply absolute inset-0 -z-[1];
     background: linear-gradient(
