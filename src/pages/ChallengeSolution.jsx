@@ -23,7 +23,7 @@ import {
   submitWeek,
   saveResultChecklist,
   closeChallenge,
-  nextStartableMonday,
+  currentWeekMonday,
   isWeekOpen,
   dayIndexForToday,
   dayKeyAt,
@@ -36,11 +36,10 @@ import ReflectionSpace from '../components/learning/ReflectionSpace';
 
 // Cycle rules — shown collapsed inside "How it works".
 const HOW_IT_WORKS = [
-  'Plan A — Breakfast + Dinner Solution Plus Meditation (Goal: lose 3 kg in 4 weeks).',
-  'Plan B — Advanced Solution Plus Meditation (Goal: lose 5 kg in 4 weeks).',
+  'Plan A — Breakfast + Dinner Solution Plus Meditation (Goal: lose 5 kg in 4 weeks).',
+  'Plan B — Advanced Solution Plus Meditation (Goal: lose 3 kg in 4 weeks).',
   'Follow your chosen plan for 4 weeks.',
   'Check in at least 6 of 7 days each week.',
-  'A Challenge can only start on a Monday.',
   'Finish with a 4-dimension result and a reflection.',
 ];
 
@@ -111,8 +110,7 @@ function IntroView({ onRefresh }) {
   const completedRuns = getCompletedRuns();
   const [planPick, setPlanPick] = useState('A');
   const [error, setError] = useState(null);
-  const isMonday = new Date().getDay() === 1;
-  const previewAnchor = nextStartableMonday();
+  const previewAnchor = currentWeekMonday();
   const previewPlan = planPick === 'A' ? PLAN_A : PLAN_B;
 
   const start = () => {
@@ -120,8 +118,6 @@ function IntroView({ onRefresh }) {
     if (res.ok) {
       setError(null);
       onRefresh();
-    } else if (res.reason === 'not_monday') {
-      setError('A Challenge can only start on a Monday.');
     } else if (res.reason === 'eating_active') {
       setError('Finish your current practice first.');
     } else {
@@ -187,11 +183,6 @@ function IntroView({ onRefresh }) {
         onToggle={null}
       />
 
-      <p className="text-stone-400 text-xs text-center mt-3 mb-3">
-        A Challenge can only start on a Monday. Next start:{' '}
-        {formatDateKey(previewAnchor)}.
-      </p>
-
       {eatingActive ? (
         <button
           disabled
@@ -203,8 +194,7 @@ function IntroView({ onRefresh }) {
       ) : (
         <button
           onClick={start}
-          disabled={!isMonday}
-          className="w-full py-3.5 rounded-xl bg-stone-900 text-white text-sm font-medium hover:bg-stone-800 transition-colors cursor-pointer disabled:bg-stone-300 disabled:cursor-not-allowed"
+          className="w-full py-3.5 rounded-xl bg-stone-900 text-white text-sm font-medium hover:bg-stone-800 transition-colors cursor-pointer"
         >
           Start Challenge
         </button>

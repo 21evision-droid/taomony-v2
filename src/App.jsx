@@ -30,6 +30,7 @@ import DinnerSolution from './pages/DinnerSolution';
 import BreakfastDinnerSolution from './pages/BreakfastDinnerSolution';
 import AdvancedSolution from './pages/AdvancedSolution';
 import ChallengeSolution from './pages/ChallengeSolution';
+import ChallengeHub from './pages/ChallengeHub';
 import EatingReflection from './pages/EatingReflection';
 
 function App() {
@@ -74,7 +75,8 @@ function App() {
             <Route path="tao-weight/dinner" element={<DinnerSolution />} />
             <Route path="tao-weight/breakfast-dinner" element={<BreakfastDinnerSolution />} />
             <Route path="tao-weight/advanced" element={<AdvancedSolution />} />
-            <Route path="tao-weight/challenge" element={<ChallengeSolution />} />
+            <Route path="tao-weight/challenge" element={<ChallengeHub />} />
+            <Route path="tao-weight/challenge/table" element={<ChallengeSolution />} />
             <Route path="tao-weight/harvest/:tier/reflection" element={<EatingReflection />} />
             <Route path="harmony-resonance" element={<HarmonyResonance />} />
             <Route path="profile" element={<Profile />} />

@@ -164,7 +164,7 @@ export const PLAN_A = {
   id: 'A',
   name: 'Plan A',
   planName: 'Breakfast + Dinner Solution Plus Meditation',
-  goal: 'Goal: Lose 3 kg in 4 weeks',
+  goal: 'Goal: lose 5 kg in 4 weeks',
   sections: [...BD_SOLUTION_SECTIONS, MEDITATION_SECTION],
 };
 
@@ -172,7 +172,7 @@ export const PLAN_B = {
   id: 'B',
   name: 'Plan B',
   planName: 'Advanced Solution Plus Meditation',
-  goal: 'Goal: Lose 5 kg in 4 weeks',
+  goal: 'Goal: lose 3 kg in 4 weeks',
   sections: [
     ...BD_SOLUTION_SECTIONS,
     TAO_SOUP_SECTION,

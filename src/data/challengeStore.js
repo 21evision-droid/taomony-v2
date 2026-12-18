@@ -56,10 +56,6 @@ function toMondayKey(date) {
   return dateKey(d);
 }
 
-function isMondayToday() {
-  return new Date().getDay() === 1;
-}
-
 // ── Persistence ─────────────────────────────────────────────
 
 function empty() {
@@ -122,11 +118,10 @@ export function getCompletedRuns() {
 }
 
 /**
- * Begin a Challenge run. Monday-gated, one run at a time, and blocked while a
- * normal eating cycle is active. Returns `{ ok: true, run }` or `{ ok, reason }`.
+ * Begin a Challenge run. One run at a time, and blocked while a normal eating
+ * cycle is active. Returns `{ ok: true, run }` or `{ ok, reason }`.
  */
 export function startChallenge(planChoice) {
-  if (!isMondayToday()) return { ok: false, reason: 'not_monday' };
   const data = read();
   if (data.active) return { ok: false, reason: 'already_active' };
   if (getActiveEatingCycle()) return { ok: false, reason: 'eating_active' };
@@ -281,11 +276,9 @@ export function closeChallenge(reflection = null) {
 
 // ── Date helpers (UI) ───────────────────────────────────────
 
-/** The Monday on/after today — the earliest day a run may start. */
-export function nextStartableMonday() {
-  const d = parseKey(toMondayKey(new Date()));
-  if (!isMondayToday()) d.setDate(d.getDate() + 7);
-  return dateKey(d);
+/** The Monday of the current week — the anchor for a run's first week. */
+export function currentWeekMonday() {
+  return toMondayKey(new Date());
 }
 
 /** True when a week whose anchor is `anchorMonday` has actually begun. */
